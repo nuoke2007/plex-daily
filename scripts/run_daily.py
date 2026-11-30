@@ -1842,6 +1842,7 @@ def _ai_providers():
         ps.append(("qwen", "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
                    os.environ["DASHSCOPE_KEY"], os.environ.get("DASHSCOPE_MODEL", "qwen-plus")))
     # 免注册、免 key 的公共服务（匿名层），作为最后的兜底
+    ps.append(("pollinations", "https://text.pollinations.ai/openai", "", "openai"))      # 实测比 -fast 稳定
     ps.append(("pollinations", "https://text.pollinations.ai/openai", "", "openai-fast"))
     if os.environ.get("OPENROUTER_KEY"):
         ps.append(("openrouter", "https://openrouter.ai/api/v1/chat/completions",
