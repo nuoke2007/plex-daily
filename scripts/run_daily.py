@@ -2674,6 +2674,9 @@ def card_for(f):
     code=raw.zfill(6) if re.search(r"\d", raw) else (f.get("ukey") or ("X"+hashlib.md5(nm.encode("utf-8")).hexdigest()[:6].upper()))
     d=DOSSIERS.get(code)
     ai=PRODUCT_DOSSIERS.get(code)
+    for _s in (ai, d):                      # 档案里的正式简称优先，否则电话/邮箱按名字查不到
+        _n = (_s or {}).get("name") if isinstance(_s, dict) else ""
+        if _n and len(str(_n)) >= 2: nm = str(_n); break
     if d:
         chief,lev,steps,loc=d["chief"],d["lev"],d["steps"],d["loc"]
         hook=d.get("hook") or "“传统 MES 海外新厂第一年几百万、半年才上线；PLEX SaaS 一年几十万、几周上线、免运维。”"
@@ -2841,7 +2844,8 @@ n_window=len([f for f in new_findings if f.get("phase")=="window"])
 # PLEX 区域筛选条
 _plex_rg=[]
 for f in new_findings:
-    r=region_of(f.get("sec"), f.get("name") or "").split("·")[0]
+    r=region_of(f.get("sec"), f.get("name") or "").split("·")[0].strip()
+    if not r or r in ("待核", "未确认", "区域未标注", "待补", "其他"): continue
     if r not in _plex_rg: _plex_rg.append(r)
 _plex_chips='<button class="rg-chip active" data-rg="全部">全部</button>'+"".join(f'<button class="rg-chip" data-rg="{esc(r)}">{esc(r)}</button>' for r in _plex_rg)
 _plex_filter_js="""
