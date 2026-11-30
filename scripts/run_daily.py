@@ -1536,7 +1536,14 @@ def auto_dossier(nm, title, rule, ind):
 def contact_links(code, nm, ask=None, role="", why="", grade=""):
     """☎ 公开联系方式：东财 F10 口径的董秘/证代、电话、邮箱、官网、注册地址。
     原则：详情页无论如何都要有一个能直接拨/能直接发的入口，不能只写“去找制造负责人”。"""
-    cc = _load_chain_contacts().get(nm) or {}
+    _allcc = _load_chain_contacts()
+    cc = _allcc.get(nm) or {}
+    if not cc:                                     # *ST/ST 换名、旧简称：按去掉 ST 前缀模糊命中
+        _bare = re.sub(r"^\*?ST", "", nm or "")
+        if _bare and len(_bare) >= 2:
+            for _k, _v in _allcc.items():
+                if _k.startswith(_bare) or _bare in _k:
+                    cc = _v; break
     if not cc:
         return ""
     tel = (cc.get("tel") or "").split(",")[0].strip()
