@@ -1226,7 +1226,6 @@ if(inp){ inp.oninput=apply; }
   <div class="prod-b" style="grid-template-columns:1fr">
     <div>
       <div style="font-size:12.5px;color:#33475b;margin:2px 0 10px">🆕 今日自动线索 <b style="color:#003DA5">{total}</b> 条 · 已按优先级排序（高在前）</div>
-      {_cio_entry}
 <div class="rg-bar" id="rgbar">📍 按总部区域筛选：{chips}<input class="srch" type="search" placeholder="🔍 搜公司名 / 股票代码 / 行业（如 安琪、600298）" autocomplete="off"></div>
       <div class="srch-empty">没有匹配的线索 —— 用下面的「即查模式」查这家公司</div>
       {cards}
@@ -3193,6 +3192,7 @@ plex_body=f"""
   <div class="kpi"><div class="n">{n_window}</div><div class="l">🟢 正好选型窗口</div></div>
   <div class="kpi"><div class="n">{manual_total}</div><div class="l">待手动跟进</div></div>
 </div>
+{_cio_entry}
 <div class="rg-bar" id="rgbar">📍 按总部区域筛选：{_plex_chips}<input class="srch" type="search" placeholder="🔍 搜公司名 / 股票代码 / 行业（如 均普、600699）" autocomplete="off"></div>
 <div class="srch-empty">没有匹配的线索 —— 用下面的「即查模式」查这家公司</div>
 {qk_panel("PLEX",
