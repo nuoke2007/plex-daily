@@ -1855,6 +1855,8 @@ def glm_json(system, user):
         if prov == "glm" and _GLM_DEAD["v"] and (time.time() - _GLM_DEAD["t"]) < 120:
             continue
         if prov == "glm" and _GLM_DEAD["v"]:
+            if (time.time() - _GLM_DEAD["t"]) < 120:
+                continue                                # 冷却期内先走备用通道
             _GLM_DEAD["v"] = False                      # 冷却结束，再给 GLM 一次机会
         try:
             d = _http_json(url,
