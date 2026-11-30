@@ -1500,7 +1500,7 @@ def chain_dossier(f):
         if _addr:
             _lines.append("注册地址：" + _addr)
         _blk = "；".join(_lines)
-        steps = [f"今天就能打的电话（公开信息，董秘办口径）：{_blk}"] + steps
+        # 联系方式统一由 contact_links() 输出，避免同一段电话在卡片里出现两次
         chief = (chief + f" ｜ 公开直达入口：{_blk}")
     return chief, lev, steps, (f.get("city") or "")
 
