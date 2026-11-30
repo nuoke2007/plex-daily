@@ -1716,6 +1716,46 @@ def _ddg(q, n=4):
         if len(out) >= n: break
     return out
 
+def _em_json(url, ref="https://data.eastmoney.com/"):
+    try:
+        r=urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0","Referer":ref}), timeout=15)
+        return json.loads(r.read().decode("utf-8", "ignore"))
+    except Exception:
+        return {}
+
+def em_feed(nm, code):
+    """免 key 素材源：东财「公司公告标题」+「财经资讯摘要」。Tavily 额度耗尽时靠它兜底，
+    公告标题本身就常带「投资建设XX基地/投产/扩产」，足以判信号并定位项目地。"""
+    out=[]
+    code=(code or "").strip()
+    if code and code.isdigit():
+        try:
+            d=_em_json("https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&page_size=30&page_index=1"
+                       "&ann_type=A&client_source=web&stock_list=%s"%code)
+            for x in ((d.get("data") or {}).get("list") or []):
+                t=(x.get("title") or "").strip()
+                if any(k in t for k in ("投资","建设","基地","投产","产能","海外","设立","增资","扩产","工厂","项目","子公司","收购","并购")):
+                    out.append({"url":"https://data.eastmoney.com/notices/detail/%s/%s.html"%(code, x.get("art_code") or ""),
+                                "title":"东财公告标题："+t,
+                                "content":t+"（公告日期 "+(str(x.get("notice_date") or "")[:10])+"）"})
+        except Exception:
+            pass
+    for q in (nm+" 海外 工厂 投产", nm+" 新建 生产基地 投资"):
+        try:
+            para={"uid":"","keyword":q,"type":["cmsArticleWebOld"],"client":"web","clientType":"web","clientVersion":"curr",
+                  "param":{"cmsArticleWebOld":{"searchScope":"default","sort":"time","pageIndex":1,"pageSize":6,"preTag":"","postTag":""}}}
+            url="https://search-api-web.eastmoney.com/search/jsonp?cb=cb&param="+urllib.parse.quote(json.dumps(para,ensure_ascii=False))
+            r=urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0","Referer":"https://so.eastmoney.com/"}), timeout=15).read().decode("utf-8","ignore")
+            j=json.loads(r[r.find("(")+1:r.rfind(")")])
+            for a in ((j.get("result") or {}).get("cmsArticleWebOld") or []):
+                body=re.sub(r"<[^>]+>","",(a.get("content") or ""))
+                if len(body)<20: continue
+                out.append({"url":a.get("url") or "", "title":"东财资讯："+(a.get("title") or ""),
+                            "content":(a.get("title") or "")+"。"+body[:600]})
+        except Exception:
+            continue
+    return out[:14]
+
 def _bing(q, n=4):
     """免费兜底搜索②：Bing 网页，无需 key。
     旧正则写死 <h2><a href= 已与新版结果页不符（恒返回空 → 被误判"不可用"）；
@@ -2238,6 +2278,10 @@ def ai_dossier(code, nm, p, finding):
           f'"{nm}" 智能制造 试点示范 项目 负责人 公示']      # 政府/协会公示里是真实项目负责人
     ann = (ANN_TEXT.get(code) or {}).get("x", "")
     # 已有公告正文（最权威）时，外部检索只补「人」这两条，省时间也避免被烂搜索带偏
+    _feed = em_feed(nm, code)                 # 免 key 源：公告标题 + 资讯摘要（Tavily 挂了也有的吃）
+    if _feed:
+        logs += _feed
+        log(f"    东财免key素材：{len(_feed)} 条")
     for q in (qs[:2] if ann else qs):
         logs += tavily(q, 4)
     seen, hits = set(), []
