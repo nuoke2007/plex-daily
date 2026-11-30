@@ -2285,6 +2285,27 @@ def _thin(d):
     if not (d.get("hq") or "").strip(): msgs.append("缺总部")
     return "、".join(msgs)
 
+def _lite_dossier(nm, code, ctx):
+    """通道拥堵时的精简兜底：只让模型判 demand/grade/signal，事实全来自公告原文，绝不编造。
+    无公告正文且无事实卡时不启用（宁可不入档，也不写空档）。"""
+    ann = (ANN_TEXT.get(code) or {}).get("x", "") or ""
+    fac = (_load_chain_facts().get(nm) or {})
+    if len(ann) < 200 and not (fac or {}).get("base"):
+        return None
+    sys0 = "你是制造业销售情报分析员。严格只输出一个 JSON 对象，不要解释文字，不要 markdown 代码块。"
+    u = ("公司：" + str(nm) + "（" + str(code) + "）\n材料：\n" + ctx[:5000] +
+         '\n\n只输出 JSON：\n{"demand":"是|否|待验证","grade":"高|中|低",'
+         '"demand_reason":"40字内，依据哪条材料","role":"对口部门/岗位",'
+         '"signal":"100-180字，只用材料里的事实：几月哪条公告、哪个基地、金额、产能、节点",'
+         '"proj":{"base":"","invest":"","stage":"","eta":"","cap":""}}\n'
+         '材料没有的字段填空字符串，不许推测。')
+    obj, _m = glm_json(sys0, u)
+    if not obj or obj.get("demand") not in ("是", "否", "待验证"):
+        return None
+    return obj
+
+
+
 def ai_dossier(code, nm, p, finding):
     """对一家公司做一次自动深查，返回 dossier dict；证据不足则返回 None"""
     if not GLM_KEY: return None
@@ -2442,7 +2463,11 @@ to 不许写"负责人""决策者"这类泛称；写具体部门或具体岗位�
         log("    搭线校验跳过：" + str(ex)[:50])
     if not d:
         log("    模型未返回有效 JSON")
-        return None
+        d = _lite_dossier(nm, code, ctx)          # 兜底：精简字段重试一次（只用公告/事实卡原文）
+        if not d:
+            return None
+        model = (model or "") + "+lite"
+        log("    ✓ 兜底档（精简通道）demand=" + str(d.get("demand")))
     log(f"    模型={model} demand={d.get('demand')}")
 
     # —— 硬校验：人名必须在我们真实检索到的页面原文里逐字出现 ——
