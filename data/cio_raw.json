@@ -1,0 +1,730 @@
+[
+ {
+  "name": "卜庆东",
+  "co": "浙江双环传动机械股份有限公司",
+  "title": "IT经理",
+  "tel": "13732135661",
+  "mail": "qingdongbu@gearsnet.com",
+  "city": "杭州"
+ },
+ {
+  "name": "朱齐天",
+  "co": "百草味",
+  "title": "数据部负责人",
+  "tel": "18116199208",
+  "mail": "zhuqitian@baicaowei.cn",
+  "city": "杭州"
+ },
+ {
+  "name": "房旺",
+  "co": "诺力智能装备股份有限公司",
+  "title": "总工艺师兼CIO",
+  "tel": "13758259218",
+  "mail": "fangwangw@163.com",
+  "city": "杭州"
+ },
+ {
+  "name": "胡杰",
+  "co": "杭州杭港地铁有限公司",
+  "title": "信息技术经理",
+  "tel": "18072830705",
+  "mail": "43860508@qq.com",
+  "city": "杭州"
+ },
+ {
+  "name": "金均壅",
+  "co": "青山控股",
+  "title": "ERP经理",
+  "tel": "13625775896",
+  "mail": "jjy@etsingshan.com",
+  "city": "温州"
+ },
+ {
+  "name": "王志峰",
+  "co": "泛亚照明",
+  "title": "副总经理",
+  "tel": "13336838620",
+  "mail": "22894302@qq.com",
+  "city": "湖州市长兴县"
+ },
+ {
+  "name": "张兆恒",
+  "co": "万向钱潮股份公司",
+  "title": "AI工程师",
+  "tel": "13707142941",
+  "mail": "zhangzhaoheng@wxqc.cn",
+  "city": "杭州"
+ },
+ {
+  "name": "张文刚",
+  "co": "卧龙电驱",
+  "title": "副总裁",
+  "tel": "+86-13837790456",
+  "mail": "zhangwengang@wolong.com",
+  "city": "浙江省绍兴市"
+ },
+ {
+  "name": "倪煜",
+  "co": "浙江富特科技股份有限公司",
+  "title": "流程IT总监",
+  "tel": "18912391528",
+  "mail": "niy@hzevt.com",
+  "city": "杭州"
+ },
+ {
+  "name": "黄文超",
+  "co": "永兴特种材料科技股份有限公司",
+  "title": "信息部长",
+  "tel": "13511279977",
+  "mail": "kiddwc@163.com",
+  "city": "湖州"
+ },
+ {
+  "name": "阙妙峰",
+  "co": "达利中国有限公司",
+  "title": "副总经理兼CIO",
+  "tel": "18668100578",
+  "mail": "BOYKAQUE@HIGHFASHION.COM.HK",
+  "city": "浙江萧山"
+ },
+ {
+  "name": "占时兵",
+  "co": "喜临门",
+  "title": "I T经理",
+  "tel": "15967163940",
+  "mail": "22090199@sleemon.cn",
+  "city": "绍兴"
+ },
+ {
+  "name": "周飞翔",
+  "co": "艾莱依",
+  "title": "副总监",
+  "tel": "13735988444",
+  "mail": "zfx@eral.cn",
+  "city": "丽水"
+ },
+ {
+  "name": "徐芳",
+  "co": "精工钢构集团",
+  "title": "IT经理",
+  "tel": "15068526121",
+  "mail": "963434042@qq.com",
+  "city": "浙江绍兴"
+ },
+ {
+  "name": "许焱林",
+  "co": "杭州中欣晶圆半导体",
+  "title": "IT部长",
+  "tel": "19957132103",
+  "mail": "30896369@qq.com",
+  "city": "杭州"
+ },
+ {
+  "name": "叶翩",
+  "co": "杭州新坐标科技股份有限公司",
+  "title": "cio",
+  "tel": "18868726125",
+  "mail": "m18868726125@163.com",
+  "city": "杭州"
+ },
+ {
+  "name": "钱斌",
+  "co": "海天塑机集团有限公司",
+  "title": "集团信息中心主任",
+  "tel": "13706848611",
+  "mail": "qianbin@mail.haitian.com",
+  "city": "宁波市"
+ },
+ {
+  "name": "谢增标",
+  "co": "盾安环境",
+  "title": "总监",
+  "tel": "13750802780",
+  "mail": "xzb@outlook.com",
+  "city": "杭州"
+ },
+ {
+  "name": "徐刚",
+  "co": "杭叉集团股份有限公司",
+  "title": "技术中心副主任",
+  "tel": "18968159870",
+  "mail": "banhan@yeah.net",
+  "city": "浙江省杭州市临安区"
+ },
+ {
+  "name": "蒋高锋",
+  "co": "浙江皇马科技股份有限公司",
+  "title": "信息总监",
+  "tel": "18069502696",
+  "mail": "jgf@huangma.com",
+  "city": "绍兴"
+ },
+ {
+  "name": "夏渝陵",
+  "co": "安吉祖名豆制食品有限公司",
+  "title": "信息部经理",
+  "tel": "13173631155",
+  "mail": "13785178@qq.com",
+  "city": "湖州"
+ },
+ {
+  "name": "孙佳",
+  "co": "聚光科技",
+  "title": "信息经理",
+  "tel": "13757149250",
+  "mail": "14072641@Qq.com",
+  "city": "杭州"
+ },
+ {
+  "name": "吕先锋",
+  "co": "杭州中美华东制药江东有限公司",
+  "title": "经理",
+  "tel": "13067817813",
+  "mail": "2656218@qq.com",
+  "city": "杭州"
+ },
+ {
+  "name": "姚青青",
+  "co": "宁波中大力德智能传动股份有限公司",
+  "title": "信息化科长",
+  "tel": "18267438734",
+  "mail": "392939654@qq.com",
+  "city": "慈溪"
+ },
+ {
+  "name": "郑俐琳",
+  "co": "宇树科技股份有限公司",
+  "title": "信息化总监",
+  "tel": "13819492858",
+  "mail": "rd_zll@unitree.com",
+  "city": "杭州"
+ },
+ {
+  "name": "LI WEI（李为）",
+  "co": "浙江华友钴业股份有限公司",
+  "title": "总裁助理",
+  "tel": "19817051780",
+  "mail": "Allen_li@huayou.com",
+  "city": "嘉兴"
+ },
+ {
+  "name": "程华昌",
+  "co": "浙江健盛集团股份有限公司",
+  "title": "信息总监",
+  "tel": "15669086699",
+  "mail": "chc@jasanggroup.com",
+  "city": "杭州"
+ },
+ {
+  "name": "吴烟庆",
+  "co": "宁波市法莱欣科技有限公司",
+  "title": "主管",
+  "tel": "15057483901",
+  "mail": "44015336@qq.com",
+  "city": "宁波慈溪"
+ },
+ {
+  "name": "何飞",
+  "co": "浙江仙居制药销售有限公司",
+  "title": "信息部经理",
+  "tel": "15957607286",
+  "mail": "flyfox@xjpharma.com",
+  "city": "台州"
+ },
+ {
+  "name": "王兴",
+  "co": "浙江德斯泰新材料股份有限公司",
+  "title": "IT总监",
+  "tel": "17761228991",
+  "mail": "wxhi888@126.com",
+  "city": "台州"
+ },
+ {
+  "name": "陈立坤",
+  "co": "浙江恒逸集团有限公司",
+  "title": "项目经理",
+  "tel": "15988830453",
+  "mail": "2501238913@qq.com",
+  "city": "杭州市萧山区"
+ },
+ {
+  "name": "邱灵光",
+  "co": "杰克科技股份有限公司",
+  "title": "信息化高级总监",
+  "tel": "13857651464",
+  "mail": "Ling@chinajack.com",
+  "city": "台州"
+ },
+ {
+  "name": "方健",
+  "co": "雅戈尔",
+  "title": "总监",
+  "tel": "15958291900",
+  "mail": "17212459@qq.com",
+  "city": "宁波"
+ },
+ {
+  "name": "高会方",
+  "co": "美康生物",
+  "title": "信息部总监",
+  "tel": "18888692269",
+  "mail": "huifang.gao@nbmksw.com",
+  "city": "宁波"
+ },
+ {
+  "name": "韩皖",
+  "co": "浙江瑞银电子有限公司",
+  "title": "系统信息部经理",
+  "tel": "15268563389",
+  "mail": "hanw@reallin.com",
+  "city": "杭州"
+ },
+ {
+  "name": "于越",
+  "co": "铁流股份有限公司",
+  "title": "CIO",
+  "tel": "13616509400",
+  "mail": "yuy@chinaclutch.com",
+  "city": "杭州"
+ },
+ {
+  "name": "王伟",
+  "co": "宁波旭升集团",
+  "title": "CIO",
+  "tel": "13916683309",
+  "mail": "william.wang@nbxus.com",
+  "city": "宁波"
+ },
+ {
+  "name": "左昊",
+  "co": "浙江华友钴业股份有限公司",
+  "title": "运维专业工程师",
+  "tel": "17623176561",
+  "mail": "zuohao@huayou.com",
+  "city": "桐乡"
+ },
+ {
+  "name": "沈斌",
+  "co": "浙江华友钴业股份有限公司",
+  "title": "软件开发专业工程师",
+  "tel": "13216388865",
+  "mail": "smartbug@huayou.com",
+  "city": "浙江省桐乡市"
+ },
+ {
+  "name": "赵同辉",
+  "co": "宁波永成双海汽车部件股份有限公司",
+  "title": "信息化与运营总监",
+  "tel": "15906561000",
+  "mail": "zhaotonghui@yosun.net.cn",
+  "city": "宁波市"
+ },
+ {
+  "name": "陈高峰",
+  "co": "福莱特玻璃集团",
+  "title": "IT总监",
+  "tel": "13857332203",
+  "mail": "107816079@qq.com",
+  "city": "嘉兴"
+ },
+ {
+  "name": "林丐建",
+  "co": "浙江奥康鞋业股份有限公司",
+  "title": "信息技术中心总监",
+  "tel": "15726885685",
+  "mail": "lingj@aokang.com",
+  "city": "温州"
+ },
+ {
+  "name": "辛添缘",
+  "co": "浙江菲达环保科技股份有限公司",
+  "title": "主任科员",
+  "tel": "13587399035",
+  "mail": "497273832@qq.com",
+  "city": "绍兴诸暨"
+ },
+ {
+  "name": "靖鑫文",
+  "co": "鼎龙科技",
+  "title": "经理",
+  "tel": "19857155001",
+  "mail": "imascot@qq.com",
+  "city": "杭州"
+ },
+ {
+  "name": "朱浙军",
+  "co": "浙江德汇电子陶瓷有限公司",
+  "title": "数智化总监",
+  "tel": "18072866669",
+  "mail": "zhejun8@163.com",
+  "city": "杭州市"
+ },
+ {
+  "name": "石黎明",
+  "co": "浙江锦盛新材料股份有限公司",
+  "title": "信息部经理",
+  "tel": "13575510835",
+  "mail": "slm@zj-jinsheng.com",
+  "city": "绍兴"
+ },
+ {
+  "name": "葛明明",
+  "co": "中车集团杭州分公司",
+  "title": "数字化主管",
+  "tel": "13732203574",
+  "mail": "Gyx0520@163.com",
+  "city": "杭州"
+ },
+ {
+  "name": "姚波",
+  "co": "中电科技德清华莹电子有限公司",
+  "title": "主任",
+  "tel": "13515821430",
+  "mail": "yorbo007@dqhuaying.com",
+  "city": "湖州"
+ },
+ {
+  "name": "陈豫",
+  "co": "海翔药业",
+  "title": "董事长助理",
+  "tel": "13625766006",
+  "mail": "chenyu@hisoar.com",
+  "city": "台州"
+ },
+ {
+  "name": "高贺",
+  "co": "运达能源科技集团",
+  "title": "数字化总经理",
+  "tel": "15381199238",
+  "mail": "gaohe3566@163.com",
+  "city": "杭州"
+ },
+ {
+  "name": "王观林",
+  "co": "浙江佐力百草中药饮片有限公司",
+  "title": "信息总监",
+  "tel": "18157263336",
+  "mail": "admin@zjbaicao.com",
+  "city": "湖州"
+ },
+ {
+  "name": "周满园",
+  "co": "震裕科技",
+  "title": "数字化总监",
+  "tel": "15655300378",
+  "mail": "manual.zhou@zy-fst.com",
+  "city": "宁波"
+ },
+ {
+  "name": "周欢欢",
+  "co": "浙江久立特材科技股份有限公司",
+  "title": "信息部经理",
+  "tel": "13867281799",
+  "mail": "zhh@jiuli.com",
+  "city": "湖州市"
+ },
+ {
+  "name": "余文华",
+  "co": "宁波江丰电子材料股份有限公司",
+  "title": "数字化中心副总经理",
+  "tel": "13867823299",
+  "mail": "wenhua.yu@kfmic.com",
+  "city": "宁波"
+ },
+ {
+  "name": "朱玲",
+  "co": "联化科技",
+  "title": "IT负责人",
+  "tel": "13757670630",
+  "mail": "ling.zhu@lianhetech.com",
+  "city": "浙江台州"
+ },
+ {
+  "name": "单海群",
+  "co": "浙江亿利达风机股份有限公司",
+  "title": "信息管理部经理",
+  "tel": "13968649622",
+  "mail": "shanhaiqun@163.com",
+  "city": "台州市"
+ },
+ {
+  "name": "刘志",
+  "co": "杭州万事利丝绸文化股份有限公司",
+  "title": "信息中心总监",
+  "tel": "18968188861",
+  "mail": "liuzhi@wensli.cn",
+  "city": "杭州"
+ },
+ {
+  "name": "卢彬",
+  "co": "建新赵氏科技",
+  "title": "信息总监",
+  "tel": "18970387700",
+  "mail": "43643390@qq.com",
+  "city": "宁波"
+ },
+ {
+  "name": "袁建华",
+  "co": "华立科技",
+  "title": "It 总监",
+  "tel": "13957803839",
+  "mail": "Jianhua.yuan@holley.cn",
+  "city": "杭州"
+ },
+ {
+  "name": "白池标",
+  "co": "天能电池集团股份有限公司",
+  "title": "数字化总监",
+  "tel": "15715896833",
+  "mail": "baicb@tianneng.com",
+  "city": "湖州"
+ },
+ {
+  "name": "金国锋",
+  "co": "宁波德曼压缩机有限公司",
+  "title": "总监",
+  "tel": "13968275093",
+  "mail": "13968275093@163.com",
+  "city": "慈溪"
+ },
+ {
+  "name": "胡立成",
+  "co": "慈溪万能电子有限公司",
+  "title": "IT经理",
+  "tel": "15058882628",
+  "mail": "Hulichemg@126.com",
+  "city": "慈溪"
+ },
+ {
+  "name": "晋战强",
+  "co": "恒林家居",
+  "title": "ERP主管",
+  "tel": "18539131377",
+  "mail": "Blant2008@126.com",
+  "city": "湖州安吉"
+ },
+ {
+  "name": "卢雪民",
+  "co": "恒林家居股份有限公司",
+  "title": "CIO",
+  "tel": "18906720102",
+  "mail": "123081491@qq.com",
+  "city": "湖州"
+ },
+ {
+  "name": "江鑫",
+  "co": "路得坦摩",
+  "title": "CIO",
+  "tel": "15355824757",
+  "mail": "jx@roadtamer.com",
+  "city": "浙江湖州"
+ },
+ {
+  "name": "辛小鹏",
+  "co": "杭州汽轮新能源有限公司",
+  "title": "院长",
+  "tel": "18668106605",
+  "mail": "332133677@qq.com",
+  "city": "杭州"
+ },
+ {
+  "name": "顾炜",
+  "co": "欧诗漫生物股份",
+  "title": "it经理",
+  "tel": "15757269299",
+  "mail": "453902995@qq.com",
+  "city": "湖州"
+ },
+ {
+  "name": "林云兵",
+  "co": "杭州士兰微电子股份有限公司",
+  "title": "CIO",
+  "tel": "13588066818",
+  "mail": "linyb@silan.com.cn",
+  "city": "杭州市"
+ },
+ {
+  "name": "王磊",
+  "co": "浙江新维士生物科技有限公司",
+  "title": "IT总监",
+  "tel": "15088488095",
+  "mail": "kinglei521@163.com",
+  "city": "台州"
+ },
+ {
+  "name": "谢志大",
+  "co": "旭升集团",
+  "title": "IT基础架构高级经理",
+  "tel": "13656783770",
+  "mail": "zhida.xie@nbxus.com",
+  "city": "宁波市"
+ },
+ {
+  "name": "施洪洋",
+  "co": "杭州中惠智研科技有限公司",
+  "title": "信息总监",
+  "tel": "13067809359",
+  "mail": "Shy@ecubes.com",
+  "city": "杭州"
+ },
+ {
+  "name": "吴艺琼",
+  "co": "双林股份有限公司",
+  "title": "经理",
+  "tel": "18069229923",
+  "mail": "yqwu@shuanglin.com",
+  "city": "宁波"
+ },
+ {
+  "name": "王江伟",
+  "co": "浙江国贸集团",
+  "title": "高级专家",
+  "tel": "18905815078",
+  "mail": "wangjw@zibchina.com",
+  "city": "杭州"
+ },
+ {
+  "name": "项建华",
+  "co": "浙江鼎龙科技股份有限公司",
+  "title": "it经理",
+  "tel": "13588759923",
+  "mail": "jhxiangmail@163.com",
+  "city": "杭州"
+ },
+ {
+  "name": "孙贤专",
+  "co": "浙江宏昌电器科技股份有限公司",
+  "title": "信息总监",
+  "tel": "15858905146",
+  "mail": "sunxz@hongchang.com.cn",
+  "city": "金华"
+ },
+ {
+  "name": "郑宇",
+  "co": "知味观",
+  "title": "总监",
+  "tel": "18968058565",
+  "mail": "66831568@qq.com",
+  "city": "杭州"
+ },
+ {
+  "name": "梁杰",
+  "co": "杭州福恩股份有限公司",
+  "title": "总裁助理兼CIO",
+  "tel": "13675923648",
+  "mail": "starshining@163.com",
+  "city": "杭州"
+ },
+ {
+  "name": "王胜",
+  "co": "浙江物产中大线缆有限公司",
+  "title": "数字化总监",
+  "tel": "15268500790",
+  "mail": "15268500790@163.com",
+  "city": "湖州市"
+ },
+ {
+  "name": "叶旭峰",
+  "co": "浙江双羊集团有限公司",
+  "title": "信息化总监",
+  "tel": "13586870548",
+  "mail": "lewis@shuangyang-group.com",
+  "city": "宁波"
+ },
+ {
+  "name": "魏立",
+  "co": "海力新弘科技集团",
+  "title": "首席数字运营官",
+  "tel": "13666632970",
+  "mail": "13666632970@163.com",
+  "city": "杭州"
+ },
+ {
+  "name": "吴正初",
+  "co": "瑞立集团",
+  "title": "CIO",
+  "tel": "13967795036",
+  "mail": "wuzc@sorl.com.cn",
+  "city": "浙江瑞安"
+ },
+ {
+  "name": "胡旭波",
+  "co": "福斯达",
+  "title": "CIO",
+  "tel": "13777401920",
+  "mail": "xubo.hu@fortune-gas.com",
+  "city": "杭州"
+ },
+ {
+  "name": "杨赟",
+  "co": "浙江天杰实业股份有限公司",
+  "title": "智能服务部-主管",
+  "tel": "15088414571",
+  "mail": "1637163285@qq.com",
+  "city": "杭州"
+ },
+ {
+  "name": "徐曼婷",
+  "co": "艾康生物",
+  "title": "IT 总监",
+  "tel": "18157100011",
+  "mail": "marina.xu@aconlab.com.cn",
+  "city": "杭州"
+ },
+ {
+  "name": "林云辉",
+  "co": "万邦德医药控股集团股份有限公司",
+  "title": "信息化负责人",
+  "tel": "15857679008",
+  "mail": "linyh18@qq.com",
+  "city": "浙江省台州市温岭市"
+ },
+ {
+  "name": "曹玉林",
+  "co": "浙江凯航",
+  "title": "cio",
+  "tel": "15158808422",
+  "mail": "14041488@qq.com",
+  "city": "杭州"
+ },
+ {
+  "name": "罗永战",
+  "co": "迈得医疗工业设备股份有限公司",
+  "title": "运营总监",
+  "tel": "18057681234",
+  "mail": "410562905@qq.com",
+  "city": "台州"
+ },
+ {
+  "name": "王林",
+  "co": "浙江嘀视科技有限公司",
+  "title": "总监",
+  "tel": "18758032186",
+  "mail": "369957244@qq.com",
+  "city": "临安"
+ },
+ {
+  "name": "喻华",
+  "co": "古越龙山",
+  "title": "数改办主任",
+  "tel": "13575582428",
+  "mail": "yuhua@shaoxingwine.com.cn",
+  "city": "绍兴"
+ },
+ {
+  "name": "卜庆东",
+  "co": "浙江双环传动机械股份有限公司",
+  "title": "IT经理",
+  "tel": "13732135661",
+  "mail": "qingdongbu@gearsnet.com",
+  "city": "杭州"
+ },
+ {
+  "name": "黎光",
+  "co": "花西孑",
+  "title": "CIO",
+  "tel": "13958004598",
+  "mail": "Hzlg@126.com",
+  "city": "杭州"
+ }
+]
