@@ -2144,7 +2144,11 @@ def _thin(d):
 def ai_dossier(code, nm, p, finding):
     """对一家公司做一次自动深查，返回 dossier dict；证据不足则返回 None"""
     if not GLM_KEY: return None
-    nm = (nm or "").strip()
+    nm = re.sub(r"<[^>]+>", "", (nm or "")).strip()      # 公告标题带 <em> 高亮标签，先剥掉
+    ann0 = (ANN_TEXT.get(code) or {}).get("x", "")
+    if len(nm) < 2 or nm.isdigit():                      # 名称缺失时从公告正文的「证券简称：」补
+        m0 = re.search(r"证券简称[：:]\s*([^ \n，,、]{2,10})", ann0 or "")
+        nm = (m0.group(1).strip() if m0 else nm)
     if len(nm) < 2: return None
     logs = []
     qs = [f"{nm} 海外 建厂 投资 新基地 扩产 2025 2026",
@@ -2199,6 +2203,10 @@ def ai_dossier(code, nm, p, finding):
  第3步 建立可信：给一个他能验证的同类事实或行业口径（不许报我们自己客户名字）
  第4步 约见：给一个 15 分钟的具体议题，不是"介绍一下产品"
 
+【判定红线】本次公告动作若是 出售/处置/转让/租赁/变更记账本位币/提供担保/回购/分红/人事变动，
+而不是新建或扩建产能（含海外新基地、海外扩产、国内新基地），demand 必须判"否"，
+demand_reason 写"公告属XX动作，不构成该产品选型需求"，proj 全部填空字符串。不要把处置资产说成要建厂。
+
 say 的三条禁令：不提"我们想了解贵司需求"；不提我们产品名；不空泛寒暄。要说他此刻正头疼的具体事（爬坡、多厂标准不一、海外客户审核、追溯、换线效率），一句话。
 to 不许写"负责人""决策者"这类泛称；写具体部门或具体岗位名（用材料里的叫法，材料没有就写"（推断）"）。
 材料不够就少写，next 里说明先确认什么。宁可少，不许编，不许套模板。
@@ -2210,6 +2218,7 @@ to 不许写"负责人""决策者"这类泛称；写具体部门或具体岗位�
 {{
  "demand":"是|否|待验证",           // 该信号是否会引出上述产品的选型需求（你自己的判断）
  "demand_reason":"60字内，依据哪条材料做出的判断",
+ "proj":{{"base":"项目所在地（国家+城市/州，材料原文）","invest":"投资额（原文，如 4.35亿元 / 22572.70万元）","stage":"当前阶段：已立项|已签约|已奠基|土建中|设备进场|试生产|已投产（只写材料明确写到的）","eta":"投产或计划投产时间（原文口径，如 2026Q1 / 2026年底）","cap":"产能（原文，如 年产3000万套 / 2亿颗）"}}, // 非建厂类信号全部填空字符串，禁止推测
  "signal":"100-180字，把关键事实串成一段：哪条公告/材料（时间）、在哪个基地或项目、产能/金额/产品、投产或推进节点、原文原话。只写材料里有的，不许概括成一句话。",
  "region":"大区·省，如 长三角·浙江；大区只能是 长三角|珠三角|京津冀|华中|华南|西南|西北|华东|华北|东北",
  "grade":"高|中|低",                  // 现在打它的优先级
@@ -2361,6 +2370,9 @@ to 不许写"负责人""决策者"这类泛称；写具体部门或具体岗位�
           "demand": d.get("demand") or "待验证",
           "demand_reason": (d.get("demand_reason") or "")[:400],
           "signal": (d.get("signal") or "")[:900],
+          "proj": {k: str((d.get("proj") or {}).get(k) or "")[:120]
+                   for k in ("base", "invest", "stage", "eta", "cap")
+                   if str((d.get("proj") or {}).get(k) or "").strip()},
           "grade": d.get("grade") if d.get("grade") in ("高","中","低") else "中",
           "region": region if region else "",
           "auto": True, "model": model,
@@ -2603,11 +2615,12 @@ def ai_research_pass():
     todo.sort(key=lambda x: (0 if x[3].get("key") == "PLEX" else 1, x[0]))
     if todo:
         log(f"待 AI 深查（仅高优先窗口期）{len(todo)} 家，本次上限 {AI_MAX} 家")
+    _dcnt = 0        # 深查单独计额度，不被滚动刷新吃掉（刷新另算 5 家/轮）
     for _age, c, nm, p, h in todo:
-        if done >= AI_MAX: break
+        if _dcnt >= AI_MAX: break
         log(f"  AI 深查：{nm} [{p['key']}]")
         ds = ai_dossier(c, nm, p, h)
-        done += 1
+        _dcnt += 1
         if ds:
             PRODUCT_DOSSIERS[c] = ds
             _AI_CACHE[c] = ds
@@ -2660,6 +2673,12 @@ def card_for(f):
                  ' <span style="color:' + _dc + ';font-weight:700">选型判断：' + esc(ai.get("demand","")) + '</span>'
                  '<span style="color:#5a6b7b"> —— ' + esc(ai.get("demand_reason","")) + '</span></div>'
                  '<div style="font-size:12px;color:#33414f;line-height:1.6">🔎 信号：' + esc(ai.get("signal","")) + '</div>'
+                 + (lambda _pj: ('<div style="display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 2px">'
+                    + ''.join('<div style="background:#fff;border:1px solid #dfe6ee;border-radius:6px;padding:3px 8px;font-size:11.5px;color:#33475b"><b>' + esc(k) + '</b> ' + esc(v) + '</div>'
+                              for k, v in [("📍 地点", _pj.get("base")), ("💰 投资额", _pj.get("invest")),
+                                           ("🏗 当前阶段", _pj.get("stage")), ("📅 投产/计划", _pj.get("eta")),
+                                           ("⚙ 产能", _pj.get("cap"))] if (v or "").strip())
+                    + '</div>'))(ai.get("proj") or {})
                  + (('<div style="font-size:12px;color:#0b6bcb;line-height:1.6">👤 ' + esc(ai.get("chief","")) + '</div>')
                   if not (ai.get("deciders") and (ai.get("chief") or "").startswith("未具名")) else '')
                  + _srchtml + _inetxt + '</div>')
