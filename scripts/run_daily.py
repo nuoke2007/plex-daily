@@ -22,6 +22,71 @@ def log(msg):
     log_lines.append(line)
     print(line)
 
+# ---- 公告正文：A 股客户「何时建厂/投多少/到哪一步/投产时间」都在自己公告里，这是最硬且不依赖搜索的材料源 ----
+ANN_TEXT = {}
+ANN_FILE = DATA / "ann_texts.json"
+
+def _load_ann_texts():
+    try:
+        if ANN_FILE.exists():
+            d = json.loads(ANN_FILE.read_text(encoding="utf-8"))
+            if isinstance(d, dict): ANN_TEXT.update(d)
+    except Exception:
+        pass
+
+def _save_ann_texts():
+    try:
+        DATA.mkdir(exist_ok=True)
+        keep = sorted(ANN_TEXT.items(), key=lambda kv: (kv[1] or {}).get("t", ""), reverse=True)[:150]
+        ANN_FILE.write_text(json.dumps(dict(keep), ensure_ascii=False), encoding="utf-8")
+    except Exception as ex:
+        log("公告正文存档失败：" + str(ex)[:60])
+
+_PDFR = {"v": "unset"}
+
+def _pdf_reader():
+    """pypdf 优先；CI 没装就运行时装（workflow 不归我们改）"""
+    if _PDFR["v"] != "unset": return _PDFR["v"]
+    try:
+        from pypdf import PdfReader
+        _PDFR["v"] = PdfReader
+        return PdfReader
+    except Exception:
+        try:
+            import subprocess
+            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pypdf"], timeout=240, check=False)
+            from pypdf import PdfReader
+            _PDFR["v"] = PdfReader
+            return PdfReader
+        except Exception as ex:
+            log("pypdf 不可用，公告正文跳过：" + str(ex)[:40])
+            _PDFR["v"] = None
+            return None
+
+def ann_text_for(adj, sec=""):
+    """把巨潮公告 PDF 抽成正文（前 6 页、截 4200 字），按证券代码缓存"""
+    if not adj: return ""
+    key = (sec or adj).strip()
+    c = ANN_TEXT.get(key)
+    if c and (c.get("x") or ""): return c["x"]
+    R = _pdf_reader()
+    if not R: return ""
+    try:
+        url = "http://static.cninfo.com.cn/" + adj.lstrip("/")
+        raw = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}),
+                                    timeout=45).read()
+        rd = R(io.BytesIO(raw))
+        txt = "".join((pg.extract_text() or "") for pg in rd.pages[:6])
+        txt = re.sub(r"[ \t]+", " ", txt)
+        txt = re.sub(r"\n{2,}", "\n", txt).strip()[:4200]
+        if len(txt) < 120: return ""
+        ANN_TEXT[key] = {"x": txt, "t": TODAY, "u": adj}
+        log("    公告正文已抽取（%s）%d 字" % (sec, len(txt)))
+        return txt
+    except Exception as ex:
+        log("    公告正文抽取失败（%s）：%s" % (sec, str(ex)[:40]))
+        return ""
+
 # ============================================================
 # 1. 内置种子 case（来自此前已完成的两轮验证；不要让仪表盘是空的）
 # ============================================================
@@ -709,7 +774,7 @@ for p in PRODUCTS:
     hits = []
     _loc = set()
     for kw in p["scan_kw"]:
-        for col in ("szse", "sse"):
+        for col in ("szse",):
             try:
                 data = fetch_cninfo(kw, column=col, days=365, page_size=30)
                 anns = data.get("announcements") or []
@@ -1893,71 +1958,6 @@ def _clean_ladder(x, limit=4, allowed=()):
 _DEPT_WORDS = ("信息中心","信息化","数字化","智能制造","制造运营","生产制造","生产计划","工艺","设备","IT部","IT 部","信息技术","生产管理","工程部","技术中心","供应链","物流","品质","质量")
 _LADDER_BAN = ("访问官网","官网查找","查找联系方式","官网","约会议","开会","进一步了解","决策者","我们想了解","罗克韦尔/PTC 的","我们可以满足","最终决策","负责人（","电话沟通")
 
-# ---- 公告正文：A 股客户「何时建厂/投多少/到哪一步/投产时间」都在自己公告里，这是最硬且不依赖搜索的材料源 ----
-ANN_TEXT = {}
-ANN_FILE = DATA / "ann_texts.json"
-
-def _load_ann_texts():
-    try:
-        if ANN_FILE.exists():
-            d = json.loads(ANN_FILE.read_text(encoding="utf-8"))
-            if isinstance(d, dict): ANN_TEXT.update(d)
-    except Exception:
-        pass
-
-def _save_ann_texts():
-    try:
-        DATA.mkdir(exist_ok=True)
-        keep = sorted(ANN_TEXT.items(), key=lambda kv: (kv[1] or {}).get("t", ""), reverse=True)[:150]
-        ANN_FILE.write_text(json.dumps(dict(keep), ensure_ascii=False), encoding="utf-8")
-    except Exception as ex:
-        log("公告正文存档失败：" + str(ex)[:60])
-
-_PDFR = {"v": "unset"}
-
-def _pdf_reader():
-    """pypdf 优先；CI 没装就运行时装（workflow 不归我们改）"""
-    if _PDFR["v"] != "unset": return _PDFR["v"]
-    try:
-        from pypdf import PdfReader
-        _PDFR["v"] = PdfReader
-        return PdfReader
-    except Exception:
-        try:
-            import subprocess
-            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pypdf"], timeout=240, check=False)
-            from pypdf import PdfReader
-            _PDFR["v"] = PdfReader
-            return PdfReader
-        except Exception as ex:
-            log("pypdf 不可用，公告正文跳过：" + str(ex)[:40])
-            _PDFR["v"] = None
-            return None
-
-def ann_text_for(adj, sec=""):
-    """把巨潮公告 PDF 抽成正文（前 6 页、截 4200 字），按证券代码缓存"""
-    if not adj: return ""
-    key = (sec or adj).strip()
-    c = ANN_TEXT.get(key)
-    if c and (c.get("x") or ""): return c["x"]
-    R = _pdf_reader()
-    if not R: return ""
-    try:
-        url = "http://static.cninfo.com.cn/" + adj.lstrip("/")
-        raw = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}),
-                                    timeout=45).read()
-        rd = R(io.BytesIO(raw))
-        txt = "".join((pg.extract_text() or "") for pg in rd.pages[:6])
-        txt = re.sub(r"[ \t]+", " ", txt)
-        txt = re.sub(r"\n{2,}", "\n", txt).strip()[:4200]
-        if len(txt) < 120: return ""
-        ANN_TEXT[key] = {"x": txt, "t": TODAY, "u": adj}
-        log("    公告正文已抽取（%s）%d 字" % (sec, len(txt)))
-        return txt
-    except Exception as ex:
-        log("    公告正文抽取失败（%s）：%s" % (sec, str(ex)[:40]))
-        return ""
-
 def _facts(nm, hits):
     """从真实抓回材料里抽“硬事实”：部门名/电话/招聘岗位/招标公示/海外基地/时间点。
     模型只能基于这些事实编搭线步骤，写不出具体通道就说明这家公司材料不够。"""
@@ -2501,7 +2501,7 @@ def queue_pass():
 
 def _sec_name(code):
     """按股票代码反查公司简称（老档案 name 为空时用），查不到返回空串"""
-    for col in ("szse", "sse"):
+    for col in ("szse",):
         try:
             data = fetch_cninfo(code, column=col, days=365, page_size=5)
             for a in (data.get("announcements") or []):
