@@ -1588,12 +1588,20 @@ HQ_REGION={
 def region_of(code, name=""):
     c=(code or "").replace(".SH","").replace(".SZ","").replace(".BJ","").strip()
     _rm=_load_region_map()
+    if not _rm:                                     # 表没载入就直读文件，别让区域退回单省
+        try:
+            _rm=json.loads(Path("data/hq_region.json").read_text(encoding="utf-8"))
+            log(f"[区域] 缓存为空，直读 hq_region.json：{len(_rm)} 家")
+        except Exception as e:
+            log(f"[区域] 直读失败：{e}"); _rm={}
     if c and c.isdigit() and c.zfill(6) in _rm:
         return _rm[c.zfill(6)]              # 精确到省·市（按注册地）
     if name and ("n:"+name) in _rm:
         return _rm["n:"+name]               # 未上市/无代码企业按名字索引
     if c and c.zfill(6) in HQ_REGION:
-        return HQ_REGION[c.zfill(6)].split("·")[-1]
+        _v=HQ_REGION[c.zfill(6)]
+        if _v.count("·") < 1: log(f"[区域] 只有单级：{c} {name} -> {_v}")
+        return _v
     return "待核"
 
 
