@@ -1226,7 +1226,8 @@ if(inp){ inp.oninput=apply; }
   <div class="prod-b" style="grid-template-columns:1fr">
     <div>
       <div style="font-size:12.5px;color:#33475b;margin:2px 0 10px">🆕 今日自动线索 <b style="color:#003DA5">{total}</b> 条 · 已按优先级排序（高在前）</div>
-      <div class="rg-bar" id="rgbar">📍 按总部区域筛选：{chips}<input class="srch" type="search" placeholder="🔍 搜公司名 / 股票代码 / 行业（如 安琪、600298）" autocomplete="off"></div>
+      {_cio_entry}
+<div class="rg-bar" id="rgbar">📍 按总部区域筛选：{chips}<input class="srch" type="search" placeholder="🔍 搜公司名 / 股票代码 / 行业（如 安琪、600298）" autocomplete="off"></div>
       <div class="srch-empty">没有匹配的线索 —— 用下面的「即查模式」查这家公司</div>
       {cards}
       {qk_panel(p["key"], p["who"], p["three"], p["hook"], PRODUCT_WHO_ROLE.get(p["key"],("信息化/数字化负责人",""))[0])}
@@ -3175,6 +3176,15 @@ def _ai_archive():
             '<th style="text-align:left">判断</th><th style="text-align:left">决策人</th><th style="text-align:left">邮箱</th></tr>'
             + "".join(rows) + '</table>')
 ai_archive_html=_ai_archive()
+try:                                    # 活动名录（人工导入，主办方可代约）
+    _cj = json.loads((DATA / "cio_data.json").read_text(encoding="utf-8"))
+    _cio_n, _cio_a = len(_cj["rows"]), _cj["stats"]["A"]
+except Exception:
+    _cio_n = _cio_a = 0
+_cio_entry = (('<div style="margin:-4px 0 14px"><a href="cio.html" style="display:inline-block;background:#fff;'
+               'border:1px solid #003DA5;color:#003DA5;border-radius:8px;padding:7px 14px;font-size:12.5px;'
+               'font-weight:700;text-decoration:none">🤝 浙江 CIO 百人会参会名录 · ' + str(_cio_n) + ' 家'
+               '（A 级 ' + str(_cio_a) + ' 家建议主办方代约）→</a></div>') if _cio_n else '')
 plex_body=f"""
 <div class="top"><h1><img class="hdrlogo" src="logo-plex.png" alt=""> PLEX 每日商机 · 今天该干什么</h1></div>
 <div class="kpis">
