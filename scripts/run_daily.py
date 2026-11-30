@@ -2998,6 +2998,11 @@ if _tsl:
 
 _probe_sources()
 
+queue_pass()
+ai_research_pass()
+cards_win="".join(card_for(f) for f in new_findings if f.get("phase")=="window")
+cards_fresh="".join(card_for(f) for f in new_findings if f.get("phase")=="fresh")
+cards_old="".join(card_for(f) for f in new_findings if f.get("phase")=="old")
 # ===== 活动名录（浙江 CIO 百人会）并入商机系统 =====
 def _cio_load():
     try:
@@ -3010,6 +3015,8 @@ def _cio_load():
 def _cio_key(x):
     c = (x.get("code") or "").strip()
     if c:
+        if c in LEADS:                      # 同一家已有公告线索，活动名录用独立键，避免互相覆盖
+            return c + "C", c
         return c, c
     return "CIO" + hashlib.md5((x.get("co") or "").encode("utf-8")).hexdigest()[:6].upper(), ""
 
@@ -3065,11 +3072,6 @@ _cio_sec = ('<div class="sec" id="ciosec"><div class="sec-h">🤝 活动名录 �
 if _cio_a:
     log(f"活动名录并入商机：A 级 {len(_cio_a)} 家")
 
-queue_pass()
-ai_research_pass()
-cards_win="".join(card_for(f) for f in new_findings if f.get("phase")=="window")
-cards_fresh="".join(card_for(f) for f in new_findings if f.get("phase")=="fresh")
-cards_old="".join(card_for(f) for f in new_findings if f.get("phase")=="old")
 n_window=len([f for f in new_findings if f.get("phase")=="window"])
 # PLEX 区域筛选条
 _plex_rg=[]
@@ -3245,13 +3247,13 @@ def _ai_archive():
 ai_archive_html=_ai_archive()
 try:                                    # 活动名录（人工导入，主办方可代约）
     _cj = json.loads((DATA / "cio_data.json").read_text(encoding="utf-8"))
-    _cio_n, _cio_a = len(_cj["rows"]), _cj["stats"]["A"]
+    _cio_cnt, _cio_an = len(_cj["rows"]), _cj["stats"]["A"]
 except Exception:
-    _cio_n = _cio_a = 0
+    _cio_cnt = _cio_an = 0
 _cio_entry = (('<div style="margin:-4px 0 14px"><a href="cio.html" style="display:inline-block;background:#fff;'
                'border:1px solid #003DA5;color:#003DA5;border-radius:8px;padding:7px 14px;font-size:12.5px;'
-               'font-weight:700;text-decoration:none">🤝 浙江 CIO 百人会参会名录 · ' + str(_cio_n) + ' 家'
-               '（A 级 ' + str(_cio_a) + ' 家建议主办方代约）→</a></div>') if _cio_n else '')
+               'font-weight:700;text-decoration:none">🤝 浙江 CIO 百人会参会名录 · ' + str(_cio_cnt) + ' 家'
+               '（A 级 ' + str(_cio_an) + ' 家已并入商机）→</a></div>') if _cio_cnt else '')
 plex_body=f"""
 <div class="top"><h1><img class="hdrlogo" src="logo-plex.png" alt=""> PLEX 每日商机 · 今天该干什么</h1></div>
 <div class="kpis">
