@@ -1849,44 +1849,58 @@ def _ai_providers():
                    os.environ["OPENROUTER_KEY"], os.environ.get("OPENROUTER_MODEL", "deepseek/deepseek-chat-v3-0324:free")))
     return ps
 
+def _ai_once(url, key, model, system, user):
+    """单次调用 + 解析；成功返回 (obj, label)，失败抛异常或返回 (None, txt)"""
+    d = _http_json(url,
+        {"model": model, "messages": [{"role": "system", "content": system},
+                                      {"role": "user", "content": user}],
+         "temperature": 0.1, "stream": False, "max_tokens": 4096},
+        ({"Authorization": f"Bearer {key}"} if key else {}), timeout=120)
+    msg = (d.get("choices") or [{}])[0].get("message") or {}
+    txt = (msg.get("content") or msg.get("reasoning_content") or "")
+    txt = re.sub(r"```json|```", "", txt).strip()
+    s, e = txt.find("{"), txt.rfind("}")
+    if s < 0 or e <= s:
+        return None
+    raw = txt[s:e + 1]
+    for _fix in (lambda x: x,
+                 lambda x: re.sub(r",\s*([}\]])", r"\1", x),                  # 尾逗号
+                 lambda x: re.sub(r"\\(?![\"\\/bfnrtu])", r"", x)):         # 非法转义
+        try:
+            return json.loads(_fix(raw))
+        except Exception:
+            continue
+    return None
+
+
 def glm_json(system, user):
     ps = _ai_providers()
     if not ps: return None, None
     for i, (prov, url, key, model) in enumerate(ps):
-        if prov == "glm" and _GLM_DEAD["v"] and (time.time() - _GLM_DEAD["t"]) < 120:
-            continue
-        if prov == "glm" and _GLM_DEAD["v"]:
-            if (time.time() - _GLM_DEAD["t"]) < 120:
+        if prov == "glm":
+            if _GLM_DEAD["v"] and (time.time() - _GLM_DEAD["t"]) < 60:
                 continue                                # 冷却期内先走备用通道
-            _GLM_DEAD["v"] = False                      # 冷却结束，再给 GLM 一次机会
-        try:
-            d = _http_json(url,
-                {"model": model, "messages": [{"role":"system","content":system},
-                                              {"role":"user","content":user}],
-                 "temperature": 0.1, "stream": False, "max_tokens": 4096},
-                ({"Authorization": f"Bearer {key}"} if key else {}), timeout=120)
-            msg = (d.get("choices") or [{}])[0].get("message") or {}
-            txt = (msg.get("content") or msg.get("reasoning_content") or "")
-            txt = re.sub(r"```json|```", "", txt).strip()
-            s, e = txt.find("{"), txt.rfind("}")
-            if s >= 0 and e > s:
-                raw = txt[s:e+1]
-                for _fix in (lambda x: x,
-                             lambda x: re.sub(r",\s*([}\]])", r"\1", x),                       # 尾逗号
-                             lambda x: re.sub(r"\\(?![\"\\/bfnrtu])", r"", x)):            # 非法转义
-                    try:
-                        return json.loads(_fix(raw)), f"{prov}:{model}"
-                    except Exception:
-                        continue
-        except Exception as ex:
-            msg = str(ex)[:80]
-            log(f"    {prov}:{model} 不可用：{msg}")
-            if prov == "glm" and any(k in msg for k in ("429", "1305", "额度", "402", "quota")):
-                log("    GLM 限流，冷却 120 秒，本轮先用备用通道")
-                _GLM_DEAD["v"] = True; _GLM_DEAD["t"] = time.time()
-                continue
-            time.sleep(2 + (i % 3) * 3)      # 轻退避，别把整轮跑成等待
+            if _GLM_DEAD["v"]:
+                _GLM_DEAD["v"] = False                  # 冷却结束，再给 GLM 一次机会
+        tries = 2 if prov == "pollinations" else 1      # 公共通道偶发断句，重试一次
+        for att in range(tries):
+            try:
+                obj = _ai_once(url, key, model, system, user)
+            except Exception as ex:
+                msg = str(ex)[:80]
+                log(f"    {prov}:{model} 不可用：{msg}")
+                if prov == "glm" and any(k in msg for k in ("429", "1305", "额度", "402", "quota")):
+                    log("    GLM 限流，冷却 60 秒，本轮先用备用通道")
+                    _GLM_DEAD["v"] = True; _GLM_DEAD["t"] = time.time()
+                break
+            if obj is not None:
+                return obj, f"{prov}:{model}"
+            if att == 0:
+                time.sleep(4); continue
+            break
+        time.sleep(1 + (i % 2) * 2)
     return None, None
+
 
 def _load_ai_cache():
     try:
