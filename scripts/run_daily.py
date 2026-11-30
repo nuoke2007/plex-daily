@@ -2249,6 +2249,18 @@ def ai_dossier(code, nm, p, finding):
         hits.insert(0, {"url": finding.get("url", ""),
                         "title": "公告全文：" + (finding.get("title") or ""),
                         "content": ann})
+    _fac = (_load_chain_facts().get(nm) or {})     # 供应链名单里人工核过的海外建厂事实，必须进素材
+    if _fac:
+        _ftxt = ("【已人工核过的海外项目事实】基地：" + str(_fac.get("base") or "—")
+                 + "；投资：" + str(_fac.get("invest") or "—")
+                 + "；开工/签约：" + str(_fac.get("start") or "—")
+                 + "；当前阶段：" + str(_fac.get("stage") or "—")
+                 + "；投产口径：" + str(_fac.get("plan") or "—")
+                 + "；产能：" + str(_fac.get("capacity") or "—")
+                 + "；最新进展：" + str(_fac.get("latest") or "—")
+                 + "；来源：" + str(_fac.get("src_name") or "公告/研报"))
+        hits.insert(0, {"url": _fac.get("src") or finding.get("url", ""),
+                        "title": "海外基地事实卡（人工核实）", "content": _ftxt})
     if not hits:
         log("    未检索到任何材料，跳过")
         return None
@@ -2659,6 +2671,16 @@ def ai_research_pass():
     if not GLM_KEY:
         log("未配置 GLM_KEY，跳过 AI 自动深查（页面照常生成）")
         return
+    try:                                        # 判"否"但有人工核过的海外基地事实 → 一定是判错了，清档重查
+        _fac0 = _load_chain_facts()
+        for _c, _d0 in list(PRODUCT_DOSSIERS.items()):
+            _n0 = str(_d0.get("name") or "")
+            if _d0.get("demand") == "否" and (_fac0.get(_n0) or {}).get("base"):
+                PRODUCT_DOSSIERS.pop(_c, None); _AI_CACHE.pop(_c, None)
+                log(f"  清档重查（有人工核过的海外基地）：{_n0} {_c}")
+        if PRODUCT_DOSSIERS: _save_ai_cache()
+    except Exception as _e:
+        log(f"  清档失败：{_e}")
     done = _refresh_pass(AI_MAX, REFRESH_MAX, PRODUCT_DOSSIERS, _AI_CACHE, HQ_REGION)
     if done: _save_ai_cache()
 
