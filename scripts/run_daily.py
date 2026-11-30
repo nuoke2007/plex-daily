@@ -1181,7 +1181,7 @@ def render_product(p):
                      f'{contact_links(code,nm,ask,role=_role,why=_why,grade=g)}'
                      f'<div style="margin-top:8px"><a class="btn btn-link" href="{h["url"]}" target="_blank">📄 看公告原文</a></div>')
             LEADS.setdefault(_lk, {"n": nm, "s": code, "g": g, "loc": _loc or "—",
-                                   "rg": rg, "sum": _brief(judge, 90), "b": _body, "p": h["url"],
+                                   "rg": reg, "sum": _brief(judge, 90), "b": _body, "p": h["url"],
                                    "pk": p["key"]})
             cards+=(f'<a class="lead lead-row" data-rg="{esc(rg)}" href="lead.html?c={esc(_lk)}">'
               f'<span class="lr-g">{g}</span><span class="lr-nm">{esc(nm)}</span>'
