@@ -2064,6 +2064,19 @@ def _mailbox_html(ds, escfn=None, mailto=True):
             '<div style="font-size:12px;font-weight:700;color:#0b6bcb">📮 可用邮箱（从真到猜，按顺序试）</div>'
             + "".join(rows) + '</div>')
 
+def _proj_html(proj, esc):
+    """海外/新基地项目要素条：地点·投资额·当前阶段·投产时间·产能（只显示材料里有的）"""
+    if not isinstance(proj, dict): return ""
+    cells = [("📍 地点", proj.get("base")), ("💰 投资额", proj.get("invest")),
+             ("🏗 当前阶段", proj.get("stage")), ("📅 投产/计划", proj.get("eta")),
+             ("⚙ 产能", proj.get("cap"))]
+    cells = [(k, str(v)) for k, v in cells if str(v or "").strip()]
+    if not cells: return ""
+    return ('<div style="display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 2px">'
+            + ''.join('<div style="background:#fff;border:1px solid #dfe6ee;border-radius:6px;padding:3px 8px;font-size:11.5px;color:#33475b"><b>'
+                      + esc(k) + '</b> ' + esc(v) + '</div>' for k, v in cells)
+            + '</div>')
+
 def _plan_html(ds, escfn=None):
     """怎么找人：窗口 → 该找哪个部门 → 搭线梯子 → 开场白 → 反证 → 今天做什么"""
     esc = escfn or (lambda x: x)
@@ -2673,12 +2686,7 @@ def card_for(f):
                  ' <span style="color:' + _dc + ';font-weight:700">选型判断：' + esc(ai.get("demand","")) + '</span>'
                  '<span style="color:#5a6b7b"> —— ' + esc(ai.get("demand_reason","")) + '</span></div>'
                  '<div style="font-size:12px;color:#33414f;line-height:1.6">🔎 信号：' + esc(ai.get("signal","")) + '</div>'
-                 + (lambda _pj: ('<div style="display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 2px">'
-                    + ''.join('<div style="background:#fff;border:1px solid #dfe6ee;border-radius:6px;padding:3px 8px;font-size:11.5px;color:#33475b"><b>' + esc(k) + '</b> ' + esc(v) + '</div>'
-                              for k, v in [("📍 地点", _pj.get("base")), ("💰 投资额", _pj.get("invest")),
-                                           ("🏗 当前阶段", _pj.get("stage")), ("📅 投产/计划", _pj.get("eta")),
-                                           ("⚙ 产能", _pj.get("cap"))] if (v or "").strip())
-                    + '</div>'))(ai.get("proj") or {})
+                 + _proj_html(ai.get("proj") or {}, esc)
                  + (('<div style="font-size:12px;color:#0b6bcb;line-height:1.6">👤 ' + esc(ai.get("chief","")) + '</div>')
                   if not (ai.get("deciders") and (ai.get("chief") or "").startswith("未具名")) else '')
                  + _srchtml + _inetxt + '</div>')
