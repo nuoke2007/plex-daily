@@ -2064,10 +2064,32 @@ def _mailbox_html(ds, escfn=None, mailto=True):
             '<div style="font-size:12px;font-weight:700;color:#0b6bcb">📮 可用邮箱（从真到猜，按顺序试）</div>'
             + "".join(rows) + '</div>')
 
+OVERSEAS_KW = ("泰国","越南","马来西亚","马来西亚","墨西哥","匈牙利","波兰","印度","印尼","斯洛伐克","西班牙",
+               "德国","罗马尼亚","突尼斯","美国","加拿大","巴西","土耳其","埃及","塞尔维亚","捷克","法国","意大利",
+               "日本","韩国","新加坡","菲律宾","摩洛哥","南非","沙特","阿联酋","瑞典","荷兰","英国","比利时","奥地利",
+               "丹麦","芬兰","挪威","俄罗斯","乌兹别克","哈萨克","阿根廷","智利","秘鲁","哥伦比亚","澳大利亚","新西兰",
+               "伊朗","巴基斯坦","孟加拉","缅甸","柬埔寨","老挝","葡萄牙","希腊","爱尔兰","瑞士","以色列","卡塔尔")
+
+def _proj_of(code, nm, ai):
+    """项目要素：优先用 AI 抽到的 proj，没有则回填 chain_facts（手工核过的事实），再回填档案 hq"""
+    _p = dict((ai or {}).get("proj") or {})
+    if not any(str(v or "").strip() for v in _p.values()):
+        fa = (_load_chain_facts().get(nm) or {}) if nm else {}
+        _p = {"base": fa.get("base") or "", "invest": fa.get("invest") or "",
+              "stage": fa.get("stage") or "", "eta": fa.get("plan") or fa.get("start") or "",
+              "cap": fa.get("capacity") or ""}
+    if not any(str(v or "").strip() for v in _p.values()):
+        hq0 = ((ai or {}).get("hq") or "")
+        _p = {"base": hq0} if hq0 else {}
+    return _p
+
+
 def _proj_html(proj, esc):
     """海外/新基地项目要素条：地点·投资额·当前阶段·投产时间·产能（只显示材料里有的）"""
     if not isinstance(proj, dict): return ""
-    cells = [("📍 地点", proj.get("base")), ("💰 投资额", proj.get("invest")),
+    b0 = str(proj.get("base") or "")
+    _tag = ("🌍 海外" if any(k in b0 for k in OVERSEAS_KW) else ("🇨🇳 国内" if b0 else ""))
+    cells = [(("📍 地点 " + _tag) if _tag else "📍 地点", proj.get("base")), ("💰 投资额", proj.get("invest")),
              ("🏗 当前阶段", proj.get("stage")), ("📅 投产/计划", proj.get("eta")),
              ("⚙ 产能", proj.get("cap"))]
     cells = [(k, str(v)) for k, v in cells if str(v or "").strip()]
@@ -2686,7 +2708,7 @@ def card_for(f):
                  ' <span style="color:' + _dc + ';font-weight:700">选型判断：' + esc(ai.get("demand","")) + '</span>'
                  '<span style="color:#5a6b7b"> —— ' + esc(ai.get("demand_reason","")) + '</span></div>'
                  '<div style="font-size:12px;color:#33414f;line-height:1.6">🔎 信号：' + esc(ai.get("signal","")) + '</div>'
-                 + _proj_html(ai.get("proj") or {}, esc)
+                 + _proj_html(_proj_of(code, nm, ai), esc)
                  + (('<div style="font-size:12px;color:#0b6bcb;line-height:1.6">👤 ' + esc(ai.get("chief","")) + '</div>')
                   if not (ai.get("deciders") and (ai.get("chief") or "").startswith("未具名")) else '')
                  + _srchtml + _inetxt + '</div>')
