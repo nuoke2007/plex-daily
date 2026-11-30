@@ -1,0 +1,674 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>浙江 CIO 百人会 · 参会企业筛选</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f8fb;color:#1f2d3d}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:21px;color:#003DA5;font-weight:800}
+.sub{color:#5a6b7d;font-size:12.5px;margin:6px 0 18px;line-height:1.8}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 18px}
+.kpi{background:#fff;border:1px solid #e3ebf3;border-radius:10px;padding:12px 14px}
+.kpi .n{font-size:20px;font-weight:800;color:#003DA5}
+.kpi .l{font-size:11.5px;color:#5a6b7d;margin-top:3px}
+.note{background:#fff8e1;border:1px solid #f0c36d;border-radius:10px;padding:10px 14px;font-size:12.5px;color:#7a5a00;line-height:1.8;margin-bottom:16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.chip{cursor:pointer;border:1px solid #d5e0ea;background:#fff;color:#33475b;border-radius:999px;padding:5px 13px;font-size:12.5px}
+.chip.on{background:#003DA5;border-color:#003DA5;color:#fff;font-weight:700}
+.srch{flex:1;min-width:200px;border:1px solid #d5e0ea;border-radius:8px;padding:8px 12px;font-size:13px;background:#fff}
+.card{background:#fff;border:1px solid #e3ebf3;border-radius:12px;margin-bottom:12px;overflow:hidden}
+.ch{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #eef3f8}
+.co{font-size:14.5px;font-weight:800;color:#1f2d3d}
+.rg{font-size:11.5px;color:#8494a4}
+.badge{font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px}
+.bA{background:#e6f4ea;color:#137333}.bB{background:#fff4e5;color:#b26a00}.bC{background:#eef0f2;color:#7a8794}
+.pd{margin-left:auto;font-size:11.5px;color:#003DA5;font-weight:700;background:#eef4fb;border-radius:6px;padding:3px 9px}
+.ct{display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:11px 16px;background:#fafcfe;font-size:12.5px;border-bottom:1px solid #eef3f8}
+.ct b{color:#1f2d3d}
+.act{display:inline-flex;align-items:center;gap:5px;border-radius:8px;padding:5px 11px;font-weight:700;text-decoration:none;font-size:12.5px}
+.tel{background:#003DA5;color:#fff}.mail{background:#fff;border:1px solid #003DA5;color:#003DA5}
+.bd{padding:12px 16px;font-size:12.5px;line-height:1.85}
+.bd .lb{color:#8a97a4;font-size:11.5px;display:block;margin-bottom:2px}
+.why{margin-bottom:9px}
+.hook{background:#f5f9fd;border-left:3px solid #00B5E2;padding:8px 11px;border-radius:0 8px 8px 0;margin-bottom:8px}
+.actline{color:#5a6b7d;font-size:12px}
+.sec-h{font-size:15px;color:#003DA5;font-weight:800;border-bottom:2px solid #003DA5;padding-bottom:7px;margin:22px 0 12px}
+.row-b{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #f0f4f8;font-size:12.5px;background:#fff}
+.row-b .nm{font-weight:700;min-width:190px}
+.row-b .ct2{color:#5a6b7d}
+.foot{font-size:11.5px;color:#8494a4;border-top:1px solid #e8eef5;padding-top:12px;margin-top:24px;line-height:1.9}
+</style></head><body><div class="wrap">
+<div class="top"><h1>🤝 浙江 CIO 百人会 · 参会企业筛选</h1>
+<a href="dashboard.html" style="margin-left:auto;font-size:12.5px;color:#00B5E2;font-weight:700;text-decoration:none">← 回线索雷达</a></div>
+<div class="sub">来源：2026-11「浙江省 CIO 百人会暨 AI 驱动企业高质量发展论坛」主办方参会名录（87 家企业 / 91 条签到记录）。
+主办方已答应对其中任意一家代为牵线。<b>这一页只做筛选与约见准备，不是全部都要约。</b></div>
+<div class="kpis">
+ <div class="kpi"><div class="n">87</div><div class="l">参会企业（去重后）</div></div>
+ <div class="kpi"><div class="n">22</div><div class="l">A 级 · 建议主办方直接代约</div></div>
+ <div class="kpi"><div class="n">60</div><div class="l">B 级 · 先建联，不深谈</div></div>
+ <div class="kpi"><div class="n">87</div><div class="l">实名 CIO 手机（全部可直拨）</div></div>
+</div>
+<div class="note">📌 用法：A 级先挑 <b>3–5 家</b>让主办方约，一家一次，主题按卡片里的“怎么动”写；对方是信息化口，开场只问他的事、不报产品名。B 级别占用主办方正式会议，饭局/微信轻聊即可。</div>
+<div class="bar" id="bar">
+ <span class="chip on" data-f="all">全部 87</span>
+ <span class="chip" data-f="A">A 级可代约 22</span>
+ <span class="chip" data-f="B">B 级先建联 60</span>
+ <span class="chip" data-f="C">C 暂缓 5</span>
+ <input class="srch" id="srch" placeholder="🔍 搜公司 / 人名 / 城市 / 产品线（如 PLEX、宁波、双环）">
+</div>
+<div class="sec-h">A 级 · 建议本周就让主办方代约（22 家）</div>
+<div class="card" data-lv="A" data-pd="PLEX + Windchill" data-txt="浙江双环传动机械股份有限公司卜庆东浙江·杭州PLEX + Windchill">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">浙江双环传动机械股份有限公司</span><span class="rg">📍 浙江·杭州</span>
+    <span class="pd">PLEX + Windchill</span></div>
+  <div class="ct"><span>👤 <b>卜庆东</b> · IT经理</span>
+    <a class="act tel" href="tel:13732135661">☎ 13732135661</a>
+    <a class="act mail" href="mailto:qingdongbu@gearsnet.com">qingdongbu@gearsnet.com</a></div>
+  <div style="font-size:11.5px;color:#8494a4;padding:0 16px 10px">其他联系人：卜庆东（IT经理）13732135661</div>
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>汽车齿轮全球龙头，匈牙利基地已投产供货、越南布局，国内外多厂排产与质量口径不统一，正是 PLEX 的多厂标准场景（本项目档案已核实其匈牙利 Jászfényszaru 工厂 2026-02 开业）。</div>
+    <div class="hook"><span class="lb">开场第一句</span>匈牙利厂已经投产了，国内外几个齿轮厂的排产和追溯口径，现在是一套还是各管一套？</div>
+    <div class="actline"><b>怎么动：</b>托主办方约“齿轮制造 IT 负责人”，主题：海外新厂如何沿用国内 MES 标准，30 分钟。</div>
+  </div></div><div class="card" data-lv="A" data-pd="PLEX + Thingworx" data-txt="诺力智能装备股份有限公司房旺浙江·杭州PLEX + Thingworx">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">诺力智能装备股份有限公司</span><span class="rg">📍 浙江·杭州</span>
+    <span class="pd">PLEX + Thingworx</span></div>
+  <div class="ct"><span>👤 <b>房旺</b> · 总工艺师兼CIO</span>
+    <a class="act tel" href="tel:13758259218">☎ 13758259218</a>
+    <a class="act mail" href="mailto:fangwangw@163.com">fangwangw@163.com</a></div>
+  
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>叉车与物流装备，欧美渠道为主，出口机型配置多，订单变更到排产的链路长。</div>
+    <div class="hook"><span class="lb">开场第一句</span>出口机型配置一变，从订单到排产到装配，谁能一眼看清影响？</div>
+    <div class="actline"><b>怎么动：</b>主办方约“总工艺师兼 CIO”，主题：配置型订单的排产与变更，30 分钟。</div>
+  </div></div><div class="card" data-lv="A" data-pd="FTPC" data-txt="青山控股金均壅浙江·温州FTPC">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">青山控股</span><span class="rg">📍 浙江·温州</span>
+    <span class="pd">FTPC</span></div>
+  <div class="ct"><span>👤 <b>金均壅</b> · ERP经理</span>
+    <a class="act tel" href="tel:13625775896">☎ 13625775896</a>
+    <a class="act mail" href="mailto:jjy@etsingshan.com">jjy@etsingshan.com</a></div>
+  
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>不锈钢巨头，印尼基地规模大，流程制造的过程质量与批次追溯要求高。</div>
+    <div class="hook"><span class="lb">开场第一句</span>印尼不锈钢线的过程质量数据，和国内能不能一套标准追溯？</div>
+    <div class="actline"><b>怎么动：</b>主办方约 ERP 经理/信息化负责人，主题：跨国流程制造的数据标准，30 分钟。</div>
+  </div></div><div class="card" data-lv="A" data-pd="PLEX" data-txt="万向钱潮股份公司张兆恒浙江·杭州PLEX">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">万向钱潮股份公司</span><span class="rg">📍 浙江·杭州</span>
+    <span class="pd">PLEX</span></div>
+  <div class="ct"><span>👤 <b>张兆恒</b> · AI工程师</span>
+    <a class="act tel" href="tel:13707142941">☎ 13707142941</a>
+    <a class="act mail" href="mailto:zhangzhaoheng@wxqc.cn">zhangzhaoheng@wxqc.cn</a></div>
+  
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>万向系汽配平台，国内多厂 + 北美配套，客户审核频次高，多厂追溯口径是典型 MES 议题。</div>
+    <div class="hook"><span class="lb">开场第一句</span>给北美客户配套的产线，和国内线的批次追溯能一键对上吗？</div>
+    <div class="actline"><b>怎么动：</b>主办方约“AI/数字化负责人”，主题：多厂追溯统一，30 分钟。</div>
+  </div></div><div class="card" data-lv="A" data-pd="PLEX + Windchill" data-txt="卧龙电驱张文刚浙江·绍兴PLEX + Windchill">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">卧龙电驱</span><span class="rg">📍 浙江·绍兴</span>
+    <span class="pd">PLEX + Windchill</span></div>
+  <div class="ct"><span>👤 <b>张文刚</b> · 副总裁</span>
+    <a class="act tel" href="tel:+86-13837790456">☎ +86-13837790456</a>
+    <a class="act mail" href="mailto:zhangwengang@wolong.com">zhangwengang@wolong.com</a></div>
+  
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>电机出海龙头，越南/匈牙利等多基地，出口占比高，海外工厂的制造执行与研发 BOM 协同压力大（本项目档案有海外基地记录）。</div>
+    <div class="hook"><span class="lb">开场第一句</span>海外几个电机厂的执行标准，现在是一套模板下发，还是各厂自己定？</div>
+    <div class="actline"><b>怎么动：</b>主办方约“副总裁/信息化负责人”，主题：海外电机厂制造标准统一，高层 20 分钟。</div>
+  </div></div><div class="card" data-lv="A" data-pd="PLEX + Windchill" data-txt="精工钢构集团徐芳浙江·绍兴PLEX + Windchill">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">精工钢构集团</span><span class="rg">📍 浙江·绍兴</span>
+    <span class="pd">PLEX + Windchill</span></div>
+  <div class="ct"><span>👤 <b>徐芳</b> · IT经理</span>
+    <a class="act tel" href="tel:15068526121">☎ 15068526121</a>
+    <a class="act mail" href="mailto:963434042@qq.com">963434042@qq.com</a></div>
+  
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>钢结构龙头，海外 EPC 项目多，构件清单到工厂排产错件风险高。</div>
+    <div class="hook"><span class="lb">开场第一句</span>海外项目的构件清单和国内工厂排产，怎么保证不出错件？</div>
+    <div class="actline"><b>怎么动：</b>主办方约 IT 经理，主题：构件级排产与错件防控，30 分钟。</div>
+  </div></div><div class="card" data-lv="A" data-pd="PLEX + Windchill" data-txt="海天塑机集团有限公司钱斌浙江·宁波PLEX + Windchill">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">海天塑机集团有限公司</span><span class="rg">📍 浙江·宁波</span>
+    <span class="pd">PLEX + Windchill</span></div>
+  <div class="ct"><span>👤 <b>钱斌</b> · 集团信息中心主任</span>
+    <a class="act tel" href="tel:13706848611">☎ 13706848611</a>
+    <a class="act mail" href="mailto:qianbin@mail.haitian.com">qianbin@mail.haitian.com</a></div>
+  
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>注塑机全球基地，典型项目型/离散装配制造，海外基地进度与国内协同难。</div>
+    <div class="hook"><span class="lb">开场第一句</span>注塑机是项目型装配，海外基地的进度和国内能同屏看吗？</div>
+    <div class="actline"><b>怎么动：</b>主办方约“集团信息中心主任”，主题：项目型装配的进度可视化，30 分钟。</div>
+  </div></div><div class="card" data-lv="A" data-pd="PLEX + Thingworx" data-txt="杭叉集团股份有限公司徐刚浙江·杭州·临安PLEX + Thingworx">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">杭叉集团股份有限公司</span><span class="rg">📍 浙江·杭州·临安</span>
+    <span class="pd">PLEX + Thingworx</span></div>
+  <div class="ct"><span>👤 <b>徐刚</b> · 技术中心副主任</span>
+    <a class="act tel" href="tel:18968159870">☎ 18968159870</a>
+    <a class="act mail" href="mailto:banhan@yeah.net">banhan@yeah.net</a></div>
+  
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>叉车出口龙头，多品种小批量装配，换型与节拍是核心效率点。</div>
+    <div class="hook"><span class="lb">开场第一句</span>多品种小批量的装配线，换型时间主要卡在哪一段？</div>
+    <div class="actline"><b>怎么动：</b>主办方约“技术中心副主任”，主题：装配线换型与 MES，30 分钟。</div>
+  </div></div><div class="card" data-lv="A" data-pd="PLEX + Thingworx" data-txt="宁波中大力德智能传动股份有限公司姚青青浙江·慈溪PLEX + Thingworx">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">宁波中大力德智能传动股份有限公司</span><span class="rg">📍 浙江·慈溪</span>
+    <span class="pd">PLEX + Thingworx</span></div>
+  <div class="ct"><span>👤 <b>姚青青</b> · 信息化科长</span>
+    <a class="act tel" href="tel:18267438734">☎ 18267438734</a>
+    <a class="act mail" href="mailto:392939654@qq.com">392939654@qq.com</a></div>
+  
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>泰国智造基地厂房已建成、产线陆续进场（本项目档案已核实），2026 年是投产窗口，MES 与设备数据采集要在产线进场前定版。</div>
+    <div class="hook"><span class="lb">开场第一句</span>泰国基地的线体在进场了，MES 是照搬慈溪那套，还是这次重新选？</div>
+    <div class="actline"><b>怎么动：</b>主办方约“信息化科长”，主题：泰国新厂 MES 上线倒排，30 分钟即可。</div>
+  </div></div><div class="card" data-lv="A" data-pd="FTPC + PLEX" data-txt="浙江华友钴业股份有限公司LI WEI（李为）浙江·嘉兴FTPC + PLEX">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">浙江华友钴业股份有限公司</span><span class="rg">📍 浙江·嘉兴</span>
+    <span class="pd">FTPC + PLEX</span></div>
+  <div class="ct"><span>👤 <b>LI WEI（李为）</b> · 总裁助理</span>
+    <a class="act tel" href="tel:19817051780">☎ 19817051780</a>
+    <a class="act mail" href="mailto:Allen_li@huayou.com">Allen_li@huayou.com</a></div>
+  <div style="font-size:11.5px;color:#8494a4;padding:0 16px 10px">其他联系人：左昊（运维专业工程师）17623176561；沈斌（软件开发专业工程师）13216388865</div>
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>新能源材料龙头，印尼/非洲多基地，流程与多厂批次口径统一是典型 FTPC/MOM 场景。</div>
+    <div class="hook"><span class="lb">开场第一句</span>印尼基地和桐乡的批次、牌号口径，现在统一了吗？</div>
+    <div class="actline"><b>怎么动：</b>主办方约“总裁助理 / 数字化负责人”（名单有 3 位联系人），主题：海外基地批次口径统一，30 分钟。</div>
+  </div></div><div class="card" data-lv="A" data-pd="FTPC" data-txt="浙江恒逸集团有限公司陈立坤浙江·杭州·萧山FTPC">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">浙江恒逸集团有限公司</span><span class="rg">📍 浙江·杭州·萧山</span>
+    <span class="pd">FTPC</span></div>
+  <div class="ct"><span>👤 <b>陈立坤</b> · 项目经理</span>
+    <a class="act tel" href="tel:15988830453">☎ 15988830453</a>
+    <a class="act mail" href="mailto:2501238913@qq.com">2501238913@qq.com</a></div>
+  
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>化纤+文莱炼化，跨国流程制造，生产数据跨基地汇总与口径统一是硬需求。</div>
+    <div class="hook"><span class="lb">开场第一句</span>文莱炼化和国内聚酯线的生产数据，能不能拉到同一个看板？</div>
+    <div class="actline"><b>怎么动：</b>主办方约“项目经理（信息化）”，主题：跨基地生产数据看板，30 分钟。</div>
+  </div></div><div class="card" data-lv="A" data-pd="PLEX + Windchill" data-txt="杰克科技股份有限公司邱灵光浙江·台州PLEX + Windchill">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">杰克科技股份有限公司</span><span class="rg">📍 浙江·台州</span>
+    <span class="pd">PLEX + Windchill</span></div>
+  <div class="ct"><span>👤 <b>邱灵光</b> · 信息化高级总监</span>
+    <a class="act tel" href="tel:13857651464">☎ 13857651464</a>
+    <a class="act mail" href="mailto:Ling@chinajack.com">Ling@chinajack.com</a></div>
+  
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>缝制设备全球龙头，海外多基地，装配线节拍与标准工时跨国差异大，项目型+批量混合制造。</div>
+    <div class="hook"><span class="lb">开场第一句</span>海外工厂的装配节拍和国内差多少，标准工时是不是各算各的？</div>
+    <div class="actline"><b>怎么动：</b>主办方约“信息化高级总监”，主题：海外装配线标准工时与 MES，30 分钟。</div>
+  </div></div><div class="card" data-lv="A" data-pd="PLEX + Thingworx" data-txt="宁波旭升集团王伟浙江·宁波PLEX + Thingworx">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">宁波旭升集团</span><span class="rg">📍 浙江·宁波</span>
+    <span class="pd">PLEX + Thingworx</span></div>
+  <div class="ct"><span>👤 <b>王伟</b> · CIO</span>
+    <a class="act tel" href="tel:13916683309">☎ 13916683309</a>
+    <a class="act mail" href="mailto:william.wang@nbxus.com">william.wang@nbxus.com</a></div>
+  
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>压铸结构件龙头、北美新能源客户配套，压铸—机加—装配全流程追溯与设备数据是刚需。</div>
+    <div class="hook"><span class="lb">开场第一句</span>客户审厂要拉压铸到机加的全流程追溯，现在是系统出还是人工拼？</div>
+    <div class="actline"><b>怎么动：</b>主办方约 CIO（名单有 CIO 与 IT 基础架构高级经理两位），主题：审厂追溯与设备数据，30 分钟。</div>
+  </div></div><div class="card" data-lv="A" data-pd="FTPC + PLEX" data-txt="福莱特玻璃集团陈高峰浙江·嘉兴FTPC + PLEX">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">福莱特玻璃集团</span><span class="rg">📍 浙江·嘉兴</span>
+    <span class="pd">FTPC + PLEX</span></div>
+  <div class="ct"><span>👤 <b>陈高峰</b> · IT总监</span>
+    <a class="act tel" href="tel:13857332203">☎ 13857332203</a>
+    <a class="act mail" href="mailto:107816079@qq.com">107816079@qq.com</a></div>
+  
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>光伏玻璃龙头，越南/印尼有基地，窑炉—深加工全流程良率与追溯跨基地要统一。</div>
+    <div class="hook"><span class="lb">开场第一句</span>窑炉到深加工的全流程良率，海外基地和国内是一个口径吗？</div>
+    <div class="actline"><b>怎么动：</b>主办方约 IT 总监，主题：玻璃全流程良率与追溯，30 分钟。</div>
+  </div></div><div class="card" data-lv="A" data-pd="PLEX + Windchill" data-txt="运达能源科技集团高贺浙江·杭州PLEX + Windchill">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">运达能源科技集团</span><span class="rg">📍 浙江·杭州</span>
+    <span class="pd">PLEX + Windchill</span></div>
+  <div class="ct"><span>👤 <b>高贺</b> · 数字化总经理</span>
+    <a class="act tel" href="tel:15381199238">☎ 15381199238</a>
+    <a class="act mail" href="mailto:gaohe3566@163.com">gaohe3566@163.com</a></div>
+  
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>风电整机多基地，项目型总装，机位配置变更传导到车间慢是共性痛点。</div>
+    <div class="hook"><span class="lb">开场第一句</span>风电是项目型总装，机位配置一改，传到车间要多久？</div>
+    <div class="actline"><b>怎么动：</b>主办方约“数字化总经理”，主题：项目型总装的变更传导，30 分钟。</div>
+  </div></div><div class="card" data-lv="A" data-pd="PLEX" data-txt="震裕科技周满园浙江·宁波PLEX">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">震裕科技</span><span class="rg">📍 浙江·宁波</span>
+    <span class="pd">PLEX</span></div>
+  <div class="ct"><span>👤 <b>周满园</b> · 数字化总监</span>
+    <a class="act tel" href="tel:15655300378">☎ 15655300378</a>
+    <a class="act mail" href="mailto:manual.zhou@zy-fst.com">manual.zhou@zy-fst.com</a></div>
+  
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>精密结构件/电机铁芯，新能源客户配套，审厂文件（PPAP/追溯）维护成本高。</div>
+    <div class="hook"><span class="lb">开场第一句</span>铁芯和结构件两条线，客户审厂的 PPAP 和追溯文件谁在维护？</div>
+    <div class="actline"><b>怎么动：</b>主办方约“数字化总监”，主题：审厂文件自动化，30 分钟。</div>
+  </div></div><div class="card" data-lv="A" data-pd="PLEX + FTPC" data-txt="浙江久立特材科技股份有限公司周欢欢浙江·湖州PLEX + FTPC">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">浙江久立特材科技股份有限公司</span><span class="rg">📍 浙江·湖州</span>
+    <span class="pd">PLEX + FTPC</span></div>
+  <div class="ct"><span>👤 <b>周欢欢</b> · 信息部经理</span>
+    <a class="act tel" href="tel:13867281799">☎ 13867281799</a>
+    <a class="act mail" href="mailto:zhh@jiuli.com">zhh@jiuli.com</a></div>
+  
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>工业不锈钢管龙头，出口占比高、多基地，管材多规格小批量的排产与全流程追溯是典型痛点。</div>
+    <div class="hook"><span class="lb">开场第一句</span>多规格小批量的管材订单，从炼钢到成品的追溯能一条线拉到底吗？</div>
+    <div class="actline"><b>怎么动：</b>主办方约“信息部经理”，主题：多规格管材的排产与追溯，30 分钟。</div>
+  </div></div><div class="card" data-lv="A" data-pd="PLEX + Thingworx" data-txt="宁波江丰电子材料股份有限公司余文华浙江·宁波PLEX + Thingworx">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">宁波江丰电子材料股份有限公司</span><span class="rg">📍 浙江·宁波</span>
+    <span class="pd">PLEX + Thingworx</span></div>
+  <div class="ct"><span>👤 <b>余文华</b> · 数字化中心副总经理</span>
+    <a class="act tel" href="tel:13867823299">☎ 13867823299</a>
+    <a class="act mail" href="mailto:wenhua.yu@kfmic.com">wenhua.yu@kfmic.com</a></div>
+  
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>半导体靶材，工序长、洁净室管理严格，海外基地需要同一套追溯标准。</div>
+    <div class="hook"><span class="lb">开场第一句</span>靶材多工序加洁净室管理，海外厂的追溯标准怎么和国内对齐？</div>
+    <div class="actline"><b>怎么动：</b>主办方约“数字化中心副总经理”，主题：多工序追溯与海外厂标准，30 分钟。</div>
+  </div></div><div class="card" data-lv="A" data-pd="PLEX" data-txt="杭州士兰微电子股份有限公司林云兵浙江·杭州PLEX">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">杭州士兰微电子股份有限公司</span><span class="rg">📍 浙江·杭州</span>
+    <span class="pd">PLEX</span></div>
+  <div class="ct"><span>👤 <b>林云兵</b> · CIO</span>
+    <a class="act tel" href="tel:13588066818">☎ 13588066818</a>
+    <a class="act mail" href="mailto:linyb@silan.com.cn">linyb@silan.com.cn</a></div>
+  
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>半导体 IDM，多产线（8/12 吋），MES 与良率/批次数据整合是长期议题，对 MOM 类产品接受度高。</div>
+    <div class="hook"><span class="lb">开场第一句</span>8 吋和 12 吋线现在是两套 MES，良率和批次数据怎么并到一起？</div>
+    <div class="actline"><b>怎么动：</b>主办方约 CIO，主题：多产线 MES 整合与良率分析，30 分钟。</div>
+  </div></div><div class="card" data-lv="A" data-pd="PLEX + Thingworx" data-txt="旭升集团谢志大浙江·宁波PLEX + Thingworx">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">旭升集团</span><span class="rg">📍 浙江·宁波</span>
+    <span class="pd">PLEX + Thingworx</span></div>
+  <div class="ct"><span>👤 <b>谢志大</b> · IT基础架构高级经理</span>
+    <a class="act tel" href="tel:13656783770">☎ 13656783770</a>
+    <a class="act mail" href="mailto:zhida.xie@nbxus.com">zhida.xie@nbxus.com</a></div>
+  
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>压铸结构件龙头、北美新能源客户配套，压铸—机加—装配全流程追溯与设备数据是刚需。</div>
+    <div class="hook"><span class="lb">开场第一句</span>客户审厂要拉压铸到机加的全流程追溯，现在是系统出还是人工拼？</div>
+    <div class="actline"><b>怎么动：</b>主办方约 CIO（名单有 CIO 与 IT 基础架构高级经理两位），主题：审厂追溯与设备数据，30 分钟。</div>
+  </div></div><div class="card" data-lv="A" data-pd="PLEX" data-txt="双林股份有限公司吴艺琼浙江·宁波PLEX">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">双林股份有限公司</span><span class="rg">📍 浙江·宁波</span>
+    <span class="pd">PLEX</span></div>
+  <div class="ct"><span>👤 <b>吴艺琼</b> · 经理</span>
+    <a class="act tel" href="tel:18069229923">☎ 18069229923</a>
+    <a class="act mail" href="mailto:yqwu@shuanglin.com">yqwu@shuanglin.com</a></div>
+  
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>汽车零部件多基地，新基地投产时“并到同一个平台还是各建一套”是决策点。</div>
+    <div class="hook"><span class="lb">开场第一句</span>新基地的设备和排产，是并到同一个平台，还是各建一套？</div>
+    <div class="actline"><b>怎么动：</b>主办方约“经理（信息化）”，主题：新基地 IT 与制造执行规划，30 分钟。</div>
+  </div></div><div class="card" data-lv="A" data-pd="PLEX" data-txt="瑞立集团吴正初浙江·瑞安PLEX">
+  <div class="ch"><span class="badge bA">A 可代约</span>
+    <span class="co">瑞立集团</span><span class="rg">📍 浙江·瑞安</span>
+    <span class="pd">PLEX</span></div>
+  <div class="ct"><span>👤 <b>吴正初</b> · CIO</span>
+    <a class="act tel" href="tel:13967795036">☎ 13967795036</a>
+    <a class="act mail" href="mailto:wuzc@sorl.com.cn">wuzc@sorl.com.cn</a></div>
+  
+  <div class="bd">
+    <div class="why"><span class="lb">为什么值得跟</span>汽配出口为主，多品种小批量、海外客户审核多，批次追溯与报工效率是痛点。</div>
+    <div class="hook"><span class="lb">开场第一句</span>出口订单的批次追溯和客户审核文件，现在靠人拼还是系统直接出？</div>
+    <div class="actline"><b>怎么动：</b>主办方约 CIO，主题：出口订单追溯，30 分钟。</div>
+  </div></div>
+<div class="sec-h">B 级 · 行业对口但出海/多厂未核，先建联（60 家）</div>
+<div class="row-b" data-lv="B" data-pd="FTPC" data-txt="百草味朱齐天浙江·杭州FTPC">
+  <span class="nm">百草味</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤朱齐天 · 数据部负责人</span>
+  <span class="pd">FTPC</span>
+  <a class="act tel" href="tel:18116199208" style="padding:3px 9px">☎ 18116199208</a>
+  <a class="act mail" href="mailto:zhuqitian@baicaowei.cn" style="padding:3px 9px">zhuqitian@baicaowei.cn</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="泛亚照明王志峰浙江·湖州·长兴PLEX">
+  <span class="nm">泛亚照明</span><span class="ct2">📍浙江·湖州·长兴</span>
+  <span class="ct2">👤王志峰 · 副总经理</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:13336838620" style="padding:3px 9px">☎ 13336838620</a>
+  <a class="act mail" href="mailto:22894302@qq.com" style="padding:3px 9px">22894302@qq.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="浙江富特科技股份有限公司倪煜浙江·杭州PLEX">
+  <span class="nm">浙江富特科技股份有限公司</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤倪煜 · 流程IT总监</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:18912391528" style="padding:3px 9px">☎ 18912391528</a>
+  <a class="act mail" href="mailto:niy@hzevt.com" style="padding:3px 9px">niy@hzevt.com</a></div><div class="row-b" data-lv="B" data-pd="FTPC" data-txt="永兴特种材料科技股份有限公司黄文超浙江·湖州FTPC">
+  <span class="nm">永兴特种材料科技股份有限公司</span><span class="ct2">📍浙江·湖州</span>
+  <span class="ct2">👤黄文超 · 信息部长</span>
+  <span class="pd">FTPC</span>
+  <a class="act tel" href="tel:13511279977" style="padding:3px 9px">☎ 13511279977</a>
+  <a class="act mail" href="mailto:kiddwc@163.com" style="padding:3px 9px">kiddwc@163.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="达利中国有限公司阙妙峰浙江·萧山PLEX">
+  <span class="nm">达利中国有限公司</span><span class="ct2">📍浙江·萧山</span>
+  <span class="ct2">👤阙妙峰 · 副总经理兼CIO</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:18668100578" style="padding:3px 9px">☎ 18668100578</a>
+  <a class="act mail" href="mailto:BOYKAQUE@HIGHFASHION.COM.HK" style="padding:3px 9px">BOYKAQUE@HIGHFASHION.COM.HK</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="喜临门占时兵浙江·绍兴PLEX">
+  <span class="nm">喜临门</span><span class="ct2">📍浙江·绍兴</span>
+  <span class="ct2">👤占时兵 · I T经理</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:15967163940" style="padding:3px 9px">☎ 15967163940</a>
+  <a class="act mail" href="mailto:22090199@sleemon.cn" style="padding:3px 9px">22090199@sleemon.cn</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="艾莱依周飞翔浙江·丽水PLEX">
+  <span class="nm">艾莱依</span><span class="ct2">📍浙江·丽水</span>
+  <span class="ct2">👤周飞翔 · 副总监</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:13735988444" style="padding:3px 9px">☎ 13735988444</a>
+  <a class="act mail" href="mailto:zfx@eral.cn" style="padding:3px 9px">zfx@eral.cn</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="杭州中欣晶圆半导体许焱林浙江·杭州PLEX">
+  <span class="nm">杭州中欣晶圆半导体</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤许焱林 · IT部长</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:19957132103" style="padding:3px 9px">☎ 19957132103</a>
+  <a class="act mail" href="mailto:30896369@qq.com" style="padding:3px 9px">30896369@qq.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="杭州新坐标科技股份有限公司叶翩浙江·杭州PLEX">
+  <span class="nm">杭州新坐标科技股份有限公司</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤叶翩 · cio</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:18868726125" style="padding:3px 9px">☎ 18868726125</a>
+  <a class="act mail" href="mailto:m18868726125@163.com" style="padding:3px 9px">m18868726125@163.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="盾安环境谢增标浙江·杭州PLEX">
+  <span class="nm">盾安环境</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤谢增标 · 总监</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:13750802780" style="padding:3px 9px">☎ 13750802780</a>
+  <a class="act mail" href="mailto:xzb@outlook.com" style="padding:3px 9px">xzb@outlook.com</a></div><div class="row-b" data-lv="B" data-pd="FTPC" data-txt="浙江皇马科技股份有限公司蒋高锋浙江·绍兴FTPC">
+  <span class="nm">浙江皇马科技股份有限公司</span><span class="ct2">📍浙江·绍兴</span>
+  <span class="ct2">👤蒋高锋 · 信息总监</span>
+  <span class="pd">FTPC</span>
+  <a class="act tel" href="tel:18069502696" style="padding:3px 9px">☎ 18069502696</a>
+  <a class="act mail" href="mailto:jgf@huangma.com" style="padding:3px 9px">jgf@huangma.com</a></div><div class="row-b" data-lv="B" data-pd="FTPC" data-txt="安吉祖名豆制食品有限公司夏渝陵浙江·湖州FTPC">
+  <span class="nm">安吉祖名豆制食品有限公司</span><span class="ct2">📍浙江·湖州</span>
+  <span class="ct2">👤夏渝陵 · 信息部经理</span>
+  <span class="pd">FTPC</span>
+  <a class="act tel" href="tel:13173631155" style="padding:3px 9px">☎ 13173631155</a>
+  <a class="act mail" href="mailto:13785178@qq.com" style="padding:3px 9px">13785178@qq.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="聚光科技孙佳浙江·杭州PLEX">
+  <span class="nm">聚光科技</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤孙佳 · 信息经理</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:13757149250" style="padding:3px 9px">☎ 13757149250</a>
+  <a class="act mail" href="mailto:14072641@Qq.com" style="padding:3px 9px">14072641@Qq.com</a></div><div class="row-b" data-lv="B" data-pd="FTPC" data-txt="杭州中美华东制药江东有限公司吕先锋浙江·杭州FTPC">
+  <span class="nm">杭州中美华东制药江东有限公司</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤吕先锋 · 经理</span>
+  <span class="pd">FTPC</span>
+  <a class="act tel" href="tel:13067817813" style="padding:3px 9px">☎ 13067817813</a>
+  <a class="act mail" href="mailto:2656218@qq.com" style="padding:3px 9px">2656218@qq.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="宇树科技股份有限公司郑俐琳浙江·杭州PLEX">
+  <span class="nm">宇树科技股份有限公司</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤郑俐琳 · 信息化总监</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:13819492858" style="padding:3px 9px">☎ 13819492858</a>
+  <a class="act mail" href="mailto:rd_zll@unitree.com" style="padding:3px 9px">rd_zll@unitree.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="浙江健盛集团股份有限公司程华昌浙江·杭州PLEX">
+  <span class="nm">浙江健盛集团股份有限公司</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤程华昌 · 信息总监</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:15669086699" style="padding:3px 9px">☎ 15669086699</a>
+  <a class="act mail" href="mailto:chc@jasanggroup.com" style="padding:3px 9px">chc@jasanggroup.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="宁波市法莱欣科技有限公司吴烟庆浙江·宁波慈溪PLEX">
+  <span class="nm">宁波市法莱欣科技有限公司</span><span class="ct2">📍浙江·宁波慈溪</span>
+  <span class="ct2">👤吴烟庆 · 主管</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:15057483901" style="padding:3px 9px">☎ 15057483901</a>
+  <a class="act mail" href="mailto:44015336@qq.com" style="padding:3px 9px">44015336@qq.com</a></div><div class="row-b" data-lv="B" data-pd="FTPC" data-txt="浙江仙居制药销售有限公司何飞浙江·台州FTPC">
+  <span class="nm">浙江仙居制药销售有限公司</span><span class="ct2">📍浙江·台州</span>
+  <span class="ct2">👤何飞 · 信息部经理</span>
+  <span class="pd">FTPC</span>
+  <a class="act tel" href="tel:15957607286" style="padding:3px 9px">☎ 15957607286</a>
+  <a class="act mail" href="mailto:flyfox@xjpharma.com" style="padding:3px 9px">flyfox@xjpharma.com</a></div><div class="row-b" data-lv="B" data-pd="FTPC" data-txt="浙江德斯泰新材料股份有限公司王兴浙江·台州FTPC">
+  <span class="nm">浙江德斯泰新材料股份有限公司</span><span class="ct2">📍浙江·台州</span>
+  <span class="ct2">👤王兴 · IT总监</span>
+  <span class="pd">FTPC</span>
+  <a class="act tel" href="tel:17761228991" style="padding:3px 9px">☎ 17761228991</a>
+  <a class="act mail" href="mailto:wxhi888@126.com" style="padding:3px 9px">wxhi888@126.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="雅戈尔方健浙江·宁波PLEX">
+  <span class="nm">雅戈尔</span><span class="ct2">📍浙江·宁波</span>
+  <span class="ct2">👤方健 · 总监</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:15958291900" style="padding:3px 9px">☎ 15958291900</a>
+  <a class="act mail" href="mailto:17212459@qq.com" style="padding:3px 9px">17212459@qq.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="美康生物高会方浙江·宁波PLEX">
+  <span class="nm">美康生物</span><span class="ct2">📍浙江·宁波</span>
+  <span class="ct2">👤高会方 · 信息部总监</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:18888692269" style="padding:3px 9px">☎ 18888692269</a>
+  <a class="act mail" href="mailto:huifang.gao@nbmksw.com" style="padding:3px 9px">huifang.gao@nbmksw.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="浙江瑞银电子有限公司韩皖浙江·杭州PLEX">
+  <span class="nm">浙江瑞银电子有限公司</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤韩皖 · 系统信息部经理</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:15268563389" style="padding:3px 9px">☎ 15268563389</a>
+  <a class="act mail" href="mailto:hanw@reallin.com" style="padding:3px 9px">hanw@reallin.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="铁流股份有限公司于越浙江·杭州PLEX">
+  <span class="nm">铁流股份有限公司</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤于越 · CIO</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:13616509400" style="padding:3px 9px">☎ 13616509400</a>
+  <a class="act mail" href="mailto:yuy@chinaclutch.com" style="padding:3px 9px">yuy@chinaclutch.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="宁波永成双海汽车部件股份有限公司赵同辉浙江·宁波PLEX">
+  <span class="nm">宁波永成双海汽车部件股份有限公司</span><span class="ct2">📍浙江·宁波</span>
+  <span class="ct2">👤赵同辉 · 信息化与运营总监</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:15906561000" style="padding:3px 9px">☎ 15906561000</a>
+  <a class="act mail" href="mailto:zhaotonghui@yosun.net.cn" style="padding:3px 9px">zhaotonghui@yosun.net.cn</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="浙江奥康鞋业股份有限公司林丐建浙江·温州PLEX">
+  <span class="nm">浙江奥康鞋业股份有限公司</span><span class="ct2">📍浙江·温州</span>
+  <span class="ct2">👤林丐建 · 信息技术中心总监</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:15726885685" style="padding:3px 9px">☎ 15726885685</a>
+  <a class="act mail" href="mailto:lingj@aokang.com" style="padding:3px 9px">lingj@aokang.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="浙江菲达环保科技股份有限公司辛添缘浙江·绍兴诸暨PLEX">
+  <span class="nm">浙江菲达环保科技股份有限公司</span><span class="ct2">📍浙江·绍兴诸暨</span>
+  <span class="ct2">👤辛添缘 · 主任科员</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:13587399035" style="padding:3px 9px">☎ 13587399035</a>
+  <a class="act mail" href="mailto:497273832@qq.com" style="padding:3px 9px">497273832@qq.com</a></div><div class="row-b" data-lv="B" data-pd="FTPC" data-txt="鼎龙科技靖鑫文浙江·杭州FTPC">
+  <span class="nm">鼎龙科技</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤靖鑫文 · 经理</span>
+  <span class="pd">FTPC</span>
+  <a class="act tel" href="tel:19857155001" style="padding:3px 9px">☎ 19857155001</a>
+  <a class="act mail" href="mailto:imascot@qq.com" style="padding:3px 9px">imascot@qq.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="浙江德汇电子陶瓷有限公司朱浙军浙江·杭州PLEX">
+  <span class="nm">浙江德汇电子陶瓷有限公司</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤朱浙军 · 数智化总监</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:18072866669" style="padding:3px 9px">☎ 18072866669</a>
+  <a class="act mail" href="mailto:zhejun8@163.com" style="padding:3px 9px">zhejun8@163.com</a></div><div class="row-b" data-lv="B" data-pd="FTPC" data-txt="浙江锦盛新材料股份有限公司石黎明浙江·绍兴FTPC">
+  <span class="nm">浙江锦盛新材料股份有限公司</span><span class="ct2">📍浙江·绍兴</span>
+  <span class="ct2">👤石黎明 · 信息部经理</span>
+  <span class="pd">FTPC</span>
+  <a class="act tel" href="tel:13575510835" style="padding:3px 9px">☎ 13575510835</a>
+  <a class="act mail" href="mailto:slm@zj-jinsheng.com" style="padding:3px 9px">slm@zj-jinsheng.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="中电科技德清华莹电子有限公司姚波浙江·湖州PLEX">
+  <span class="nm">中电科技德清华莹电子有限公司</span><span class="ct2">📍浙江·湖州</span>
+  <span class="ct2">👤姚波 · 主任</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:13515821430" style="padding:3px 9px">☎ 13515821430</a>
+  <a class="act mail" href="mailto:yorbo007@dqhuaying.com" style="padding:3px 9px">yorbo007@dqhuaying.com</a></div><div class="row-b" data-lv="B" data-pd="FTPC" data-txt="海翔药业陈豫浙江·台州FTPC">
+  <span class="nm">海翔药业</span><span class="ct2">📍浙江·台州</span>
+  <span class="ct2">👤陈豫 · 董事长助理</span>
+  <span class="pd">FTPC</span>
+  <a class="act tel" href="tel:13625766006" style="padding:3px 9px">☎ 13625766006</a>
+  <a class="act mail" href="mailto:chenyu@hisoar.com" style="padding:3px 9px">chenyu@hisoar.com</a></div><div class="row-b" data-lv="B" data-pd="FTPC" data-txt="浙江佐力百草中药饮片有限公司王观林浙江·湖州FTPC">
+  <span class="nm">浙江佐力百草中药饮片有限公司</span><span class="ct2">📍浙江·湖州</span>
+  <span class="ct2">👤王观林 · 信息总监</span>
+  <span class="pd">FTPC</span>
+  <a class="act tel" href="tel:18157263336" style="padding:3px 9px">☎ 18157263336</a>
+  <a class="act mail" href="mailto:admin@zjbaicao.com" style="padding:3px 9px">admin@zjbaicao.com</a></div><div class="row-b" data-lv="B" data-pd="FTPC" data-txt="联化科技朱玲浙江·台州FTPC">
+  <span class="nm">联化科技</span><span class="ct2">📍浙江·台州</span>
+  <span class="ct2">👤朱玲 · IT负责人</span>
+  <span class="pd">FTPC</span>
+  <a class="act tel" href="tel:13757670630" style="padding:3px 9px">☎ 13757670630</a>
+  <a class="act mail" href="mailto:ling.zhu@lianhetech.com" style="padding:3px 9px">ling.zhu@lianhetech.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="浙江亿利达风机股份有限公司单海群浙江·台州PLEX">
+  <span class="nm">浙江亿利达风机股份有限公司</span><span class="ct2">📍浙江·台州</span>
+  <span class="ct2">👤单海群 · 信息管理部经理</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:13968649622" style="padding:3px 9px">☎ 13968649622</a>
+  <a class="act mail" href="mailto:shanhaiqun@163.com" style="padding:3px 9px">shanhaiqun@163.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="杭州万事利丝绸文化股份有限公司刘志浙江·杭州PLEX">
+  <span class="nm">杭州万事利丝绸文化股份有限公司</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤刘志 · 信息中心总监</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:18968188861" style="padding:3px 9px">☎ 18968188861</a>
+  <a class="act mail" href="mailto:liuzhi@wensli.cn" style="padding:3px 9px">liuzhi@wensli.cn</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="建新赵氏科技卢彬浙江·宁波PLEX">
+  <span class="nm">建新赵氏科技</span><span class="ct2">📍浙江·宁波</span>
+  <span class="ct2">👤卢彬 · 信息总监</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:18970387700" style="padding:3px 9px">☎ 18970387700</a>
+  <a class="act mail" href="mailto:43643390@qq.com" style="padding:3px 9px">43643390@qq.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="华立科技袁建华浙江·杭州PLEX">
+  <span class="nm">华立科技</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤袁建华 · It 总监</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:13957803839" style="padding:3px 9px">☎ 13957803839</a>
+  <a class="act mail" href="mailto:Jianhua.yuan@holley.cn" style="padding:3px 9px">Jianhua.yuan@holley.cn</a></div><div class="row-b" data-lv="B" data-pd="PLEX + FTPC" data-txt="天能电池集团股份有限公司白池标浙江·湖州PLEX + FTPC">
+  <span class="nm">天能电池集团股份有限公司</span><span class="ct2">📍浙江·湖州</span>
+  <span class="ct2">👤白池标 · 数字化总监</span>
+  <span class="pd">PLEX + FTPC</span>
+  <a class="act tel" href="tel:15715896833" style="padding:3px 9px">☎ 15715896833</a>
+  <a class="act mail" href="mailto:baicb@tianneng.com" style="padding:3px 9px">baicb@tianneng.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="宁波德曼压缩机有限公司金国锋浙江·慈溪PLEX">
+  <span class="nm">宁波德曼压缩机有限公司</span><span class="ct2">📍浙江·慈溪</span>
+  <span class="ct2">👤金国锋 · 总监</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:13968275093" style="padding:3px 9px">☎ 13968275093</a>
+  <a class="act mail" href="mailto:13968275093@163.com" style="padding:3px 9px">13968275093@163.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="慈溪万能电子有限公司胡立成浙江·慈溪PLEX">
+  <span class="nm">慈溪万能电子有限公司</span><span class="ct2">📍浙江·慈溪</span>
+  <span class="ct2">👤胡立成 · IT经理</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:15058882628" style="padding:3px 9px">☎ 15058882628</a>
+  <a class="act mail" href="mailto:Hulichemg@126.com" style="padding:3px 9px">Hulichemg@126.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="恒林家居晋战强浙江·湖州安吉PLEX">
+  <span class="nm">恒林家居</span><span class="ct2">📍浙江·湖州安吉</span>
+  <span class="ct2">👤晋战强 · ERP主管</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:18539131377" style="padding:3px 9px">☎ 18539131377</a>
+  <a class="act mail" href="mailto:Blant2008@126.com" style="padding:3px 9px">Blant2008@126.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="路得坦摩江鑫浙江·湖州PLEX">
+  <span class="nm">路得坦摩</span><span class="ct2">📍浙江·湖州</span>
+  <span class="ct2">👤江鑫 · CIO</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:15355824757" style="padding:3px 9px">☎ 15355824757</a>
+  <a class="act mail" href="mailto:jx@roadtamer.com" style="padding:3px 9px">jx@roadtamer.com</a></div><div class="row-b" data-lv="B" data-pd="FTPC" data-txt="欧诗漫生物股份顾炜浙江·湖州FTPC">
+  <span class="nm">欧诗漫生物股份</span><span class="ct2">📍浙江·湖州</span>
+  <span class="ct2">👤顾炜 · it经理</span>
+  <span class="pd">FTPC</span>
+  <a class="act tel" href="tel:15757269299" style="padding:3px 9px">☎ 15757269299</a>
+  <a class="act mail" href="mailto:453902995@qq.com" style="padding:3px 9px">453902995@qq.com</a></div><div class="row-b" data-lv="B" data-pd="FTPC" data-txt="浙江新维士生物科技有限公司王磊浙江·台州FTPC">
+  <span class="nm">浙江新维士生物科技有限公司</span><span class="ct2">📍浙江·台州</span>
+  <span class="ct2">👤王磊 · IT总监</span>
+  <span class="pd">FTPC</span>
+  <a class="act tel" href="tel:15088488095" style="padding:3px 9px">☎ 15088488095</a>
+  <a class="act mail" href="mailto:kinglei521@163.com" style="padding:3px 9px">kinglei521@163.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="杭州中惠智研科技有限公司施洪洋浙江·杭州PLEX">
+  <span class="nm">杭州中惠智研科技有限公司</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤施洪洋 · 信息总监</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:13067809359" style="padding:3px 9px">☎ 13067809359</a>
+  <a class="act mail" href="mailto:Shy@ecubes.com" style="padding:3px 9px">Shy@ecubes.com</a></div><div class="row-b" data-lv="B" data-pd="FTPC" data-txt="浙江鼎龙科技股份有限公司项建华浙江·杭州FTPC">
+  <span class="nm">浙江鼎龙科技股份有限公司</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤项建华 · it经理</span>
+  <span class="pd">FTPC</span>
+  <a class="act tel" href="tel:13588759923" style="padding:3px 9px">☎ 13588759923</a>
+  <a class="act mail" href="mailto:jhxiangmail@163.com" style="padding:3px 9px">jhxiangmail@163.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="浙江宏昌电器科技股份有限公司孙贤专浙江·金华PLEX">
+  <span class="nm">浙江宏昌电器科技股份有限公司</span><span class="ct2">📍浙江·金华</span>
+  <span class="ct2">👤孙贤专 · 信息总监</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:15858905146" style="padding:3px 9px">☎ 15858905146</a>
+  <a class="act mail" href="mailto:sunxz@hongchang.com.cn" style="padding:3px 9px">sunxz@hongchang.com.cn</a></div><div class="row-b" data-lv="B" data-pd="FTPC" data-txt="知味观郑宇浙江·杭州FTPC">
+  <span class="nm">知味观</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤郑宇 · 总监</span>
+  <span class="pd">FTPC</span>
+  <a class="act tel" href="tel:18968058565" style="padding:3px 9px">☎ 18968058565</a>
+  <a class="act mail" href="mailto:66831568@qq.com" style="padding:3px 9px">66831568@qq.com</a></div><div class="row-b" data-lv="B" data-pd="FTPC" data-txt="杭州福恩股份有限公司梁杰浙江·杭州FTPC">
+  <span class="nm">杭州福恩股份有限公司</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤梁杰 · 总裁助理兼CIO</span>
+  <span class="pd">FTPC</span>
+  <a class="act tel" href="tel:13675923648" style="padding:3px 9px">☎ 13675923648</a>
+  <a class="act mail" href="mailto:starshining@163.com" style="padding:3px 9px">starshining@163.com</a></div><div class="row-b" data-lv="B" data-pd="FTPC" data-txt="浙江物产中大线缆有限公司王胜浙江·湖州FTPC">
+  <span class="nm">浙江物产中大线缆有限公司</span><span class="ct2">📍浙江·湖州</span>
+  <span class="ct2">👤王胜 · 数字化总监</span>
+  <span class="pd">FTPC</span>
+  <a class="act tel" href="tel:15268500790" style="padding:3px 9px">☎ 15268500790</a>
+  <a class="act mail" href="mailto:15268500790@163.com" style="padding:3px 9px">15268500790@163.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="浙江双羊集团有限公司叶旭峰浙江·宁波PLEX">
+  <span class="nm">浙江双羊集团有限公司</span><span class="ct2">📍浙江·宁波</span>
+  <span class="ct2">👤叶旭峰 · 信息化总监</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:13586870548" style="padding:3px 9px">☎ 13586870548</a>
+  <a class="act mail" href="mailto:lewis@shuangyang-group.com" style="padding:3px 9px">lewis@shuangyang-group.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="海力新弘科技集团魏立浙江·杭州PLEX">
+  <span class="nm">海力新弘科技集团</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤魏立 · 首席数字运营官</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:13666632970" style="padding:3px 9px">☎ 13666632970</a>
+  <a class="act mail" href="mailto:13666632970@163.com" style="padding:3px 9px">13666632970@163.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="福斯达胡旭波浙江·杭州PLEX">
+  <span class="nm">福斯达</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤胡旭波 · CIO</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:13777401920" style="padding:3px 9px">☎ 13777401920</a>
+  <a class="act mail" href="mailto:xubo.hu@fortune-gas.com" style="padding:3px 9px">xubo.hu@fortune-gas.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="浙江天杰实业股份有限公司杨赟浙江·杭州PLEX">
+  <span class="nm">浙江天杰实业股份有限公司</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤杨赟 · 智能服务部-主管</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:15088414571" style="padding:3px 9px">☎ 15088414571</a>
+  <a class="act mail" href="mailto:1637163285@qq.com" style="padding:3px 9px">1637163285@qq.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="艾康生物徐曼婷浙江·杭州PLEX">
+  <span class="nm">艾康生物</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤徐曼婷 · IT 总监</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:18157100011" style="padding:3px 9px">☎ 18157100011</a>
+  <a class="act mail" href="mailto:marina.xu@aconlab.com.cn" style="padding:3px 9px">marina.xu@aconlab.com.cn</a></div><div class="row-b" data-lv="B" data-pd="FTPC" data-txt="万邦德医药控股集团股份有限公司林云辉浙江·台州·温岭FTPC">
+  <span class="nm">万邦德医药控股集团股份有限公司</span><span class="ct2">📍浙江·台州·温岭</span>
+  <span class="ct2">👤林云辉 · 信息化负责人</span>
+  <span class="pd">FTPC</span>
+  <a class="act tel" href="tel:15857679008" style="padding:3px 9px">☎ 15857679008</a>
+  <a class="act mail" href="mailto:linyh18@qq.com" style="padding:3px 9px">linyh18@qq.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="浙江凯航曹玉林浙江·杭州PLEX">
+  <span class="nm">浙江凯航</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤曹玉林 · cio</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:15158808422" style="padding:3px 9px">☎ 15158808422</a>
+  <a class="act mail" href="mailto:14041488@qq.com" style="padding:3px 9px">14041488@qq.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="迈得医疗工业设备股份有限公司罗永战浙江·台州PLEX">
+  <span class="nm">迈得医疗工业设备股份有限公司</span><span class="ct2">📍浙江·台州</span>
+  <span class="ct2">👤罗永战 · 运营总监</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:18057681234" style="padding:3px 9px">☎ 18057681234</a>
+  <a class="act mail" href="mailto:410562905@qq.com" style="padding:3px 9px">410562905@qq.com</a></div><div class="row-b" data-lv="B" data-pd="PLEX" data-txt="浙江嘀视科技有限公司王林浙江·临安PLEX">
+  <span class="nm">浙江嘀视科技有限公司</span><span class="ct2">📍浙江·临安</span>
+  <span class="ct2">👤王林 · 总监</span>
+  <span class="pd">PLEX</span>
+  <a class="act tel" href="tel:18758032186" style="padding:3px 9px">☎ 18758032186</a>
+  <a class="act mail" href="mailto:369957244@qq.com" style="padding:3px 9px">369957244@qq.com</a></div><div class="row-b" data-lv="B" data-pd="FTPC" data-txt="古越龙山喻华浙江·绍兴FTPC">
+  <span class="nm">古越龙山</span><span class="ct2">📍浙江·绍兴</span>
+  <span class="ct2">👤喻华 · 数改办主任</span>
+  <span class="pd">FTPC</span>
+  <a class="act tel" href="tel:13575582428" style="padding:3px 9px">☎ 13575582428</a>
+  <a class="act mail" href="mailto:yuhua@shaoxingwine.com.cn" style="padding:3px 9px">yuhua@shaoxingwine.com.cn</a></div>
+<details style="margin-top:18px"><summary style="cursor:pointer;font-size:12.5px;color:#8494a4">C 级 5 家（本轮不投入，点击展开）</summary>
+<div class="row-b" data-lv="C" data-pd="—" data-txt="杭州杭港地铁有限公司胡杰浙江·杭州—">
+  <span class="nm">杭州杭港地铁有限公司</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤胡杰 · 信息技术经理</span>
+  <span class="pd">—</span>
+  <a class="act tel" href="tel:18072830705" style="padding:3px 9px">☎ 18072830705</a>
+  <a class="act mail" href="mailto:43860508@qq.com" style="padding:3px 9px">43860508@qq.com</a></div><div class="row-b" data-lv="C" data-pd="—" data-txt="中车集团杭州分公司葛明明浙江·杭州—">
+  <span class="nm">中车集团杭州分公司</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤葛明明 · 数字化主管</span>
+  <span class="pd">—</span>
+  <a class="act tel" href="tel:13732203574" style="padding:3px 9px">☎ 13732203574</a>
+  <a class="act mail" href="mailto:Gyx0520@163.com" style="padding:3px 9px">Gyx0520@163.com</a></div><div class="row-b" data-lv="C" data-pd="—" data-txt="杭州汽轮新能源有限公司辛小鹏浙江·杭州—">
+  <span class="nm">杭州汽轮新能源有限公司</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤辛小鹏 · 院长</span>
+  <span class="pd">—</span>
+  <a class="act tel" href="tel:18668106605" style="padding:3px 9px">☎ 18668106605</a>
+  <a class="act mail" href="mailto:332133677@qq.com" style="padding:3px 9px">332133677@qq.com</a></div><div class="row-b" data-lv="C" data-pd="—" data-txt="浙江国贸集团王江伟浙江·杭州—">
+  <span class="nm">浙江国贸集团</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤王江伟 · 高级专家</span>
+  <span class="pd">—</span>
+  <a class="act tel" href="tel:18905815078" style="padding:3px 9px">☎ 18905815078</a>
+  <a class="act mail" href="mailto:wangjw@zibchina.com" style="padding:3px 9px">wangjw@zibchina.com</a></div><div class="row-b" data-lv="C" data-pd="—" data-txt="花西孑黎光浙江·杭州—">
+  <span class="nm">花西孑</span><span class="ct2">📍浙江·杭州</span>
+  <span class="ct2">👤黎光 · CIO</span>
+  <span class="pd">—</span>
+  <a class="act tel" href="tel:13958004598" style="padding:3px 9px">☎ 13958004598</a>
+  <a class="act mail" href="mailto:Hzlg@126.com" style="padding:3px 9px">Hzlg@126.com</a></div></details>
+<div class="foot">数据来源：主办方参会签到表（姓名/职务/电话/邮箱/地市均为对方提供）。<b>个人信息仅限内部销售跟进使用，不要转发、不要入群、不要外发。</b><br>
+区域为按名单地市补全（部分只到市级）；“为什么值得跟”基于行业公开定位与现有档案，约见前请用一句话向对方核实（如“你们泰国/匈牙利那个厂上系统了吗”）。</div>
+</div>
+<script>
+(function(){
+ var cards=[].slice.call(document.querySelectorAll('.card,.row-b')), cur='all';
+ function apply(){
+  var q=(document.getElementById('srch').value||'').trim().toLowerCase();
+  cards.forEach(function(c){
+    var lv=c.getAttribute('data-lv'), ok=(cur==='all'||lv===cur)&&(!q||(c.getAttribute('data-txt')||'').toLowerCase().indexOf(q)>=0);
+    c.style.display=ok?'':'none';
+  });
+ }
+ document.getElementById('bar').addEventListener('click',function(e){
+   var t=e.target.closest('.chip'); if(!t)return;
+   [].slice.call(document.querySelectorAll('.chip')).forEach(function(x){x.classList.remove('on')});
+   t.classList.add('on'); cur=t.getAttribute('data-f'); apply();
+ });
+ document.getElementById('srch').addEventListener('input',apply);
+})();
+</script></body></html>
