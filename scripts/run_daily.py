@@ -2997,6 +2997,74 @@ if _tsl:
     log(f"特斯拉供应链线索并入 {len(_tsl)} 条（核实 {len(_t2_f)}/观察 {len(_t2_n)}/T1 {len(_t1)}），本轮共 {len(new_findings)} 条")
 
 _probe_sources()
+
+# ===== 活动名录（浙江 CIO 百人会）并入商机系统 =====
+def _cio_load():
+    try:
+        _cj = json.loads((DATA / "cio_data.json").read_text(encoding="utf-8"))
+        return [x for x in _cj.get("rows", []) if x.get("level") == "A"]
+    except Exception as _e:
+        log("活动名录读取失败：" + str(_e)[:50])
+        return []
+
+def _cio_key(x):
+    c = (x.get("code") or "").strip()
+    if c:
+        return c, c
+    return "CIO" + hashlib.md5((x.get("co") or "").encode("utf-8")).hexdigest()[:6].upper(), ""
+
+def _cio_body(x):
+    code, sec = _cio_key(x)
+    _ol = "".join(
+        f'<div class="row" style="font-size:12px;color:#5a6b7b">其他联系人：{esc(o["name"])}（{esc(o["title"])}）'
+        f'<a href="tel:{esc(o["tel"])}" style="color:#003DA5;font-weight:700">{esc(o["tel"])}</a></div>'
+        for o in (x.get("others") or []))
+    _prod = esc(x.get("product") or "")
+    return (
+        f'<div class="row"><span class="tag" style="background:#eef4fb;color:#003DA5">{_prod}</span>'
+        f'<b style="margin-left:6px">活动名录 A 级 · 主办方可代约</b></div>'
+        f'<div class="row"><b>为什么是机会：</b>{esc(x.get("why"))}</div>'
+        f'<div class="row" style="background:#eef4fb;border-radius:8px;padding:9px 12px">'
+        f'<b>🤝 能直接打的人（现场签到表）：</b> {esc(x.get("name"))} · {esc(x.get("title"))}<br>'
+        f'<a href="tel:{esc(x.get("tel"))}" style="display:inline-block;margin-top:6px;background:#003DA5;color:#fff;'
+        f'border-radius:8px;padding:5px 12px;font-weight:700;text-decoration:none">☎ {esc(x.get("tel"))}</a> '
+        f'<a href="mailto:{esc(x.get("mail"))}" style="display:inline-block;margin-left:6px;border:1px solid #003DA5;'
+        f'color:#003DA5;border-radius:8px;padding:5px 12px;font-weight:700;text-decoration:none">{esc(x.get("mail"))}</a></div>'
+        f'{_ol}'
+        f'<div class="row"><b>开场第一句：</b>{esc(x.get("hook"))}</div>'
+        f'<div class="row"><b>怎么动：</b>{esc(x.get("act"))}</div>'
+        f'{contact_links(code, x.get("co") or "")}'
+        f'<details><summary>来源</summary><div class="ev">浙江 CIO 百人会参会名录（2026-11，主办方提供签到表，可为任意一家代约）· '
+        f'<a href="cio.html" target="_blank">完整名录 ↗</a></div></details>'
+        f'<div style="margin-top:8px"><button class="btn fu-btn" data-fu="{esc(x.get("co"))}">📌 标记今天跟进</button></div>')
+
+def _cio_row(x):
+    code, sec = _cio_key(x)
+    nm = x.get("co") or ""
+    rg = x.get("region") or ""
+    _loc = rg
+    LEADS[code] = {"n": nm, "s": sec, "g": "高", "loc": _loc, "rg": rg,
+                   "sum": _brief(x.get("why") or "", 90), "b": _cio_body(x), "p": "cio.html"}
+    _pdt = (x.get("product") or "").replace(" + ", "/")
+    return (f'<a class="lead-row" data-rg="{esc(rg.split("·")[0].strip())}" href="lead.html?c={esc(code)}">'
+            f'<span class="lr-g">高</span>'
+            f'<span class="lr-nm">{esc(nm)}</span>'
+            f'<span class="lr-code">{esc(sec or "活动名录")}</span>'
+            f'<span class="lr-base">📍 {esc(_loc)}</span>'
+            f'<span class="lr-sum">{esc(_brief(x.get("why") or "", 80))}</span>'
+            f'<span class="lr-rg">🗂️ {esc(_pdt)}</span>'
+            f'<span class="lr-go">详情 →</span></a>')
+
+_cio_a = _cio_load()
+_cio_rows = "".join(_cio_row(x) for x in _cio_a)
+_cio_rows_html = _cio_rows or '<div class="empty">无</div>'
+_cio_sec = ('<div class="sec" id="ciosec"><div class="sec-h">🤝 活动名录 · 浙江 CIO 百人会（A 级 '
+            + str(len(_cio_a)) + ' 家，主办方可代约）'
+            + ' <a href="cio.html" style="float:right;font-size:12px;font-weight:400;color:#00B5E2;text-decoration:none">全部名录 ↗</a></div>'
+            + _cio_rows_html + '</div>')
+if _cio_a:
+    log(f"活动名录并入商机：A 级 {len(_cio_a)} 家")
+
 queue_pass()
 ai_research_pass()
 cards_win="".join(card_for(f) for f in new_findings if f.get("phase")=="window")
@@ -3195,6 +3263,7 @@ plex_body=f"""
 {_cio_entry}
 <div class="rg-bar" id="rgbar">📍 按总部区域筛选：{_plex_chips}<input class="srch" type="search" placeholder="🔍 搜公司名 / 股票代码 / 行业（如 均普、600699）" autocomplete="off"></div>
 <div class="srch-empty">没有匹配的线索 —— 用下面的「即查模式」查这家公司</div>
+{_cio_sec}
 {qk_panel("PLEX",
    "有海外建厂/新基地/并购扩张的上市制造企业；多工厂要统一制造运营标准",
    ["新厂投产时间表定了吗？老厂与新厂是不是一套标准？",
