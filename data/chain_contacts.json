@@ -885,5 +885,491 @@
   "web": "http://www.seenpin.com",
   "legal": "单新平",
   "secretary": ""
+ },
+ "贵研铂业": {
+  "addr": "云南省昆明市高新技术产业开发区科技路988号",
+  "secretary": "冯丰",
+  "sec_present": "陈国林",
+  "tel": "0871-68328190",
+  "email": "webmaster@ipm.com.cn",
+  "web": "www.sino-platinum.com.cn",
+  "legal": "杨小江"
+ },
+ "龙蟠科技": {
+  "addr": "南京经济技术开发区恒通大道6号",
+  "secretary": "张羿",
+  "sec_present": "许嫣然",
+  "tel": "025-85803310",
+  "email": "lpkj@lopal.cn",
+  "web": "www.lopal.cn",
+  "legal": "石俊峰"
+ },
+ "博晖创新": {
+  "addr": "北京市昌平区生命园路9号院",
+  "secretary": "董海锋",
+  "sec_present": "",
+  "tel": "010-88850168",
+  "email": "dsh@bohui-tech.com",
+  "web": "www.bohui-tech.com",
+  "legal": "沈治卫"
+ },
+ "ST派瑞": {
+  "addr": "陕西省西安市高新区锦业二路13号",
+  "secretary": "岳宁",
+  "sec_present": "白晨辉",
+  "tel": "029-81168036",
+  "email": "IRM@chinaxaperi.com",
+  "web": "www.chinaxaperi.com",
+  "legal": "卢道真"
+ },
+ "铂科新材": {
+  "addr": "深圳市南山区沙河西路3157号南山智谷产业园B座13F",
+  "secretary": "阮佳林",
+  "sec_present": "李正平",
+  "tel": "0755-26654881",
+  "email": "poco@pocomagnetic.com",
+  "web": "www.pocomagnetic.com",
+  "legal": "杜江华"
+ },
+ "航天动力": {
+  "addr": "陕西省西安市高新区锦业路78号",
+  "secretary": "孙彦堂(代)",
+  "sec_present": "张秋月",
+  "tel": "029-81881823",
+  "email": "zqb@china-htdl.com",
+  "web": "www.china-htdl.com",
+  "legal": "孙彦堂"
+ },
+ "陕西华达": {
+  "addr": "陕西省西安市高新区普新二路5号",
+  "secretary": "宋晓敏",
+  "sec_present": "",
+  "tel": "029-87552259",
+  "email": "huada853@huada853.com.cn",
+  "web": "www.huada853.com.cn",
+  "legal": "任永珊"
+ },
+ "中国巨石": {
+  "addr": "浙江省桐乡市梧桐街道凤凰湖大道318号",
+  "secretary": "丁成车",
+  "sec_present": "徐梦丹",
+  "tel": "0573-88181888",
+  "email": "ir@jushi.com",
+  "web": "www.jushi.com",
+  "legal": "杨国明"
+ },
+ "三维化学": {
+  "addr": "山东省淄博市临淄区炼厂中路22号",
+  "secretary": "张军",
+  "sec_present": "刘财",
+  "tel": "0533-7993828",
+  "email": "sdsunway@sdsunway.com.cn",
+  "web": "www.sdsunway.com.cn",
+  "legal": "曲思秋"
+ },
+ "联科科技": {
+  "addr": "山东省潍坊市青州市鲁星路577号",
+  "secretary": "高新胜",
+  "sec_present": "孙启家",
+  "tel": "0536-3536689",
+  "email": "zhengquanbu@sdlianke.com",
+  "web": "www.sdlkgroup.com",
+  "legal": "吴晓林"
+ },
+ "北矿科技": {
+  "addr": "北京市丰台区南四环西路188号18区23号楼",
+  "secretary": "卢世杰(代)",
+  "sec_present": "连晓圆",
+  "tel": "010-63299988",
+  "email": "bgrimmtec@bgrimm.com",
+  "web": "www.bgrimmtec.com",
+  "legal": "卢世杰"
+ },
+ "鲍斯股份": {
+  "addr": "宁波市奉化区西坞街道尚桥路18号",
+  "secretary": "徐斌",
+  "sec_present": "夏洁琼",
+  "tel": "0574-88661525",
+  "email": "xub@cnbaosi.com",
+  "web": "www.cnbaosi.com",
+  "legal": "陈金岳"
+ },
+ "阿拉丁": {
+  "addr": "上海市浦东新区新金桥路36号南塔16楼",
+  "secretary": "滕晶",
+  "sec_present": "刘亦文",
+  "tel": "021-50560989",
+  "email": "ir@aladdin-e.com",
+  "web": "www.aladdin-e.com",
+  "legal": "徐久振"
+ },
+ "普莱得": {
+  "addr": "浙江省金华市金东区孝顺镇工业开发区",
+  "secretary": "郭康丽",
+  "sec_present": "刘甜甜",
+  "tel": "0579-83793333",
+  "email": "pld@prulde.com",
+  "web": "www.prulde.com",
+  "legal": "杨伟明"
+ },
+ "太阳纸业": {
+  "addr": "山东省济宁市兖州区友谊路1号",
+  "secretary": "庞传顺",
+  "sec_present": "王涛",
+  "tel": "0537-7928715",
+  "email": "sunpaper@sunpaper.cn",
+  "web": "www.sunpapergroup.com",
+  "legal": "李娜"
+ },
+ "阳光照明": {
+  "addr": "浙江省绍兴市上虞区曹娥街道人民大道西段568号",
+  "secretary": "张龙",
+  "sec_present": "戴毅清",
+  "tel": "0575-82027721",
+  "email": "ir@yankon.com",
+  "web": "www.yankon.com",
+  "legal": "陈卫"
+ },
+ "万和电气": {
+  "addr": "广东省佛山市顺德高新区(容桂)建业中路13号",
+  "secretary": "卢宇凡",
+  "sec_present": "李小霞",
+  "tel": "0757-28898888,0757-28382828",
+  "email": "vw@vanward.com",
+  "web": "www.vanward.com",
+  "legal": "YU CONG LOUIE LU(卢宇聪)"
+ },
+ "平安电工": {
+  "addr": "湖北省咸宁市通城县通城大道242号",
+  "secretary": "李俊",
+  "sec_present": "魏嘉",
+  "tel": "0715-4637899",
+  "email": "IR@pamica.com.cn",
+  "web": "www.pamica.com.cn",
+  "legal": "潘渡江"
+ },
+ "崇达技术": {
+  "addr": "深圳市光明区凤凰街道东坑社区科能路(南延伸段)808号崇达大厦",
+  "secretary": "孙新",
+  "sec_present": "朱琼华",
+  "tel": "0755-32980699",
+  "email": "zqb@suntakpcb.com",
+  "web": "www.suntakpcb.com",
+  "legal": "姜雪飞"
+ },
+ "泰嘉股份": {
+  "addr": "长沙市望城经济技术开发区泰嘉路68号",
+  "secretary": "谭杰伦",
+  "sec_present": "谭永平",
+  "tel": "0731-88059111",
+  "email": "tjxc@bichamp.com",
+  "web": "www.bichamp.com",
+  "legal": "方鸿"
+ },
+ "仙乐健康": {
+  "addr": "广东省汕头市泰山路83号",
+  "secretary": "刘若阳",
+  "sec_present": "陈安妮",
+  "tel": "0754-89983800",
+  "email": "xljk@siriopharma.com",
+  "web": "www.siriopharma.com",
+  "legal": "林培青"
+ },
+ "兆驰股份": {
+  "addr": "深圳市龙岗区布澜路128号兆驰集团大厦B座",
+  "secretary": "单华锦",
+  "sec_present": "罗丽云",
+  "tel": "0755-33614068",
+  "email": "ls@szmtc.com.cn",
+  "web": "www.szmtc.com.cn",
+  "legal": "顾伟"
+ },
+ "耐普矿机": {
+  "addr": "江西省上饶市上饶经济技术开发区经开大道92号",
+  "secretary": "王磊",
+  "sec_present": "邢银龙,秦超",
+  "tel": "0793-8457210",
+  "email": "dongban@naipu.com.cn",
+  "web": "www.naipu.com.cn",
+  "legal": "郑昊"
+ },
+ "中集车辆": {
+  "addr": "中国深圳市南山区蛇口港湾大道2号、中国深圳市南山蛇口太子广场18楼、32楼",
+  "secretary": "王佳慧",
+  "sec_present": "",
+  "tel": "0755-26802116,0755-26802598",
+  "email": "Ir_vehicles@cimc.com",
+  "web": "www.cimcvehiclesgroup.com",
+  "legal": "李贵平"
+ },
+ "松芝股份": {
+  "addr": "上海市闵行区莘庄工业园区颛兴路2059号",
+  "secretary": "陈睿",
+  "sec_present": "戚师乔",
+  "tel": "021-52634750-1602",
+  "email": "shstock@shsongz.com.cn",
+  "web": "www.shsongz.com.cn",
+  "legal": "陈焕雄"
+ },
+ "共创草坪": {
+  "addr": "淮安市淮安区经济开发区广州东路66号",
+  "secretary": "姜世毅",
+  "sec_present": "董京",
+  "tel": "0517-85196088",
+  "email": "zhengquanbu@ccgrass.cn",
+  "web": "www.ccgrass.cn",
+  "legal": "王强翔"
+ },
+ "华纬科技": {
+  "addr": "浙江省诸暨市陶朱街道千禧路26号",
+  "secretary": "姚芦玲",
+  "sec_present": "马翊倍",
+  "tel": "0575-87602009",
+  "email": "hwdmb@jsspring.com",
+  "web": "www.hwawaygroup.com",
+  "legal": "金雷"
+ },
+ "北方股份": {
+  "addr": "内蒙古包头稀土高新技术产业开发区北方股份大厦",
+  "secretary": "苏向军",
+  "sec_present": "田凤玲",
+  "tel": "0472-2642010,0472-2642244",
+  "email": "tfl@chinanhl.com",
+  "web": "chinanhl.norincogroup.com.cn",
+  "legal": "王占山"
+ },
+ "东华科技": {
+  "addr": "安徽省合肥市包河区望江东路70号",
+  "secretary": "余伟胜",
+  "sec_present": "孙政",
+  "tel": "0551-63626231,13856002499,0551-63626768,0551-63628083,13955137993",
+  "email": "ecec@chinaecec.com",
+  "web": "www.chinaecec.com",
+  "legal": "李立新"
+ },
+ "美信科技": {
+  "addr": "广东省东莞市企石镇江南大道20号",
+  "secretary": "王丽娟",
+  "sec_present": "",
+  "tel": "0769-86766535",
+  "email": "wanglj@fpe.com.cn",
+  "web": "www.fpe.com.cn",
+  "legal": "张定珍"
+ },
+ "交大铁发": {
+  "addr": "四川省成都市青羊区腾飞大道189号F区17栋",
+  "secretary": "鲜芸",
+  "sec_present": "邹雪莲",
+  "tel": "028-62373706",
+  "email": "tf@csrd.cn",
+  "web": "www.csrd.cn",
+  "legal": "王鹏翔"
+ },
+ "豪美新材": {
+  "addr": "清远市高新技术产业开发区泰基工业城",
+  "secretary": "吴鹏",
+  "sec_present": "张恩武",
+  "tel": "0763-3699509",
+  "email": "haomei-db@haomei-alu.com",
+  "web": "www.haomei-alu.com",
+  "legal": "董卫峰"
+ },
+ "宜宾纸业": {
+  "addr": "四川省宜宾市南溪区裴石轻工业园区",
+  "secretary": "幸志敏",
+  "sec_present": "陈禹昊",
+  "tel": "0831-3309399,0831-3309377,0831-3309690",
+  "email": "ybzydsh@163.com",
+  "web": "www.yb-zy.com",
+  "legal": "蒋文春"
+ },
+ "和邦生物": {
+  "addr": "乐山市五通桥区牛华镇沔坝村",
+  "secretary": "蒋思颖",
+  "sec_present": "袁泉",
+  "tel": "028-62050230",
+  "email": "jsy@hebang.cn",
+  "web": "www.hebang.cn",
+  "legal": "曾小平"
+ },
+ "黄山谷捷": {
+  "addr": "安徽省黄山市徽州区岩寺镇田祁路9号",
+  "secretary": "程家斌",
+  "sec_present": "毕杰",
+  "tel": "0559-3567566",
+  "email": "ir@googemetal.com",
+  "web": "www.googemetal.com",
+  "legal": "程朝胜"
+ },
+ "中南股份": {
+  "addr": "广东省韶关市曲江区韶钢办公楼",
+  "secretary": "刘二",
+  "sec_present": "高培福",
+  "tel": "0751-8787265",
+  "email": "sgss@baosteel.com",
+  "web": "www.sgss.com.cn",
+  "legal": "冯国辉"
+ },
+ "中原环保": {
+  "addr": "郑州市郑东新区才高街6号东方鼎盛中心A座10层",
+  "secretary": "张一帆",
+  "sec_present": "孙冰清",
+  "tel": "0371-55326973,0371-55326702,0371-55326969",
+  "email": "zyhb@zhongyuanep.com",
+  "web": "www.zhongyuanep.com",
+  "legal": "梁伟刚"
+ },
+ "海螺水泥": {
+  "addr": "中国安徽省芜湖市文化路39号",
+  "secretary": "虞水",
+  "sec_present": "刘晏萍",
+  "tel": "0553-8398976,0553-8398911",
+  "email": "dms@chinaconch.com",
+  "web": "www.conch.cn",
+  "legal": "杨军"
+ },
+ "科德数控": {
+  "addr": "辽宁省大连经济技术开发区天府街1-2-1号1层",
+  "secretary": "朱莉华",
+  "sec_present": "王婷",
+  "tel": "0411-66317591",
+  "email": "kedecnc@dlkede.com",
+  "web": "www.dlkede.com",
+  "legal": "于本宏"
+ },
+ "科润智控": {
+  "addr": "浙江省衢州市江山市经济开发区山海协作区协作路21号",
+  "secretary": "李强",
+  "sec_present": "宋雪",
+  "tel": "0570-4982661",
+  "email": "krzk@krgroup.cn",
+  "web": "www.krgroup.cn",
+  "legal": "王荣"
+ },
+ "绿田机械": {
+  "addr": "台州市路桥区横街镇绿田大道一号,台州市路桥区横街镇新兴路299号",
+  "secretary": "罗正宇",
+  "sec_present": "张竞丹",
+  "tel": "0576-89229000",
+  "email": "ltzq@chinalutian.com",
+  "web": "www.chinalutian.com,www.chinalutian.cn",
+  "legal": "罗昌国"
+ },
+ "音飞储存": {
+  "addr": "南京江宁开发区吉印大道2999号吉印产业创新园C1幢厂房7楼",
+  "secretary": "钱川",
+  "sec_present": "",
+  "tel": "025-52726394",
+  "email": "yfdsh@informrack.com",
+  "web": "www.informrack.com",
+  "legal": "祝一鹏"
+ },
+ "新亚电子": {
+  "addr": "浙江省乐清市北白象镇赖宅智能产业园区潘珠垟路1号",
+  "secretary": "HUANG JUAN(黄娟)",
+  "sec_present": "陈静",
+  "tel": "0577-62866852",
+  "email": "xyzqb@xinya-cn.com",
+  "web": "www.xinya-cn.com",
+  "legal": "赵战兵"
+ },
+ "阿特斯": {
+  "addr": "苏州高新区鹿山路199号",
+  "secretary": "许晓明",
+  "sec_present": "章理琛、 赵文暄",
+  "tel": "0512-68966968",
+  "email": "investor@csisolar.com",
+  "web": "cn.csisolar.com",
+  "legal": "Xiaohua Qu(瞿晓铧)"
+ },
+ "天孚通信": {
+  "addr": "苏州市高新区长江路695号,香港湾仔皇后大道东183号合和中心46楼",
+  "secretary": "陈凯荣",
+  "sec_present": "蒋莉莉",
+  "tel": "0512-66901198,0512-66905892",
+  "email": "zhengquan@tfcsz.com",
+  "web": "www.tfcsz.com",
+  "legal": "邹支农"
+ },
+ "吉冈精密": {
+  "addr": "江苏省无锡市锡山区东昌路22号",
+  "secretary": "仲艾军",
+  "sec_present": "武春露",
+  "tel": "0510-85213198",
+  "email": "kinyozaj@ysoka.com",
+  "web": "www.ysoka.com",
+  "legal": "周延"
+ },
+ "渤海汽车": {
+  "addr": "山东省滨州市渤海二十一路569号",
+  "secretary": "袁春晖",
+  "sec_present": "顾欣岩",
+  "tel": "0543-8203960",
+  "email": "600960@bohai-auto.com",
+  "web": "www.bohai-auto.com",
+  "legal": "宋玮"
+ },
+ "新广益": {
+  "addr": "苏州市吴中区胥口镇曹丰路289号1幢",
+  "secretary": "谢小华",
+  "sec_present": "陈森",
+  "tel": "0512-65195580",
+  "email": "ir@xgydz.com",
+  "web": "www.xgydz.com",
+  "legal": "夏超华"
+ },
+ "耀皮玻璃": {
+  "addr": "中国(上海)自由贸易试验区张东路1388号4-5幢",
+  "secretary": "陆丰华",
+  "sec_present": "黄冰",
+  "tel": "021-61633599",
+  "email": "stock@sypglass.com",
+  "web": "www.sypglass.com",
+  "legal": "殷俊"
+ },
+ "聆达股份": {
+  "addr": "安徽省六安市金寨经济开发区(现代产业园区)笔架山路1号",
+  "secretary": "明星",
+  "sec_present": "",
+  "tel": "0564-7339502",
+  "email": "east300125@lingdagroup.com.cn",
+  "web": "www.lingdagroup.com.cn",
+  "legal": "彭骞"
+ },
+ "四会富仕": {
+  "addr": "广东省肇庆市四会市下茆镇四会电子产业基地2号",
+  "secretary": "黄倩怡",
+  "sec_present": "何小国",
+  "tel": "0758-3106018",
+  "email": "stock@fujipcb.cn",
+  "web": "www.fujipcb.cn",
+  "legal": "刘天明"
+ },
+ "福达股份": {
+  "addr": "桂林市西城经济开发区秧塘工业园秧十八路东侧",
+  "secretary": "范帆",
+  "sec_present": "卢丽",
+  "tel": "19571855667",
+  "email": "foto@glfoto.cn",
+  "web": "www.glfoto.cn",
+  "legal": "黎福超"
+ },
+ "东软载波": {
+  "addr": "青岛市市北区湖溪路1号",
+  "secretary": "郭宋君",
+  "sec_present": "于骞",
+  "tel": "0532-83676800,0532-83676811,0532-83676822,0532-83676959,0532-83676958",
+  "email": "guosongjun@eastsoft.com.cn",
+  "web": "www.eastsoft.com.cn",
+  "legal": "骆玲"
+ },
+ "复旦微电": {
+  "addr": "上海市杨浦区国泰路127号4号楼",
+  "secretary": "郑克振",
+  "sec_present": "郑荻凡",
+  "tel": "021-65659109",
+  "email": "IR@fmsh.com.cn",
+  "web": "www.fmsh.com",
+  "legal": "张卫"
  }
 }
