@@ -14,7 +14,7 @@ DATA = ROOT / "data"
 LOGS = ROOT / "logs"
 LOGS.mkdir(exist_ok=True)
 TODAY = datetime.date.today().isoformat()
-NOW = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+NOW = (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M")   # CI 跑在 UTC，页面按北京时间显示
 log_lines = []
 
 def log(msg):
@@ -595,8 +595,9 @@ source_status = "ok"
 source_note = ""
 seen_titles = set()
 
+# cninfo 的 column 参数实际不过滤（szse/sse 返回同一批），只查一次，省一半请求时间留给公告正文抽取
 for kw in AUTO_KEYWORDS:
-    for col in ("szse", "sse"):
+    for col in ("szse",):
         try:
             data = fetch_cninfo(kw, column=col, days=365, page_size=30)
             anns = data.get("announcements") or []
@@ -633,6 +634,7 @@ for kw in AUTO_KEYWORDS:
                 new_findings.append(dict(
                     sec=a.get("secCode"), name=a.get("secName"), title=title,
                     date=ts, url=link, rule=rt, phase=phase,
+                    adj=a.get("adjunctUrl") or "",
                 ))
                 hit_this += 1
             log(f"关键词“{kw}”({col})：拉到 {len(anns)} 条，新增命中 {hit_this} 条")
@@ -647,6 +649,12 @@ new_findings.sort(key=lambda f: _ord.get(f.get("phase"), 9))
 new_findings = new_findings[:15]
 
 log(f"今日自动发现：{len(new_findings)} 条（源状态：{source_status}）")
+
+# 把入选公告的 PDF 正文抽出来存下：「何时建厂/投多少/到哪一步/投产时间」的唯一权威来源
+for _f in new_findings[:12]:
+    if _f.get("adj"):
+        ann_text_for(_f["adj"], _f.get("sec") or "")
+_save_ann_texts()
 
 # ---- 多产品信号雷达（FTPC / ThingWorx / Windchill / DataMosaix）----
 PRODUCTS = [
@@ -1606,20 +1614,32 @@ def _ddg(q, n=4):
     return out
 
 def _bing(q, n=4):
-    """免费兜底搜索②：Bing 网页，无需 key"""
+    """免费兜底搜索②：Bing 网页，无需 key。
+    旧正则写死 <h2><a href= 已与新版结果页不符（恒返回空 → 被误判"不可用"）；
+    这里按 <li class="b_algo" 切块后在块内取标题/链接/摘要。Bing 对带引号的中文组合查询会退化成单字泛结果，先去掉引号。"""
+    q = (q or "").replace('"', "").replace("\u201c", "").replace("\u201d", "").strip()
+    if not q: return []
     try:
-        req = urllib.request.Request("https://www.bing.com/search?" + urllib.parse.urlencode({"q": q, "count": n}),
-                                     headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"})
+        req = urllib.request.Request(
+            "https://www.bing.com/search?" + urllib.parse.urlencode({"q": q, "count": n}),
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+                     "Accept-Language": "zh-CN,zh;q=0.9"})
         with urllib.request.urlopen(req, timeout=20) as r:
             html = r.read().decode("utf-8", "ignore")
     except Exception as e:
         log(f"    bing 失败：{str(e)[:50]}")
         return []
     out = []
-    for m in re.finditer(r'<li class="b_algo".*?<h2><a href="(.*?)".*?>(.*?)</a>.*?(?:<p[^>]*>(.*?)</p>)?', html, re.S):
-        u = html_lib.unescape(m.group(1)); t = re.sub(r"<[^>]+>", "", html_lib.unescape(m.group(2)))
-        c = re.sub(r"<[^>]+>", "", html_lib.unescape(m.group(3) or ""))
-        out.append({"url": u, "title": t.strip(), "content": c.strip()})
+    for blk in re.split(r'<li class="b_algo"', html)[1:]:
+        mt = re.search(r"<h2[^>]*>(.*?)</h2>", blk, re.S)
+        mu = re.search(r'<h2[^>]*>.*?<a[^>]*href="(.*?)"', blk, re.S)
+        mp = re.search(r"<p[^>]*>(.*?)</p>", blk, re.S)
+        if not mt or not mu: continue
+        u = html_lib.unescape(mu.group(1))
+        t = re.sub(r"<[^>]+>", "", html_lib.unescape(mt.group(1))).strip()
+        c = re.sub(r"<[^>]+>", "", html_lib.unescape(mp.group(1) or "")).strip() if mp else ""
+        if not u.startswith("http"): continue
+        out.append({"url": u, "title": t, "content": c})
         if len(out) >= n: break
     return out
 
@@ -1873,6 +1893,71 @@ def _clean_ladder(x, limit=4, allowed=()):
 _DEPT_WORDS = ("信息中心","信息化","数字化","智能制造","制造运营","生产制造","生产计划","工艺","设备","IT部","IT 部","信息技术","生产管理","工程部","技术中心","供应链","物流","品质","质量")
 _LADDER_BAN = ("访问官网","官网查找","查找联系方式","官网","约会议","开会","进一步了解","决策者","我们想了解","罗克韦尔/PTC 的","我们可以满足","最终决策","负责人（","电话沟通")
 
+# ---- 公告正文：A 股客户「何时建厂/投多少/到哪一步/投产时间」都在自己公告里，这是最硬且不依赖搜索的材料源 ----
+ANN_TEXT = {}
+ANN_FILE = DATA / "ann_texts.json"
+
+def _load_ann_texts():
+    try:
+        if ANN_FILE.exists():
+            d = json.loads(ANN_FILE.read_text(encoding="utf-8"))
+            if isinstance(d, dict): ANN_TEXT.update(d)
+    except Exception:
+        pass
+
+def _save_ann_texts():
+    try:
+        DATA.mkdir(exist_ok=True)
+        keep = sorted(ANN_TEXT.items(), key=lambda kv: (kv[1] or {}).get("t", ""), reverse=True)[:150]
+        ANN_FILE.write_text(json.dumps(dict(keep), ensure_ascii=False), encoding="utf-8")
+    except Exception as ex:
+        log("公告正文存档失败：" + str(ex)[:60])
+
+_PDFR = {"v": "unset"}
+
+def _pdf_reader():
+    """pypdf 优先；CI 没装就运行时装（workflow 不归我们改）"""
+    if _PDFR["v"] != "unset": return _PDFR["v"]
+    try:
+        from pypdf import PdfReader
+        _PDFR["v"] = PdfReader
+        return PdfReader
+    except Exception:
+        try:
+            import subprocess
+            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pypdf"], timeout=240, check=False)
+            from pypdf import PdfReader
+            _PDFR["v"] = PdfReader
+            return PdfReader
+        except Exception as ex:
+            log("pypdf 不可用，公告正文跳过：" + str(ex)[:40])
+            _PDFR["v"] = None
+            return None
+
+def ann_text_for(adj, sec=""):
+    """把巨潮公告 PDF 抽成正文（前 6 页、截 4200 字），按证券代码缓存"""
+    if not adj: return ""
+    key = (sec or adj).strip()
+    c = ANN_TEXT.get(key)
+    if c and (c.get("x") or ""): return c["x"]
+    R = _pdf_reader()
+    if not R: return ""
+    try:
+        url = "http://static.cninfo.com.cn/" + adj.lstrip("/")
+        raw = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}),
+                                    timeout=45).read()
+        rd = R(io.BytesIO(raw))
+        txt = "".join((pg.extract_text() or "") for pg in rd.pages[:6])
+        txt = re.sub(r"[ \t]+", " ", txt)
+        txt = re.sub(r"\n{2,}", "\n", txt).strip()[:4200]
+        if len(txt) < 120: return ""
+        ANN_TEXT[key] = {"x": txt, "t": TODAY, "u": adj}
+        log("    公告正文已抽取（%s）%d 字" % (sec, len(txt)))
+        return txt
+    except Exception as ex:
+        log("    公告正文抽取失败（%s）：%s" % (sec, str(ex)[:40]))
+        return ""
+
 def _facts(nm, hits):
     """从真实抓回材料里抽“硬事实”：部门名/电话/招聘岗位/招标公示/海外基地/时间点。
     模型只能基于这些事实编搭线步骤，写不出具体通道就说明这家公司材料不够。"""
@@ -2058,7 +2143,7 @@ def _thin(d):
 
 def ai_dossier(code, nm, p, finding):
     """对一家公司做一次自动深查，返回 dossier dict；证据不足则返回 None"""
-    if not (GLM_KEY and TVLY_KEY): return None
+    if not GLM_KEY: return None
     nm = (nm or "").strip()
     if len(nm) < 2: return None
     logs = []
@@ -2069,13 +2154,19 @@ def ai_dossier(code, nm, p, finding):
           f'"{nm}" 中标 智能制造 项目 负责人 联系人',       # 招投标材料常留项目联系人真名
           f'"{nm}" 招聘 MES 信息化 主管 工程师 汇报 部门',   # 在招岗=正在建队，JD 常露部门名/HR电话
           f'"{nm}" 智能制造 试点示范 项目 负责人 公示']      # 政府/协会公示里是真实项目负责人
-    for q in qs:
+    ann = (ANN_TEXT.get(code) or {}).get("x", "")
+    # 已有公告正文（最权威）时，外部检索只补「人」这两条，省时间也避免被烂搜索带偏
+    for q in (qs[:2] if ann else qs):
         logs += tavily(q, 4)
     seen, hits = set(), []
     for h in logs:
         u = h.get("url") or ""
         if u and u not in seen:
             seen.add(u); hits.append(h)
+    if ann:
+        hits.insert(0, {"url": finding.get("url", ""),
+                        "title": "公告全文：" + (finding.get("title") or ""),
+                        "content": ann})
     if not hits:
         log("    未检索到任何材料，跳过")
         return None
@@ -2364,7 +2455,8 @@ def _save_inq():
 
 def queue_pass():
     """即查模式接 AI：页面按钮在 queue/ 下建一个任务文件，CI 跑时自动查完入档并删除该文件"""
-    _load_ai_cache(); _load_inq()
+    _load_ai_cache()
+    _load_ann_texts(); _load_inq()
     if not (GLM_KEY and TVLY_KEY): return
     qdir = ROOT / "queue"
     if not qdir.exists(): return
@@ -2474,8 +2566,8 @@ def _refresh_pass(AI_MAX, REFRESH_MAX, PRODUCT_DOSSIERS, _AI_CACHE, HQ_REGION):
 def ai_research_pass():
     """新线索自动查档；已入档的跳过，不重复烧额度"""
     _load_ai_cache()
-    if not (GLM_KEY and TVLY_KEY):
-        log("未配置 GLM_KEY / TAVILY_KEY，跳过 AI 自动深查（页面照常生成）")
+    if not GLM_KEY:
+        log("未配置 GLM_KEY，跳过 AI 自动深查（页面照常生成）")
         return
     done = _refresh_pass(AI_MAX, REFRESH_MAX, PRODUCT_DOSSIERS, _AI_CACHE, HQ_REGION)
     if done: _save_ai_cache()
