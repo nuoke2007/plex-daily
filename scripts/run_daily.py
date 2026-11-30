@@ -2080,7 +2080,7 @@ def _proj_of(code, nm, ai):
               "cap": fa.get("capacity") or ""}
     if not any(str(v or "").strip() for v in _p.values()):
         hq0 = ((ai or {}).get("hq") or "")
-        _p = {"base": hq0} if hq0 else {}
+        _p = {"hq": hq0} if hq0 else {}   # 只有总部地址时标「总部」，不能当项目地点
     return _p
 
 
@@ -2089,6 +2089,11 @@ def _proj_html(proj, esc):
     if not isinstance(proj, dict): return ""
     b0 = str(proj.get("base") or "")
     _tag = ("🌍 海外" if any(k in b0 for k in OVERSEAS_KW) else ("🇨🇳 国内" if b0 else ""))
+    if not str(proj.get("base") or "").strip() and proj.get("hq"):
+        cells = [("🏢 总部", proj["hq"])] + [(k, str(proj.get(k))) for k in ("invest", "stage", "eta", "cap") if str(proj.get(k) or "").strip()]
+        return ('<div style="display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 2px">'
+                + ''.join('<div style="background:#fff;border:1px solid #dfe6ee;border-radius:6px;padding:3px 8px;font-size:11.5px;color:#33475b"><b>'
+                          + esc(k) + '</b> ' + esc(v) + '</div>' for k, v in cells) + '</div>')
     cells = [(("📍 地点 " + _tag) if _tag else "📍 地点", proj.get("base")), ("💰 投资额", proj.get("invest")),
              ("🏗 当前阶段", proj.get("stage")), ("📅 投产/计划", proj.get("eta")),
              ("⚙ 产能", proj.get("cap"))]
