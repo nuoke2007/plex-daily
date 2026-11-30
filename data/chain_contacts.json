@@ -1371,5 +1371,77 @@
   "email": "IR@fmsh.com.cn",
   "web": "www.fmsh.com",
   "legal": "张卫"
+ },
+ "博雅生物": {
+  "addr": "江西省南昌市红谷滩区世贸路138号嘉里宏创发展中心15楼",
+  "secretary": "潘宇轩",
+  "sec_present": "彭冬克",
+  "tel": "0794-8221448,0791-82100294",
+  "email": "crby-boya-gw@china-boya.com",
+  "web": "www.china-boya.com",
+  "legal": "潘宇轩(代)"
+ },
+ "钧达股份": {
+  "addr": "海口市南海大道168号海口保税区内海南钧达大楼",
+  "secretary": "刘双",
+  "sec_present": "殷心悦",
+  "tel": "0898-66802555",
+  "email": "zhengquan@drinda.com.cn",
+  "web": "www.jietaisolar.cn",
+  "legal": "陆徐杨"
+ },
+ "北汽蓝谷": {
+  "addr": "北京市北京经济技术开发区东环中路5号12幢",
+  "secretary": "乔元华",
+  "sec_present": "董骁",
+  "tel": "010-53970788",
+  "email": "600733@bjev.com.cn",
+  "web": "www.bjev.com.cn",
+  "legal": "刘观桥"
+ },
+ "旭光电子": {
+  "addr": "四川省成都市新都区新都镇新工大道318号",
+  "secretary": "熊尚荣",
+  "sec_present": "晋晓丽",
+  "tel": "028-83967599,028-83967182",
+  "email": "xgzq@xuguang.com.cn",
+  "web": "www.xuguang.com.cn",
+  "legal": "刘卫东"
+ },
+ "洪汇新材": {
+  "addr": "江苏省无锡市锡山区东港新材料产业园",
+  "secretary": "李专元",
+  "sec_present": "周雯",
+  "tel": "0510-88721510",
+  "email": "wxhhxcl@wuxihonghui.com",
+  "web": "www.wuxihonghui.com",
+  "legal": "陈甜"
+ },
+ "绿康生化": {
+  "addr": "福建省浦城县元射12-3号(福大科技园2幢9层)",
+  "secretary": "高国锋",
+  "sec_present": "李冠坤",
+  "tel": "0599-2827451",
+  "email": "lkshdm@pclifecome.com",
+  "web": "www.pclifecome.com",
+  "legal": "王钻"
+ },
+ "东方锆业": {
+  "addr": "广东省汕头市澄海区盐鸿镇顶洋路北东方锆业园综合楼",
+  "secretary": "张雅林",
+  "sec_present": "赵超",
+  "tel": "0754-85510311",
+  "email": "orientzr@orientzr.com",
+  "web": "www.orientzr.com",
+  "legal": "冯立明"
+ },
+ "国光股份": {
+  "addr": "四川省成都市龙泉驿区北京路899号",
+  "secretary": "颜铭",
+  "sec_present": "李超",
+  "tel": "028-66848862",
+  "email": "dsh@scggic.com",
+  "web": "www.scggic.com",
+  "legal": "何颉"
  }
 }
