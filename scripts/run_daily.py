@@ -1534,9 +1534,32 @@ def auto_dossier(nm, title, rule, ind):
     return chief,lev,steps,loc
 
 def contact_links(code, nm, ask=None, role="", why="", grade=""):
-    """已停用：原来的"董秘转介→打证券部→论坛换名片→CRM warm intro"是每个 case 都一样的模板，
-    用户明确要求删掉。现在的搭线路径由 AI 按这家公司的事实逐步生成（_plan_html）。"""
-    return ""
+    """☎ 公开联系方式：东财 F10 口径的董秘/证代、电话、邮箱、官网、注册地址。
+    原则：详情页无论如何都要有一个能直接拨/能直接发的入口，不能只写“去找制造负责人”。"""
+    cc = _load_chain_contacts().get(nm) or {}
+    if not cc:
+        return ""
+    tel = (cc.get("tel") or "").split(",")[0].strip()
+    mail = (cc.get("email") or "").strip()
+    sec = cc.get("secretary") or ""
+    pres = cc.get("sec_present") or ""
+    web = cc.get("web") or ""
+    addr = cc.get("addr") or ""
+    rows = []
+    who = "、".join(x for x in [sec + ("（董事会秘书）" if sec else ""), pres + ("（证券事务代表）" if pres else "")] if x)
+    if who: rows.append("· 对接人：" + esc(who))
+    if tel:
+        rows.append('· 电话：<b><a style="color:#0b6bcb" href="tel:' + esc(tel) + '">' + esc(tel) + '</a></b>'
+                    + ('（另有：' + esc(cc.get("tel","").split(",", 1)[1]) + '）' if "," in (cc.get("tel") or "") else ""))
+    if mail:
+        rows.append('· 邮箱：<b><a style="color:#0b6bcb" href="mailto:' + esc(mail) + '">' + esc(mail) + '</a></b>')
+    if web: rows.append("· 官网：" + esc(web))
+    if addr: rows.append('· 注册地址：' + esc(addr[:60]))
+    if not rows: return ""
+    return ('<div style="margin-top:6px;background:#f6fbff;border:1px solid #d6e7f7;border-radius:8px;padding:8px 10px;font-size:12px;color:#33475b;line-height:1.75">'
+            '<b style="color:#0b6bcb">☎ 今天就能联系（公开信息·董秘办口径，不是海外厂长本人）</b><br>'
+            + "<br>".join(rows) +
+            '<div style="font-size:11.5px;color:#7a8b9b;margin-top:3px">开场只说一句：“我在整理贵司海外/新基地的制造系统方案，想确认该找制造还是信息中心，麻烦转一下。”——不要一上来讲产品。</div></div>')
 
 
 # 公司级真查档案（AI 逐家上网查证后写入；未入档的走产品级通用判断）
