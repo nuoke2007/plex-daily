@@ -1823,7 +1823,7 @@ def tavily(q, n=4):
             break
     return _free_search(q, n)
 
-_GLM_DEAD = {"v": False}      # GLM 额度打满后置位，本轮直接走备用模型
+_GLM_DEAD = {"v": False, "t": 0.0}   # 限流只冷却 120 秒，不当成整轮不可用（免费档 429 多为分钟级）
 
 def _ai_providers():
     """按顺序尝试的大模型通道：GLM 优先，额度打满自动切备用（都走 OpenAI 兼容接口）"""
@@ -1852,26 +1852,35 @@ def glm_json(system, user):
     ps = _ai_providers()
     if not ps: return None, None
     for i, (prov, url, key, model) in enumerate(ps):
-        if prov == "glm" and _GLM_DEAD["v"]:
+        if prov == "glm" and _GLM_DEAD["v"] and (time.time() - _GLM_DEAD["t"]) < 120:
             continue
+        if prov == "glm" and _GLM_DEAD["v"]:
+            _GLM_DEAD["v"] = False                      # 冷却结束，再给 GLM 一次机会
         try:
             d = _http_json(url,
                 {"model": model, "messages": [{"role":"system","content":system},
                                               {"role":"user","content":user}],
-                 "temperature": 0.1, "stream": False, "max_tokens": 3600},
+                 "temperature": 0.1, "stream": False, "max_tokens": 4096},
                 ({"Authorization": f"Bearer {key}"} if key else {}), timeout=120)
             msg = (d.get("choices") or [{}])[0].get("message") or {}
             txt = (msg.get("content") or msg.get("reasoning_content") or "")
             txt = re.sub(r"```json|```", "", txt).strip()
             s, e = txt.find("{"), txt.rfind("}")
             if s >= 0 and e > s:
-                return json.loads(txt[s:e+1]), f"{prov}:{model}"
+                raw = txt[s:e+1]
+                for _fix in (lambda x: x,
+                             lambda x: re.sub(r",\s*([}\]])", r"\1", x),                       # 尾逗号
+                             lambda x: re.sub(r"\\(?![\"\\/bfnrtu])", r"", x)):            # 非法转义
+                    try:
+                        return json.loads(_fix(raw)), f"{prov}:{model}"
+                    except Exception:
+                        continue
         except Exception as ex:
             msg = str(ex)[:80]
             log(f"    {prov}:{model} 不可用：{msg}")
             if prov == "glm" and any(k in msg for k in ("429", "1305", "额度", "402", "quota")):
-                log("    GLM 额度/限流不可用，自动切备用模型通道")
-                _GLM_DEAD["v"] = True
+                log("    GLM 限流，冷却 120 秒，本轮先用备用通道")
+                _GLM_DEAD["v"] = True; _GLM_DEAD["t"] = time.time()
                 continue
             time.sleep(2 + (i % 3) * 3)      # 轻退避，别把整轮跑成等待
     return None, None
