@@ -1443,5 +1443,59 @@
   "email": "dsh@scggic.com",
   "web": "www.scggic.com",
   "legal": "何颉"
+ },
+ "安琪酵母": {
+  "addr": "湖北省宜昌市城东大道168号",
+  "secretary": "高路",
+  "sec_present": "王东",
+  "tel": "0717-6369865",
+  "email": "angel@angelyeast.com",
+  "web": "www.angelyeast.com",
+  "legal": "熊涛"
+ },
+ "梦百合": {
+  "addr": "江苏省如皋市丁堰镇皋南路999号",
+  "secretary": "谢雷义",
+  "sec_present": "王海玲",
+  "tel": "0513-68169482",
+  "email": "hkfoam@hkfoam.com",
+  "web": "www.mlily.com",
+  "legal": "倪张根"
+ },
+ "盛达资源": {
+  "addr": "北京市丰台区南方庄158号盛达大厦",
+  "secretary": "王薇",
+  "sec_present": "孙梦瀛",
+  "tel": "010-56933771",
+  "email": "sdky603@163.com",
+  "web": "www.sdkygf.com",
+  "legal": "赵庆"
+ },
+ "中钨高新": {
+  "addr": "湖南省株洲市荷塘区钻石路288号钻石大厦10-12楼",
+  "secretary": "王丹",
+  "sec_present": "王玉珍",
+  "tel": "0731-28265977,0731-28265386",
+  "email": "zwgx000657@126.com",
+  "web": "www.minmetalstungsten.com",
+  "legal": "沈慧明"
+ },
+ "华金资本": {
+  "addr": "广东省珠海市横琴新区华金街58号横琴国际金融中心33A层",
+  "secretary": "曹海霞",
+  "sec_present": "谭海雁",
+  "tel": "0756-3612800,0756-3612810,0756-3612808",
+  "email": "info@huajinct.com",
+  "web": "www.huajinct.com",
+  "legal": "邓华进"
+ },
+ "宏昌电子": {
+  "addr": "广州市黄埔区开创大道728号3栋101房(部位:3栋212房)",
+  "secretary": "陈义华",
+  "sec_present": "李俊妮",
+  "tel": "020-82266156,020-82266156-4211,020-82266156-4212",
+  "email": "stock@graceepoxy.com",
+  "web": "www.graceepoxy.com",
+  "legal": "林瑞荣"
  }
 }
