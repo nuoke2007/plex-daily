@@ -2744,14 +2744,15 @@ def card_for(f):
     rg=_rfull.split("·")[0]
     _sum = _brief((ai or {}).get("signal") or f.get("title") or "", 90)
     _full = re.sub(r"[\s\n]+", " ", ((ai or {}).get("signal") or f.get("title") or ""))
-    _rfull=region_of(code, nm)
-    rg=_rfull.split("·")[0]
-    if f.get("src") == "tesla":
+    if ai and ai.get("demand") == "否":
+        _judge_html = esc(ai.get("demand_reason") or judge)   # 判否时不要再把处置/担保写成机会
+    elif f.get("src") == "tesla":
         _judge_html = "<br>".join("· " + esc(x) for x in (f.get("rule") or [judge]))   # 分条显示，别挤成一大段
     else:
         _judge_html = esc(judge)
     _evlab = "公开报道检索 ↗" if f.get("src") == "tesla" else "公告原文 ↗"
-    _body = (f'<div class="row"><b>为什么是机会：</b>{_judge_html}</div>'
+    _is_no = bool(ai and ai.get("demand") == "否")
+    _body = (f'<div class="row"><b>{"为什么不建议现在跟" if _is_no else "为什么是机会"}：</b>{_judge_html}</div>'
              f'<div class="row">{badge}</div>'
              f'{ai_html}'
              f'{legacy_rows}'
@@ -2759,7 +2760,7 @@ def card_for(f):
              f'{contact_links(code,nm)}'
              f'<details><summary>证据</summary><div class="ev"><a href="{esc(f["url"])}" target="_blank">{_evlab}</a></div></details>'
              f'<div style="margin-top:8px"><button class="btn fu-btn" data-fu="{esc(nm)}">📌 标记今天跟进</button></div>')
-    LEADS[code] = {"n": nm, "s": f["sec"] or "", "g": g, "loc": loc, "rg": rg,
+    LEADS[code] = {"n": nm, "s": f["sec"] or "", "g": g, "loc": loc, "rg": _rfull,
                    "sum": _full, "b": _body, "p": f.get("url") or ""}
     return (f'<a class="lead-row" data-rg="{esc(rg)}" href="lead.html?c={esc(code)}">'
             f'<span class="lr-g">{g}</span>'
