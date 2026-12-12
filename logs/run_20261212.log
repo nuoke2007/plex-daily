@@ -1,114 +1,113 @@
-[05:59:57] 关键词“泰国”(szse)：拉到 30 条，新增命中 19 条
-[05:59:59] 关键词“墨西哥”(szse)：拉到 18 条，新增命中 10 条
-[05:59:59] 关键词“匈牙利”(szse)：拉到 4 条，新增命中 4 条
-[06:00:00] 关键词“塞尔维亚”(szse)：拉到 0 条，新增命中 0 条
-[06:00:02] 关键词“摩洛哥”(szse)：拉到 12 条，新增命中 10 条
-[06:00:03] 关键词“越南”(szse)：拉到 30 条，新增命中 18 条
-[06:00:07] 关键词“印尼”(szse)：拉到 20 条，新增命中 6 条
-[06:00:08] 关键词“印度”(szse)：拉到 25 条，新增命中 8 条
-[06:00:14] 关键词“波兰”(szse)：拉到 1 条，新增命中 1 条
-[06:00:18] 关键词“德国”(szse)：拉到 20 条，新增命中 12 条
-[06:00:19] 关键词“美国”(szse)：拉到 30 条，新增命中 14 条
-[06:00:19] 关键词“巴西”(szse)：拉到 23 条，新增命中 5 条
-[06:00:21] 关键词“沙特”(szse)：拉到 11 条，新增命中 3 条
-[06:00:22] 关键词“埃及”(szse)：拉到 17 条，新增命中 8 条
-[06:00:23] 关键词“土耳其”(szse)：拉到 7 条，新增命中 1 条
-[06:00:26] 关键词“马来西亚”(szse)：拉到 30 条，新增命中 18 条
-[06:00:30] 关键词“柬埔寨”(szse)：拉到 6 条，新增命中 3 条
-[06:00:31] 关键词“菲律宾”(szse)：拉到 11 条，新增命中 0 条
-[06:00:35] 关键词“罗马尼亚”(szse)：拉到 3 条，新增命中 0 条
-[06:00:35] 关键词“西班牙”(szse)：拉到 3 条，新增命中 1 条
-[06:00:36] 关键词“海外基地”(szse)：拉到 6 条，新增命中 6 条
-[06:00:37] 关键词“境外投资”(szse)：拉到 30 条，新增命中 19 条
-[06:00:37] 今日自动发现：15 条（源状态：ok）
-[06:00:50]     公告正文已抽取（603711）1265 字
-[06:00:56]     公告正文已抽取（920701）1428 字
-[06:00:57]     公告正文已抽取（920132）652 字
-[06:00:59]     公告正文已抽取（000404）872 字
-[06:01:01]     公告正文已抽取（600114）4200 字
-[06:01:06]     公告正文已抽取（688472）4200 字
-[06:01:08]     公告正文已抽取（300394）1934 字
-[06:01:08]     公告正文已抽取（002543）3474 字
-[06:01:10]     公告正文已抽取（920720）3498 字
-[06:01:13]     公告正文已抽取（600960）2834 字
-[06:01:15]     公告正文已抽取（301687）2121 字
-[06:01:34] FTPC 关键词 电池(szse) 失败：IncompleteRead(5006 bytes read)
-[06:02:06] FTPC 企业级 MES/MOM 信号命中 77 条
-[06:02:19] PTC ThingWorx (IIoT) 信号命中 48 条
-[06:02:33] PTC Windchill (PLM) 信号命中 67 条
-[06:02:44] DMX 关键词 数据中台(szse) 失败：HTTP Error 504: Gateway Time-out
-[06:03:01] FactoryTalk DataMosaix / FTA 信号命中 23 条
-[06:03:01] 特斯拉供应链：候选池名单 101 家（data/tesla_chain.csv）
-[06:03:01] 供应链项目事实：载入 39 家（data/chain_facts.json）
-[06:03:01] 特斯拉供应链：名单入雷达 91 家（其中名单标注有海外工厂 67 家）
-[06:03:01] 特斯拉供应链线索并入 37 条（核实 21/观察 6/T1 10），本轮共 52 条
-[06:03:01]   CI 免费检索源 bing：可用 1 条
-[06:03:01]   CI 免费检索源 ddg：不可用
-[06:03:01] AI 档案缓存载入 93 家
-[06:03:01] 即查结果载入 2 家
-[06:03:01] AI 档案缓存载入 93 家
-[06:03:01] AI 档案缓存已写盘（93 家）
-[06:03:01]   滚动刷新（12天未更新）：铂科新材 [FTPC]
-[06:03:06]     东财免key素材：14 条
-[06:03:15]     glm:glm-4-plus 不可用：HTTP Error 429: Too Many Requests
-[06:03:15]     GLM 限流，冷却 60 秒，本轮先用备用通道
-[06:03:16]     pollinations:openai 不可用：HTTP Error 413: Payload Too Large
-[06:03:17]     pollinations:openai-fast 不可用：HTTP Error 413: Payload Too Large
-[06:03:20]     模型未返回有效 JSON
-[06:03:20]     刷新失败，保留旧档案
-[06:03:20]   滚动刷新（12天未更新）：安琪酵母 [FTPC]
-[06:03:25]     东财免key素材：12 条
-[06:03:32]     pollinations:openai 不可用：HTTP Error 413: Payload Too Large
-[06:03:33]     pollinations:openai-fast 不可用：HTTP Error 413: Payload Too Large
-[06:03:36]     模型未返回有效 JSON
-[06:03:36]     刷新失败，保留旧档案
-[06:03:36]   滚动刷新（12天未更新）：四会富仕 [FTPC]
-[06:03:41]     东财免key素材：14 条
-[06:03:46]     pollinations:openai 不可用：HTTP Error 413: Payload Too Large
-[06:03:48]     pollinations:openai-fast 不可用：HTTP Error 413: Payload Too Large
-[06:03:51]     模型未返回有效 JSON
-[06:03:51]     刷新失败，保留旧档案
-[06:03:51]   滚动刷新（12天未更新）：崇达技术 [FTPC]
-[06:03:54]     东财免key素材：14 条
-[06:04:01]     pollinations:openai 不可用：HTTP Error 413: Payload Too Large
-[06:04:02]     pollinations:openai-fast 不可用：HTTP Error 413: Payload Too Large
-[06:04:05]     模型未返回有效 JSON
-[06:04:05]     刷新失败，保留旧档案
-[06:04:05]   滚动刷新（12天未更新）：吉冈精密 [PLEX]
-[06:04:08]     东财免key素材：14 条
-[06:04:21]     输出偏薄（验证问题不足3条、今日动作不足2条、缺总部），重写一次
-[06:04:22]     glm:glm-4-plus 不可用：HTTP Error 429: Too Many Requests
-[06:04:22]     GLM 限流，冷却 60 秒，本轮先用备用通道
-[06:04:23]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
-[06:04:25]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[06:04:28]     模型=pollinations:openai demand=是
-[06:04:28]     区域未能归一（保留待确认）
-[06:04:28]     ✓ 已刷新（中）
-[06:04:28] AI 档案缓存已写盘（93 家）
-[06:04:28] 待 AI 深查（仅高优先窗口期）2 家，本次上限 10 家
-[06:04:28]   AI 深查：香飘飘 [PLEX]
-[06:04:30]     东财免key素材：14 条
-[06:04:32]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[06:04:33]     pollinations:openai-fast 不可用：HTTP Error 503: Service Unavailable
-[06:04:36]     模型未返回有效 JSON
-[06:04:37]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[06:04:38]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[06:04:41]   AI 深查：宏昌电子 [DMX]
-[06:04:47]     东财免key素材：14 条
-[06:04:52]     pollinations:openai 不可用：HTTP Error 413: Payload Too Large
-[06:04:53]     pollinations:openai-fast 不可用：HTTP Error 413: Payload Too Large
-[06:04:56]     模型未返回有效 JSON
-[06:04:56] AI 档案缓存已写盘（93 家）
-[06:04:56] 总部省市表：载入 171 家
-[06:04:56] 企业公开联系方式：载入 168 家
-[06:04:56] 活动名录并入商机：A 级 21 家
-[06:04:56] index.html 登录页已生成
-[06:04:56] dashboard.html 已生成（PLEX 首页）
-[06:04:56] ftpc.html 已生成
-[06:04:56] thingworx.html 已生成
-[06:04:56] windchill.html 已生成
-[06:04:56] datamosaix.html 已生成
-[06:04:56] lead.html 已生成（115 家详情）
-[06:04:56] inquiry.html 已生成（即查 2 家）
-[06:04:56] leads.xlsx 已生成
-[06:04:57] Server酱推送成功
+[15:13:03] 关键词“泰国”(szse)：拉到 30 条，新增命中 19 条
+[15:13:05] 关键词“墨西哥”(szse)：拉到 18 条，新增命中 10 条
+[15:13:05] 关键词“匈牙利”(szse)：拉到 4 条，新增命中 4 条
+[15:13:06] 关键词“塞尔维亚”(szse)：拉到 0 条，新增命中 0 条
+[15:13:07] 关键词“摩洛哥”(szse)：拉到 12 条，新增命中 10 条
+[15:13:08] 关键词“越南”(szse)：拉到 30 条，新增命中 18 条
+[15:13:09] 关键词“印尼”(szse)：拉到 20 条，新增命中 6 条
+[15:13:09] 关键词“印度”(szse)：拉到 25 条，新增命中 8 条
+[15:13:11] 关键词“波兰”(szse)：拉到 1 条，新增命中 1 条
+[15:13:12] 关键词“德国”(szse)：拉到 20 条，新增命中 12 条
+[15:13:20] 关键词“美国”(szse)：拉到 30 条，新增命中 14 条
+[15:13:29] 关键词“巴西”(szse)：拉到 23 条，新增命中 5 条
+[15:13:31] 关键词“沙特”(szse)：拉到 11 条，新增命中 3 条
+[15:13:32] 关键词“埃及”(szse)：拉到 17 条，新增命中 8 条
+[15:13:32] 关键词“土耳其”(szse)：拉到 7 条，新增命中 1 条
+[15:13:34] 关键词“马来西亚”(szse)：拉到 30 条，新增命中 18 条
+[15:13:34] 关键词“柬埔寨”(szse)：拉到 6 条，新增命中 3 条
+[15:13:34] 关键词“菲律宾”(szse)：拉到 11 条，新增命中 0 条
+[15:13:42] 关键词“罗马尼亚”(szse)：拉到 3 条，新增命中 0 条
+[15:13:44] 关键词“西班牙”(szse)：拉到 3 条，新增命中 1 条
+[15:13:50] 关键词“海外基地”(szse)：拉到 6 条，新增命中 6 条
+[15:13:56] 关键词“境外投资”(szse)：拉到 30 条，新增命中 19 条
+[15:13:56] 今日自动发现：15 条（源状态：ok）
+[15:13:59]     公告正文已抽取（603711）1265 字
+[15:14:00]     公告正文已抽取（920701）1428 字
+[15:14:00]     公告正文已抽取（920132）652 字
+[15:14:00]     公告正文已抽取（000404）872 字
+[15:14:01]     公告正文已抽取（600114）4200 字
+[15:14:01]     公告正文已抽取（688472）4200 字
+[15:14:02]     公告正文已抽取（300394）1934 字
+[15:14:02]     公告正文已抽取（002543）3474 字
+[15:14:03]     公告正文已抽取（920720）3498 字
+[15:14:03]     公告正文已抽取（600960）2834 字
+[15:14:04]     公告正文已抽取（301687）2121 字
+[15:14:16] FTPC 企业级 MES/MOM 信号命中 97 条
+[15:14:28] PTC ThingWorx (IIoT) 信号命中 48 条
+[15:14:40] PTC Windchill (PLM) 信号命中 67 条
+[15:14:58] DMX 关键词 数据平台(szse) 失败：HTTP Error 504: Gateway Time-out
+[15:14:58] FactoryTalk DataMosaix / FTA 信号命中 23 条
+[15:14:58] 特斯拉供应链：候选池名单 101 家（data/tesla_chain.csv）
+[15:14:58] 供应链项目事实：载入 39 家（data/chain_facts.json）
+[15:14:58] 特斯拉供应链：名单入雷达 91 家（其中名单标注有海外工厂 67 家）
+[15:14:58] 特斯拉供应链线索并入 37 条（核实 21/观察 6/T1 10），本轮共 52 条
+[15:14:59]   CI 免费检索源 bing：可用 1 条
+[15:14:59]   CI 免费检索源 ddg：不可用
+[15:14:59] AI 档案缓存载入 93 家
+[15:14:59] 即查结果载入 2 家
+[15:14:59] AI 档案缓存载入 93 家
+[15:14:59] AI 档案缓存已写盘（93 家）
+[15:14:59]   滚动刷新（12天未更新）：铂科新材 [FTPC]
+[15:15:01]     东财免key素材：14 条
+[15:15:08]     glm:glm-4-plus 不可用：HTTP Error 429: Too Many Requests
+[15:15:08]     GLM 限流，冷却 60 秒，本轮先用备用通道
+[15:15:10]     pollinations:openai 不可用：HTTP Error 413: Payload Too Large
+[15:15:11]     pollinations:openai-fast 不可用：HTTP Error 413: Payload Too Large
+[15:15:14]     模型未返回有效 JSON
+[15:15:14]     刷新失败，保留旧档案
+[15:15:14]   滚动刷新（12天未更新）：安琪酵母 [FTPC]
+[15:15:17]     东财免key素材：12 条
+[15:15:25]     pollinations:openai 不可用：HTTP Error 413: Payload Too Large
+[15:15:27]     pollinations:openai-fast 不可用：HTTP Error 413: Payload Too Large
+[15:15:30]     模型未返回有效 JSON
+[15:15:30]     刷新失败，保留旧档案
+[15:15:30]   滚动刷新（12天未更新）：四会富仕 [FTPC]
+[15:15:33]     东财免key素材：14 条
+[15:15:42]     pollinations:openai 不可用：HTTP Error 413: Payload Too Large
+[15:15:43]     pollinations:openai-fast 不可用：HTTP Error 413: Payload Too Large
+[15:15:46]     模型未返回有效 JSON
+[15:15:46]     刷新失败，保留旧档案
+[15:15:46]   滚动刷新（12天未更新）：崇达技术 [FTPC]
+[15:15:49]     东财免key素材：14 条
+[15:15:58]     pollinations:openai 不可用：HTTP Error 413: Payload Too Large
+[15:15:59]     pollinations:openai-fast 不可用：HTTP Error 413: Payload Too Large
+[15:16:02]     模型未返回有效 JSON
+[15:16:02]     刷新失败，保留旧档案
+[15:16:02]   滚动刷新（12天未更新）：新广益 [PLEX]
+[15:16:06]     东财免key素材：14 条
+[15:16:09]     glm:glm-4-plus 不可用：HTTP Error 429: Too Many Requests
+[15:16:09]     GLM 限流，冷却 60 秒，本轮先用备用通道
+[15:16:21]     输出偏薄（验证问题不足3条、今日动作不足2条、决策链不足2条、缺总部），重写一次
+[15:16:22]     pollinations:openai 不可用：HTTP Error 402: Payment Required
+[15:16:23]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
+[15:16:26]     模型=pollinations:openai demand=待验证
+[15:16:26]     区域未能归一（保留待确认）
+[15:16:26]     ✓ 已刷新（低）
+[15:16:26] AI 档案缓存已写盘（93 家）
+[15:16:26] 待 AI 深查（仅高优先窗口期）2 家，本次上限 10 家
+[15:16:26]   AI 深查：香飘飘 [PLEX]
+[15:16:32]     东财免key素材：14 条
+[15:16:34]     pollinations:openai 不可用：HTTP Error 402: Payment Required
+[15:16:35]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
+[15:16:38]     模型未返回有效 JSON
+[15:16:39]     pollinations:openai 不可用：HTTP Error 402: Payment Required
+[15:16:40]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
+[15:16:43]   AI 深查：宏昌电子 [DMX]
+[15:16:52]     东财免key素材：14 条
+[15:17:00]     pollinations:openai 不可用：HTTP Error 413: Payload Too Large
+[15:17:02]     pollinations:openai-fast 不可用：HTTP Error 413: Payload Too Large
+[15:17:05]     模型未返回有效 JSON
+[15:17:05] AI 档案缓存已写盘（93 家）
+[15:17:05] 总部省市表：载入 171 家
+[15:17:05] 企业公开联系方式：载入 168 家
+[15:17:05] 活动名录并入商机：A 级 21 家
+[15:17:05] index.html 登录页已生成
+[15:17:05] dashboard.html 已生成（PLEX 首页）
+[15:17:05] ftpc.html 已生成
+[15:17:05] thingworx.html 已生成
+[15:17:05] windchill.html 已生成
+[15:17:05] datamosaix.html 已生成
+[15:17:05] lead.html 已生成（115 家详情）
+[15:17:05] inquiry.html 已生成（即查 2 家）
+[15:17:05] leads.xlsx 已生成
+[15:17:06] Server酱推送成功
