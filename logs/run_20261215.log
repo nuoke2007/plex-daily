@@ -1,0 +1,116 @@
+[10:13:23] 关键词“泰国”(szse)：拉到 30 条，新增命中 19 条
+[10:13:24] 关键词“墨西哥”(szse)：拉到 18 条，新增命中 10 条
+[10:13:25] 关键词“匈牙利”(szse)：拉到 4 条，新增命中 4 条
+[10:13:26] 关键词“塞尔维亚”(szse)：拉到 0 条，新增命中 0 条
+[10:13:28] 关键词“摩洛哥”(szse)：拉到 12 条，新增命中 10 条
+[10:13:28] 关键词“越南”(szse)：拉到 30 条，新增命中 18 条
+[10:13:29] 关键词“印尼”(szse)：拉到 20 条，新增命中 6 条
+[10:13:31] 关键词“印度”(szse)：拉到 25 条，新增命中 8 条
+[10:13:34] 关键词“波兰”(szse)：拉到 1 条，新增命中 1 条
+[10:13:36] 关键词“德国”(szse)：拉到 19 条，新增命中 12 条
+[10:13:37] 关键词“美国”(szse)：拉到 30 条，新增命中 11 条
+[10:13:38] 关键词“巴西”(szse)：拉到 23 条，新增命中 5 条
+[10:13:38] 关键词“沙特”(szse)：拉到 11 条，新增命中 3 条
+[10:13:40] 关键词“埃及”(szse)：拉到 16 条，新增命中 8 条
+[10:13:40] 关键词“土耳其”(szse)：拉到 7 条，新增命中 1 条
+[10:13:42] 关键词“马来西亚”(szse)：拉到 30 条，新增命中 18 条
+[10:13:43] 关键词“柬埔寨”(szse)：拉到 6 条，新增命中 3 条
+[10:13:44] 关键词“菲律宾”(szse)：拉到 11 条，新增命中 0 条
+[10:13:45] 关键词“罗马尼亚”(szse)：拉到 3 条，新增命中 0 条
+[10:13:46] 关键词“西班牙”(szse)：拉到 3 条，新增命中 1 条
+[10:13:47] 关键词“海外基地”(szse)：拉到 6 条，新增命中 6 条
+[10:13:47] 关键词“境外投资”(szse)：拉到 30 条，新增命中 20 条
+[10:13:47] 今日自动发现：15 条（源状态：ok）
+[10:13:51]     公告正文已抽取（603711）1265 字
+[10:13:51]     公告正文已抽取（920701）1428 字
+[10:13:52]     公告正文已抽取（920132）652 字
+[10:13:52]     公告正文已抽取（000404）872 字
+[10:13:53]     公告正文已抽取（600114）4200 字
+[10:13:53]     公告正文已抽取（688472）4200 字
+[10:13:54]     公告正文已抽取（300394）1934 字
+[10:13:54]     公告正文已抽取（002543）3474 字
+[10:13:54]     公告正文已抽取（920720）3498 字
+[10:13:55]     公告正文已抽取（600960）2834 字
+[10:13:55]     公告正文已抽取（301687）2121 字
+[10:14:04] FTPC 企业级 MES/MOM 信号命中 95 条
+[10:14:12] PTC ThingWorx (IIoT) 信号命中 48 条
+[10:14:20] PTC Windchill (PLM) 信号命中 67 条
+[10:14:28] FactoryTalk DataMosaix / FTA 信号命中 21 条
+[10:14:28] 特斯拉供应链：候选池名单 101 家（data/tesla_chain.csv）
+[10:14:28] 供应链项目事实：载入 39 家（data/chain_facts.json）
+[10:14:28] 特斯拉供应链：名单入雷达 91 家（其中名单标注有海外工厂 67 家）
+[10:14:28] 特斯拉供应链线索并入 37 条（核实 21/观察 6/T1 10），本轮共 52 条
+[10:14:28]   CI 免费检索源 bing：可用 1 条
+[10:14:28]   CI 免费检索源 ddg：不可用
+[10:14:28] AI 档案缓存载入 94 家
+[10:14:28] 即查结果载入 2 家
+[10:14:28] AI 档案缓存载入 94 家
+[10:14:28] AI 档案缓存已写盘（94 家）
+[10:14:28]   滚动刷新（15天未更新）：安琪酵母 [FTPC]
+[10:14:31]     东财免key素材：12 条
+[10:14:31]     Tavily 全部 key 额度不可用（HTTP Error 432: ），本轮切免费源
+[10:14:31]     免费源兜底命中（_bing）：2 条
+[10:14:32]     glm:glm-4-plus 不可用：HTTP Error 429: Too Many Requests
+[10:14:32]     GLM 限流，冷却 60 秒，本轮先用备用通道
+[10:14:35]     pollinations:openai 不可用：HTTP Error 400: Bad Request
+[10:14:36]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
+[10:14:39]     模型未返回有效 JSON
+[10:14:39]     刷新失败，保留旧档案
+[10:14:39]   滚动刷新（15天未更新）：四会富仕 [FTPC]
+[10:14:43]     东财免key素材：14 条
+[10:14:43]     pollinations:openai 不可用：HTTP Error 402: Payment Required
+[10:14:44]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
+[10:14:47]     模型未返回有效 JSON
+[10:14:47]     刷新失败，保留旧档案
+[10:14:47]   滚动刷新（15天未更新）：双环传动 [PLEX]
+[10:14:53]     东财免key素材：14 条
+[10:14:54]     pollinations:openai 不可用：HTTP Error 402: Payment Required
+[10:14:55]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
+[10:14:58]     模型未返回有效 JSON
+[10:14:58]     pollinations:openai 不可用：HTTP Error 402: Payment Required
+[10:14:59]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
+[10:15:02]     刷新失败，保留旧档案
+[10:15:02]   滚动刷新（15天未更新）：斯菱股份 [PLEX]
+[10:15:05]     东财免key素材：14 条
+[10:15:05]     pollinations:openai 不可用：HTTP Error 402: Payment Required
+[10:15:06]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
+[10:15:09]     模型未返回有效 JSON
+[10:15:10]     pollinations:openai 不可用：HTTP Error 402: Payment Required
+[10:15:11]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
+[10:15:14]     刷新失败，保留旧档案
+[10:15:14]   滚动刷新（15天未更新）：贝斯特 [PLEX]
+[10:15:17]     东财免key素材：14 条
+[10:15:17]     pollinations:openai 不可用：HTTP Error 402: Payment Required
+[10:15:19]     pollinations:openai-fast 不可用：HTTP Error 400: Bad Request
+[10:15:22]     模型未返回有效 JSON
+[10:15:23]     pollinations:openai 不可用：HTTP Error 402: Payment Required
+[10:15:24]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
+[10:15:27]     刷新失败，保留旧档案
+[10:15:27] AI 档案缓存已写盘（94 家）
+[10:15:27] 待 AI 深查（仅高优先窗口期）2 家，本次上限 10 家
+[10:15:27]   AI 深查：太湖雪 [WIND]
+[10:15:33]     东财免key素材：14 条
+[10:15:33]     glm:glm-4-plus 不可用：HTTP Error 429: Too Many Requests
+[10:15:33]     GLM 限流，冷却 60 秒，本轮先用备用通道
+[10:15:34]     pollinations:openai 不可用：HTTP Error 402: Payment Required
+[10:15:36]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
+[10:15:39]     模型未返回有效 JSON
+[10:15:39]   AI 深查：宏昌电子 [DMX]
+[10:15:42]     东财免key素材：14 条
+[10:15:42]     pollinations:openai 不可用：HTTP Error 402: Payment Required
+[10:15:43]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
+[10:15:46]     模型未返回有效 JSON
+[10:15:46] AI 档案缓存已写盘（94 家）
+[10:15:46] 总部省市表：载入 171 家
+[10:15:46] 企业公开联系方式：载入 168 家
+[10:15:46] 活动名录并入商机：A 级 21 家
+[10:15:46] index.html 登录页已生成
+[10:15:46] dashboard.html 已生成（PLEX 首页）
+[10:15:46] ftpc.html 已生成
+[10:15:46] thingworx.html 已生成
+[10:15:46] windchill.html 已生成
+[10:15:46] datamosaix.html 已生成
+[10:15:46] lead.html 已生成（115 家详情）
+[10:15:46] inquiry.html 已生成（即查 2 家）
+[10:15:46] leads.xlsx 已生成
+[10:15:48] Server酱推送成功
