@@ -1497,5 +1497,482 @@
   "email": "stock@graceepoxy.com",
   "web": "www.graceepoxy.com",
   "legal": "林瑞荣"
+ },
+ "豪悦护理": {
+  "addr": "浙江省杭州市临平区东湖街道临平经济技术开发区红丰路655号",
+  "secretary": "曹凤姣",
+  "sec_present": "范嘉琦",
+  "tel": "0571-89190009",
+  "email": "haoyue@hz-haoyue.com",
+  "web": "www.hz-haoyue.com",
+  "legal": "李志彪"
+ },
+ "涪陵榨菜": {
+  "addr": "重庆市涪陵区江北街道办事处二渡村一组",
+  "secretary": "韦永生",
+  "sec_present": "谢正锦",
+  "tel": "023-72222635,023-88516507",
+  "email": "weiys@flzc.com",
+  "web": "www.flzc.com",
+  "legal": "高翔"
+ },
+ "今天国际": {
+  "addr": "深圳市龙岗区宝龙街道翠宝路26号",
+  "secretary": "杨金平",
+  "sec_present": "程海燕",
+  "tel": "0755-82684590",
+  "email": "info@nti56.com",
+  "web": "www.nti56.com",
+  "legal": "邵健锋"
+ },
+ "珀莱雅": {
+  "addr": "浙江省杭州市西湖区西溪路588号珀莱雅大厦",
+  "secretary": "薛霞",
+  "sec_present": "王小燕",
+  "tel": "0571-87352850",
+  "email": "proyazq@proya.com",
+  "web": "www.proya-group.com",
+  "legal": "侯军呈"
+ },
+ "上海家化": {
+  "addr": "上海市虹口区东长治路399号双狮汇大厦A座",
+  "secretary": "苏晓庆",
+  "sec_present": "苏晓庆",
+  "tel": "021-35907000,021-35907666",
+  "email": "ir@jahwa.com.cn",
+  "web": "www.jahwa.com.cn",
+  "legal": "林小海"
+ },
+ "贝泰妮": {
+  "addr": "云南省昆明市高新区科医路53号",
+  "secretary": "徐慜婧",
+  "sec_present": "陈屹",
+  "tel": "021-62321125",
+  "email": "ir@botanee.com",
+  "web": "www.botanee.com.cn",
+  "legal": "GUO ZHENYU(郭振宇)"
+ },
+ "登康口腔": {
+  "addr": "重庆市江北区海尔路389号",
+  "secretary": "杨祥思",
+  "sec_present": "葛磊",
+  "tel": "023-67015789",
+  "email": "ir@dencare.com.cn",
+  "web": "www.dencare.com.cn",
+  "legal": "赵丰硕"
+ },
+ "两面针": {
+  "addr": "广西柳州市东环大道282号",
+  "secretary": "韦元贤",
+  "sec_present": "杨彩莲",
+  "tel": "0772-2506159",
+  "email": "lmzstock@lmz.com.cn",
+  "web": "www.lmz.com.cn",
+  "legal": "农海新"
+ },
+ "拉芳家化": {
+  "addr": "广东省汕头市龙湖区万吉工业龙江路拉芳大厦",
+  "secretary": "张晨",
+  "sec_present": "罗金沙",
+  "tel": "0754-89833339",
+  "email": "laf@vip.126.com",
+  "web": "www.laf.cn",
+  "legal": "吴桂谦"
+ },
+ "百亚股份": {
+  "addr": "重庆市九龙坡区奥体路1号上城国际5栋25楼",
+  "secretary": "张黎",
+  "sec_present": "刘嘉培",
+  "tel": "023-68825666,023-68825666-666",
+  "email": "baiya.db@baiya.cn",
+  "web": "www.baiya.cn",
+  "legal": "冯永林"
+ },
+ "伊利股份": {
+  "addr": "内蒙古自治区呼和浩特市敕勒川乳业开发区伊利大街1号",
+  "secretary": "邱向敏",
+  "sec_present": "赖春玲",
+  "tel": "0471-3350092",
+  "email": "info@yili.com",
+  "web": "www.yili.com",
+  "legal": "潘刚"
+ },
+ "光明乳业": {
+  "addr": "上海市闵行区合川路2680号",
+  "secretary": "沈小燕",
+  "sec_present": "陈仲杰",
+  "tel": "021-54584520,021-64307739,021-64655801",
+  "email": "600597@brightdairy.com",
+  "web": "www.brightdairy.com",
+  "legal": "陆骏飞"
+ },
+ "新乳业": {
+  "addr": "四川省成都市锦江区金石路366号新希望中鼎国际2栋8楼2号",
+  "secretary": "郑世锋",
+  "sec_present": "王皑",
+  "tel": "028-86748930",
+  "email": "nhdzqb@newhope.cn",
+  "web": "www.newhopedairy.cn",
+  "legal": "席刚"
+ },
+ "天润乳业": {
+  "addr": "新疆乌鲁木齐市(第十二师)头屯河区五一农场东坪大道190L号",
+  "secretary": "冯育菠",
+  "sec_present": "陶茜",
+  "tel": "0991-3960621",
+  "email": "zqb600419@126.com",
+  "web": "www.xjtrry.com",
+  "legal": "刘让"
+ },
+ "贝因美": {
+  "addr": "浙江省杭州市滨江区伟业路1号10幢",
+  "secretary": "郝杰",
+  "sec_present": "黄鹂",
+  "tel": "0571-28038959",
+  "email": "security@beingmate.com",
+  "web": "www.beingmate.com",
+  "legal": "孙洁"
+ },
+ "妙可蓝多": {
+  "addr": "上海市浦东新区金桥路1398号金台大厦10楼",
+  "secretary": "谢毅",
+  "sec_present": "李丹丹",
+  "tel": "021-50188700",
+  "email": "ir@milkland.com.cn",
+  "web": "www.milkground.cn",
+  "legal": "蒯玉龙"
+ },
+ "青岛啤酒": {
+  "addr": "青岛市市南区东海西路35号青啤大厦",
+  "secretary": "姜宗祥(代)",
+  "sec_present": "孙晓航",
+  "tel": "0532-85713831",
+  "email": "info@tsingtao.com.cn",
+  "web": "www.tsingtao.com.cn",
+  "legal": "姜宗祥"
+ },
+ "燕京啤酒": {
+  "addr": "北京市顺义区双河路9号",
+  "secretary": "徐月香",
+  "sec_present": "吕海超",
+  "tel": "010-89490729",
+  "email": "securities@yanjing.com.cn",
+  "web": "www.yanjing.com.cn",
+  "legal": "耿超"
+ },
+ "珠江啤酒": {
+  "addr": "广东省广州市海珠区新港东路磨碟沙大街118号",
+  "secretary": "李宽宽",
+  "sec_present": "陈劭",
+  "tel": "020-84207045",
+  "email": "zhengquan@zhujiangbeer.com",
+  "web": "www.zhujiangbeer.com",
+  "legal": "黄文胜"
+ },
+ "重庆啤酒": {
+  "addr": "广州市天河区金穗路62号侨鑫国际金融中心13层",
+  "secretary": "邓炜",
+  "sec_present": "李晓宇",
+  "tel": "4001600132",
+  "email": "CBCSMIR@carlsberg.asia",
+  "web": "www.carlsbergchina.com.cn",
+  "legal": "Joao Miguel Ventura Rego Abecasis"
+ },
+ "古井贡酒": {
+  "addr": "安徽省亳州市古井镇古井产业园",
+  "secretary": "朱家峰",
+  "sec_present": "梅佳",
+  "tel": "0558-5712231,0558-5710057",
+  "email": "gjzqb@gujing.com.cn",
+  "web": "www.gujing.com",
+  "legal": "梁金辉"
+ },
+ "洋河股份": {
+  "addr": "江苏省宿迁市洋河酒都大道118号",
+  "secretary": "陆红珍",
+  "sec_present": "祝海慧",
+  "tel": "0527-84938128",
+  "email": "yanghe002304@chinayanghe.com",
+  "web": "www.chinayanghe.com",
+  "legal": "顾宇"
+ },
+ "山西汾酒": {
+  "addr": "山西省汾阳市杏花村",
+  "secretary": "陈曦",
+  "sec_present": "张弛",
+  "tel": "0358-7329809",
+  "email": "sxfj@fenjiu.com.cn",
+  "web": "www.fenjiu.com.cn",
+  "legal": "袁清茂"
+ },
+ "泸州老窖": {
+  "addr": "四川省泸州市南光路71号泸州老窖指挥中心",
+  "secretary": "李勇",
+  "sec_present": "王川",
+  "tel": "0830-2398826",
+  "email": "lzlj@lzlj.com",
+  "web": "www.lzlj.com",
+  "legal": "刘淼"
+ },
+ "今世缘": {
+  "addr": "江苏省淮安市涟水县高沟镇今世缘大道1号",
+  "secretary": "王卫东",
+  "sec_present": "夏东保,黄政",
+  "tel": "0517-82433619",
+  "email": "jsydmb@jinshiyuan.com.cn",
+  "web": "www.jinshiyuan.com.cn",
+  "legal": "顾祥悦"
+ },
+ "口子窖": {
+  "addr": "安徽省淮北市相山南路9号",
+  "secretary": "徐钦祥",
+  "sec_present": "",
+  "tel": "0561-6898000",
+  "email": "kz_zqb@126.com",
+  "web": "www.kouzi.com",
+  "legal": "徐进"
+ },
+ "老白干酒": {
+  "addr": "河北省衡水市高新区振华大街999号酒都大厦",
+  "secretary": "李玉雷",
+  "sec_present": "刘宝石",
+  "tel": "0318-2122755",
+  "email": "hslbg@hengshuilaobaigan.net",
+  "web": "www.hengshuilaobaigan.net",
+  "legal": "王占刚"
+ },
+ "新美星": {
+  "addr": "张家港经济开发区南区(新泾东路)",
+  "secretary": "张钦杰",
+  "sec_present": "张钦杰",
+  "tel": "0512-58691111,0512-58693918",
+  "email": "dsh@newamstar.com",
+  "web": "www.newamstar.com",
+  "legal": "何云涛"
+ },
+ "永创智能": {
+  "addr": "浙江省杭州市西湖区三墩镇西园九路1号",
+  "secretary": "耿建",
+  "sec_present": "刘雨晴",
+  "tel": "0571-28057366",
+  "email": "IR@youngsunpack.com",
+  "web": "www.youngsunpack.com",
+  "legal": "罗邦毅"
+ },
+ "东鹏饮料": {
+  "addr": "广东省深圳市南山区桃源街道明亮科技园88号3栋1楼-3楼",
+  "secretary": "詹宏辉",
+  "sec_present": "李鹏辉",
+  "tel": "0755-26980181",
+  "email": "boardoffice@szeastroc.com",
+  "web": "www.szeastroc.com",
+  "legal": "林木勤"
+ },
+ "海天味业": {
+  "addr": "广东省佛山市文沙路16号,香港铜锣湾希慎道33号利园一期19楼1901室",
+  "secretary": "柯莹",
+  "sec_present": "吴伟明",
+  "tel": "0757-82836083",
+  "email": "OBD@haday.cn",
+  "web": "www.haday.com",
+  "legal": "管江华"
+ },
+ "千禾味业": {
+  "addr": "四川省眉山市东坡区城南岷家渡",
+  "secretary": "吕科霖",
+  "sec_present": "唐天红",
+  "tel": "028-38568229",
+  "email": "irm@qianhefood.com",
+  "web": "www.qianhefood.com",
+  "legal": "伍超群"
+ },
+ "中炬高新": {
+  "addr": "广东省中山火炬开发区厨邦路1号广东美味鲜调味食品有限公司综合楼",
+  "secretary": "余曼妮",
+  "sec_present": "林雁英",
+  "tel": "0760-88297233",
+  "email": "jonjee@jonjee.com",
+  "web": "www.jonjee.com",
+  "legal": "黎汝雄"
+ },
+ "洽洽食品": {
+  "addr": "安徽省合肥市经济技术开发区莲花路1307号",
+  "secretary": "陈俊",
+  "sec_present": "杜君",
+  "tel": "0551-62227008",
+  "email": "qiaqia@qiaqiafood.com",
+  "web": "www.qiaqiafood.com",
+  "legal": "陈先保"
+ },
+ "良品铺子": {
+  "addr": "武汉市东西湖区航天路1号良品大厦",
+  "secretary": "徐然",
+  "sec_present": "罗丽英,孟妍",
+  "tel": "027-85793003",
+  "email": "dongban@lppz.com",
+  "web": "www.517lppz.com",
+  "legal": "程虹"
+ },
+ "桃李面包": {
+  "addr": "辽宁省沈阳市沈河区青年大街1-1号沈阳市府恒隆广场办公楼1座40层",
+  "secretary": "张银安",
+  "sec_present": "李润竹",
+  "tel": "024-22817166",
+  "email": "tlir@tolybread.com",
+  "web": "www.tolybread.cn",
+  "legal": "吴学亮"
+ },
+ "绝味食品": {
+  "addr": "湖南省长沙市芙蓉区人民东路676号旺德府万象时代T2栋31楼",
+  "secretary": "欧瀚中",
+  "sec_present": "龙芳",
+  "tel": "0731-89842956",
+  "email": "zqb@juewei.cn",
+  "web": "www.juewei.cn",
+  "legal": "戴文军"
+ },
+ "双汇发展": {
+  "addr": "河南省漯河市牡丹江路288号",
+  "secretary": "张立文",
+  "sec_present": "张霄",
+  "tel": "0395-2676158,0395-2676530",
+  "email": "0895@shuanghui.net",
+  "web": "www.shuanghui.net",
+  "legal": "万宏伟"
+ },
+ "安井食品": {
+  "addr": "厦门市海沧区新阳路2508号,香港湾仔皇后大道东183号合和中心46楼",
+  "secretary": "梁晨",
+  "sec_present": "王庆祝",
+  "tel": "0592-6884968",
+  "email": "zhengquanbu@anjoyfood.com",
+  "web": "www.anjoyfood.com",
+  "legal": "刘鸣鸣"
+ },
+ "三全食品": {
+  "addr": "河南省郑州市综合投资区长兴路中段",
+  "secretary": "刘铮铮",
+  "sec_present": "徐晓",
+  "tel": "0371-63987832",
+  "email": "sanquan@sanquan.com",
+  "web": "www.sanquan.com",
+  "legal": "陈南"
+ },
+ "味知香": {
+  "addr": "苏州市吴中区郭巷淞芦路1778号",
+  "secretary": "王甜甜",
+  "sec_present": "曹铭楚",
+  "tel": "0512-80806931",
+  "email": "info@weizhixiang.com",
+  "web": "www.weizhixiang.com",
+  "legal": "夏靖"
+ },
+ "立高食品": {
+  "addr": "广东省广州市增城区石滩镇兴石一路3号",
+  "secretary": "王世佳",
+  "sec_present": "欧阳群",
+  "tel": "020-36510920-8973",
+  "email": "dongmiban@ligaofoods.com",
+  "web": "www.ligaofoods.com",
+  "legal": "彭裕辉"
+ },
+ "盐津铺子": {
+  "addr": "湖南省长沙市雨花区长沙大道运达中央广场写字楼A座32楼",
+  "secretary": "张杨",
+  "sec_present": "吴瑜",
+  "tel": "0731-84659888,0731-85592847",
+  "email": "yjpzzqb@yanjinpuzi.com",
+  "web": "www.yanjinpuzi.com",
+  "legal": "张学武"
+ },
+ "甘源食品": {
+  "addr": "江西省萍乡市萍乡经济技术开发区清泉生物医药食品工业园",
+  "secretary": "张婷",
+  "sec_present": "李依婷",
+  "tel": "0799-7175598",
+  "email": "zhengquanbu@ganyuanfood.com",
+  "web": "www.ganyuanfood.com",
+  "legal": "严斌生"
+ },
+ "西麦食品": {
+  "addr": "桂林市高新技术开发区九号小区",
+  "secretary": "谢金菱",
+  "sec_present": "何剑萍",
+  "tel": "0773-5806355",
+  "email": "ximai@seamild.com.cn",
+  "web": "www.seamild.com.cn",
+  "legal": "谢庆奎"
+ },
+ "新希望": {
+  "addr": "四川省成都市锦江工业园区金石路376号",
+  "secretary": "赵亮",
+  "sec_present": "白旭波",
+  "tel": "028-82000876,010-53299899-7666,028-85950011",
+  "email": "000876@newhope.cn",
+  "web": "www.newhopeagri.com",
+  "legal": "刘畅"
+ },
+ "海大集团": {
+  "addr": "广东省广州市番禺区化龙镇龙泰街8号海大科学园1栋",
+  "secretary": "黄志健",
+  "sec_present": "杨华芳,李坦航",
+  "tel": "020-39388960",
+  "email": "zqbgs@haid.com.cn",
+  "web": "www.haid.com.cn",
+  "legal": "薛华"
+ },
+ "通威股份": {
+  "addr": "中国(四川)自由贸易试验区成都市高新区天府大道中段588号",
+  "secretary": "严轲",
+  "sec_present": "李华玉",
+  "tel": "028-86168555",
+  "email": "zqb@tongwei.com",
+  "web": "www.tongwei.com.cn",
+  "legal": "刘舒琪"
+ },
+ "禾丰股份": {
+  "addr": "辽宁省沈阳市沈北新区辉山大街169号",
+  "secretary": "陈宇",
+  "sec_present": "赵长清,任堃松",
+  "tel": "024-88081409",
+  "email": "hf@wellhopefood.com",
+  "web": "www.wellhope-ag.com",
+  "legal": "金卫东"
+ },
+ "梅花生物": {
+  "addr": "河北省廊坊市经济技术开发区华祥路66号",
+  "secretary": "刘现芳",
+  "sec_present": "",
+  "tel": "0316-2359652",
+  "email": "mhzqb@meihuagrp.com",
+  "web": "www.meihua.group",
+  "legal": "王爱军"
+ },
+ "保龄宝": {
+  "addr": "山东省德州(禹城)国家高新技术产业开发区东外环路1号",
+  "secretary": "刘峰",
+  "sec_present": "张锋锋",
+  "tel": "0534-8918658",
+  "email": "tggzx@blb-cn.com",
+  "web": "www.blb-cn.com",
+  "legal": "戴斯聪"
+ },
+ "中粮糖业": {
+  "addr": "北京市朝阳区朝阳门南大街8号中粮福临门大厦9F",
+  "secretary": "杨静",
+  "sec_present": "翟垒垒",
+  "tel": "010-85631055",
+  "email": "ir.sugar@cofco.com",
+  "web": "www.cofcotunhe.com",
+  "legal": "李明华"
+ },
+ "新疆冠农": {
+  "addr": "新疆库尔勒市团结南路48号小区冠农大厦",
+  "secretary": "金建霞",
+  "sec_present": "李雪",
+  "tel": "0996-2113386,0996-2113788",
+  "email": "gn600251@163.com",
+  "web": "www.gngf.cn",
+  "legal": "刘中海"
  }
 }
