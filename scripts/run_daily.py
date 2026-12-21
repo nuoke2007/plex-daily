@@ -3014,16 +3014,12 @@ def _cpg_load():
     global _CPG_CACHE
     if _CPG_CACHE is not None:
         return _CPG_CACHE
-    leads, cases = [], {}
+    leads = []
     try:
         leads = json.loads((DATA / "cpg_leads.json").read_text(encoding="utf-8")).get("rows", [])
     except Exception as _e:
         log("CPG 线索读取失败：" + str(_e))
-    try:
-        cases = json.loads((DATA / "cpg_cases.json").read_text(encoding="utf-8"))
-    except Exception as _e:
-        log("CPG 标杆案例读取失败：" + str(_e))
-    _CPG_CACHE = (leads, cases)
+    _CPG_CACHE = (leads, {})
     return _CPG_CACHE
 
 def _cpg_key(x):
@@ -3066,24 +3062,19 @@ def _cpg_row(x):
             f'<span class="lr-rg">🗺️ {esc(rg)}</span><span class="lr-go">详情 →</span></a>')
 
 def _cpg_block():
-    leads, cases = _cpg_load()
+    leads, _ = _cpg_load()
     if not leads:
         return ""
-    case_html = ('<div style="margin:10px 0 6px;font-size:12.5px;color:#33475b"><b>🏆 罗克韦尔已有 CPG 标杆（客户案例墙）：</b>'
-                 '覆盖头部快消品牌与装备 OEM，作为行业背书引用</div>')
-    for g, items in cases.items():
-        chips = "".join(
-            f'<span style="display:inline-block;background:#f2f6fc;border:1px solid #d6e7f7;border-radius:6px;padding:2px 8px;margin:2px 4px 2px 0;font-size:11.5px;color:#33475b">{esc(n)}<span style="color:#8494a4"> · {esc(d)}</span></span>'
-            for n, d in items)
-        case_html += f'<div style="margin:6px 0"><div style="font-size:12px;font-weight:700;color:#003DA5">{esc(g)}</div>{chips}</div>'
-    rows = "".join(_cpg_row(x) for x in leads)
-    n_high = sum(x["grade"] == "高" for x in leads)
-    n_mid = sum(x["grade"] == "中" for x in leads)
-    n_obs = len(leads) - n_high - n_mid
+    hot = [x for x in leads if x["grade"] in ("高", "中")]
+    obs = [x for x in leads if x["grade"] == "观察"]
+    rows_hot = "".join(_cpg_row(x) for x in hot)
+    rows_obs = "".join(_cpg_row(x) for x in obs)
+    obs_block = (f'<details style="margin-top:10px"><summary style="font-size:12px;color:#7a8b9b;cursor:pointer">⚪ 观察池 {len(obs)} 家（近期无新建/扩产公告，按多基地标准统一/旧厂升级口径跟踪，展开查看）</summary>'
+                 f'<div style="margin-top:6px">{rows_obs}</div></details>') if obs else ""
     return (f'<div style="margin-top:14px;border-top:2px solid #003DA5;padding-top:10px">'
-            f'<div style="font-size:13px;font-weight:700;color:#003DA5">🍼 CPG 快消候选线索（{len(leads)} 家 · 高 {n_high} / 中 {n_mid} / 观察 {n_obs}）</div>'
+            f'<div style="font-size:13px;font-weight:700;color:#003DA5">🍼 CPG 快消机会（有信号 {len(hot)} 家 · 观察 {len(obs)} 家）</div>'
             f'<div style="font-size:11.5px;color:#7a8b9b;margin:3px 0 8px">食饮/乳制品/个护日化/酿酒/饲料淀粉糖/包装装备；电话邮箱为董秘办公开口径，区域按注册地三级</div>'
-            f'{case_html}{rows}</div>')
+            f'{rows_hot}{obs_block}</div>')
 
 # ===== 活动名录（浙江 CIO 百人会）并入商机系统 =====
 def _cio_load():
