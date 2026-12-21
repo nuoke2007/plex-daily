@@ -732,8 +732,9 @@ PRODUCTS = [
    hook="孚能科技赣州+广州 60GWh、巨湾技研南沙、格力钛 4 厂、奇瑞芜湖/大连/青岛/鄂尔多斯、长安多工厂、东风日产 7 厂统一平台；出海有玲珑塞尔维亚、长城泰国。实测手工输入-70%、人为记录错误-90%、偏差调查时间-50%。",
    manual=["查罗克韦尔存量 PLC/DCS 客户（天然 FTPC 客户，新厂/升级都对口）",
            "通过服务大厂的 SI 引荐",
-           "搜“募投项目/新基地/电池·储能产线/智能工厂验收”"],
-   scan_kw=["电池","储能","轮胎","新基地","智能工厂"]),
+           "搜“募投项目/新基地/电池·储能产线/智能工厂验收”",
+           "CPG 快消：乳制品/饮料/酿酒/调味/个护日化/饲料淀粉糖新基地与技改"],
+   scan_kw=["电池","储能","轮胎","新基地","智能工厂","乳制品","饮料","食品","酿酒","调味","日化","个护","饲料","淀粉糖","休闲食品","烘焙","卫生用品"]),
  dict(key="TWX", emoji="📡", name="PTC ThingWorx (IIoT)",
    pos="设备互联、OEE 透明化、预测性维护，打通 OT→IT 最后一公里",
    who="已上 MES/FTPC 的集团要做 OEE/预测维护/能耗；设备品牌杂、OEE 靠人工、停机原因不准",
@@ -979,6 +980,7 @@ def industry_of(nm,t):
     if any(w in s for w in ["轮胎","橡胶"]): return "轮胎"
     if any(w in s for w in ["汽车","整车","奇瑞","长安","长城","比亚迪","零跑","理想","哪吒","乘用车","商用车","汽车零部件"]): return "汽车/整车"
     if any(w in s for w in ["医药","生物","制药","医疗","药业"]): return "制药"
+    if any(w in s for w in ["乳","奶","饮料","啤酒","酿酒","白酒","调味","榨菜","食品","休闲","烘焙","肉禽","禽肉","水产","麦片","个护","化妆","日化","卫生用品","口腔护理","饲料","淀粉糖","糖业","发酵","包装机械","包装线","快消"]): return "CPG快消"
     if any(w in s for w in ["电子","半导体","电路","光电","精密","PCB"]): return "电子"
     return "制造"
 
@@ -988,6 +990,7 @@ LEV={
  "汽车/整车":"对标奇瑞4基地、长安多工厂、东风日产7厂；找集团IT/制造总监——多厂 MES 标准化",
  "制药":"用 FTPC 合规优势（偏差调查-50%、审核时间-80%）；找QA/IT——电子批记录",
  "电子":"对标伟创力全球13厂、KLA；找IT——多厂快速复制",
+ "CPG快消":"流程批次型多基地集团；找制造副总/IT——批次追溯、多厂标准统一、新旧产线协同；对标雀巢/宝洁/伊利等头部快消案例",
  "制造":"找集团数字化/IT负责人，用行业头部案例切入",
 }
 
@@ -1216,6 +1219,8 @@ bar.querySelectorAll('.rg-chip').forEach(function(c){c.onclick=function(){
 if(inp){ inp.oninput=apply; }
 })();
 </script>"""
+    if p["key"] == "FTPC":
+        cards += _cpg_block()
     if not cards:
         cards='<div class="empty" style="padding:14px;font-size:12.5px;color:#8494a4">今日无合格线索（已过滤财报/治理类公告，只留有新产能·并购·技改信号的；雷达每天自动扫）</div>'
         chips=""; rg_filter_js=""
@@ -3003,6 +3008,83 @@ ai_research_pass()
 cards_win="".join(card_for(f) for f in new_findings if f.get("phase")=="window")
 cards_fresh="".join(card_for(f) for f in new_findings if f.get("phase")=="fresh")
 cards_old="".join(card_for(f) for f in new_findings if f.get("phase")=="old")
+# ===== CPG 快消（FTPC）候选线索与标杆案例 =====
+_CPG_CACHE = None
+def _cpg_load():
+    global _CPG_CACHE
+    if _CPG_CACHE is not None:
+        return _CPG_CACHE
+    leads, cases = [], {}
+    try:
+        leads = json.loads((DATA / "cpg_leads.json").read_text(encoding="utf-8")).get("rows", [])
+    except Exception as _e:
+        log("CPG 线索读取失败：" + str(_e))
+    try:
+        cases = json.loads((DATA / "cpg_cases.json").read_text(encoding="utf-8"))
+    except Exception as _e:
+        log("CPG 标杆案例读取失败：" + str(_e))
+    _CPG_CACHE = (leads, cases)
+    return _CPG_CACHE
+
+def _cpg_key(x):
+    c = (x.get("code") or "").strip()
+    if c:
+        if c in LEADS:
+            return c + "F", c
+        return c, c
+    return "CPG" + hashlib.md5((x.get("name") or "").encode("utf-8")).hexdigest()[:6].upper(), ""
+
+def _cpg_body(x):
+    code, sec = _cpg_key(x)
+    grade_lab = {"高": "🔴 高优先", "中": "🟠 中优先", "观察": "⚪ 观察池"}[x["grade"]]
+    steps = "".join(f'<div class="step"><b>{i+1}.</b>{esc(m)}</div>' for i, m in enumerate(x.get("act") or []))
+    src_html = f'<div class="ev"><a href="{esc(x["url"])}" target="_blank">📄 公告原文 ↗</a></div>' if x.get("url") else ""
+    return (
+        f'<div class="row"><span class="tag" style="background:#eef4fb;color:#003DA5">{esc(x["industry"])}</span>'
+        f'<b style="margin-left:6px">{grade_lab}</b></div>'
+        f'<div class="row"><b>为什么是机会：</b>{esc(x["why"])}</div>'
+        f'<div class="row" style="background:#f6fbff;border-left:3px solid #003DA5;padding:8px 10px;border-radius:6px">'
+        f'<b>🔎 信号：</b>{esc(x["signal"])}</div>'
+        f'<div class="row"><b>怎么开口：</b>{esc(x["hook"])}</div>'
+        f'<div style="margin-top:8px"><b style="font-size:12.5px;color:#b26a00">📋 你要做（按顺序）：</b>{steps}</div>'
+        f'{contact_links(code, x["name"])}'
+        f'{src_html}'
+        f'<details><summary>来源</summary><div class="ev">{esc(x.get("src", ""))}</div></details>'
+        f'<div style="margin-top:8px"><button class="btn fu-btn" data-fu="{esc(x["name"])}">📌 标记今天跟进</button></div>')
+
+def _cpg_row(x):
+    code, sec = _cpg_key(x); nm = x["name"]; rg = x["region"]
+    g = "高" if x["grade"] == "高" else "中"
+    LEADS[code] = {"n": nm, "s": sec, "g": g, "loc": rg, "rg": rg,
+                   "sum": _brief(x["why"], 90), "b": _cpg_body(x),
+                   "p": x.get("url") or "ftpc.html", "pk": "FTPC"}
+    return (f'<a class="lead-row" data-rg="{esc(rg.split("·")[0].strip())}" href="lead.html?c={esc(code)}">'
+            f'<span class="lr-g">{g}</span><span class="lr-nm">{esc(nm)}</span>'
+            f'<span class="lr-code">{esc(sec or "未上市")}</span>'
+            f'<span class="lr-base">🏭 {esc(x["industry"])}</span>'
+            f'<span class="lr-sum">{esc(_brief(x["signal"], 80))}</span>'
+            f'<span class="lr-rg">🗺️ {esc(rg)}</span><span class="lr-go">详情 →</span></a>')
+
+def _cpg_block():
+    leads, cases = _cpg_load()
+    if not leads:
+        return ""
+    case_html = ('<div style="margin:10px 0 6px;font-size:12.5px;color:#33475b"><b>🏆 罗克韦尔已有 CPG 标杆（客户案例墙）：</b>'
+                 '覆盖头部快消品牌与装备 OEM，作为行业背书引用</div>')
+    for g, items in cases.items():
+        chips = "".join(
+            f'<span style="display:inline-block;background:#f2f6fc;border:1px solid #d6e7f7;border-radius:6px;padding:2px 8px;margin:2px 4px 2px 0;font-size:11.5px;color:#33475b">{esc(n)}<span style="color:#8494a4"> · {esc(d)}</span></span>'
+            for n, d in items)
+        case_html += f'<div style="margin:6px 0"><div style="font-size:12px;font-weight:700;color:#003DA5">{esc(g)}</div>{chips}</div>'
+    rows = "".join(_cpg_row(x) for x in leads)
+    n_high = sum(x["grade"] == "高" for x in leads)
+    n_mid = sum(x["grade"] == "中" for x in leads)
+    n_obs = len(leads) - n_high - n_mid
+    return (f'<div style="margin-top:14px;border-top:2px solid #003DA5;padding-top:10px">'
+            f'<div style="font-size:13px;font-weight:700;color:#003DA5">🍼 CPG 快消候选线索（{len(leads)} 家 · 高 {n_high} / 中 {n_mid} / 观察 {n_obs}）</div>'
+            f'<div style="font-size:11.5px;color:#7a8b9b;margin:3px 0 8px">食饮/乳制品/个护日化/酿酒/饲料淀粉糖/包装装备；电话邮箱为董秘办公开口径，区域按注册地三级</div>'
+            f'{case_html}{rows}</div>')
+
 # ===== 活动名录（浙江 CIO 百人会）并入商机系统 =====
 def _cio_load():
     try:
