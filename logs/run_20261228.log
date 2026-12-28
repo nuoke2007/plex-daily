@@ -1,252 +1,282 @@
-[07:36:22] 关键词“泰国”(szse)：拉到 30 条，新增命中 17 条
-[07:36:23] 关键词“墨西哥”(szse)：拉到 16 条，新增命中 8 条
-[07:36:23] 关键词“匈牙利”(szse)：拉到 3 条，新增命中 3 条
-[07:36:23] 关键词“塞尔维亚”(szse)：拉到 0 条，新增命中 0 条
-[07:36:24] 关键词“摩洛哥”(szse)：拉到 12 条，新增命中 10 条
-[07:36:24] 关键词“越南”(szse)：拉到 30 条，新增命中 17 条
-[07:36:25] 关键词“印尼”(szse)：拉到 22 条，新增命中 7 条
-[07:36:25] 关键词“印度”(szse)：拉到 24 条，新增命中 7 条
-[07:36:26] 关键词“波兰”(szse)：拉到 1 条，新增命中 1 条
-[07:36:26] 关键词“德国”(szse)：拉到 19 条，新增命中 12 条
-[07:36:27] 关键词“美国”(szse)：拉到 30 条，新增命中 9 条
-[07:36:28] 关键词“巴西”(szse)：拉到 21 条，新增命中 5 条
-[07:36:29] 关键词“沙特”(szse)：拉到 11 条，新增命中 3 条
-[07:36:29] 关键词“埃及”(szse)：拉到 16 条，新增命中 9 条
-[07:36:29] 关键词“土耳其”(szse)：拉到 8 条，新增命中 2 条
-[07:36:30] 关键词“马来西亚”(szse)：拉到 30 条，新增命中 19 条
-[07:36:30] 关键词“柬埔寨”(szse)：拉到 6 条，新增命中 3 条
-[07:36:31] 关键词“菲律宾”(szse)：拉到 11 条，新增命中 1 条
-[07:36:32] 关键词“罗马尼亚”(szse)：拉到 3 条，新增命中 0 条
-[07:36:33] 关键词“西班牙”(szse)：拉到 3 条，新增命中 1 条
-[07:36:33] 关键词“海外基地”(szse)：拉到 6 条，新增命中 6 条
-[07:36:34] 关键词“境外投资”(szse)：拉到 30 条，新增命中 19 条
-[07:36:34] 今日自动发现：15 条（源状态：ok）
-[07:36:37]     公告正文已抽取（603711）1265 字
-[07:36:37]     公告正文已抽取（920701）1428 字
-[07:36:37]     公告正文已抽取（920132）652 字
-[07:36:37]     公告正文已抽取（000404）872 字
-[07:36:38]     公告正文已抽取（600114）4200 字
-[07:36:38]     公告正文已抽取（688472）4200 字
-[07:36:38]     公告正文已抽取（300394）1934 字
-[07:36:38]     公告正文已抽取（002543）3474 字
-[07:36:39]     公告正文已抽取（920720）3498 字
-[07:36:39]     公告正文已抽取（600960）2834 字
-[07:36:39]     公告正文已抽取（301687）2121 字
-[07:36:48] FTPC 企业级 MES/MOM 信号命中 183 条
-[07:36:52] PTC ThingWorx (IIoT) 信号命中 48 条
-[07:36:57] PTC Windchill (PLM) 信号命中 65 条
-[07:37:02] FactoryTalk DataMosaix / FTA 信号命中 21 条
-[07:37:02] 特斯拉供应链：候选池名单 101 家（data/tesla_chain.csv）
-[07:37:02] 供应链项目事实：载入 39 家（data/chain_facts.json）
-[07:37:02] 特斯拉供应链：名单入雷达 91 家（其中名单标注有海外工厂 67 家）
-[07:37:02] 特斯拉供应链线索并入 37 条（核实 21/观察 6/T1 10），本轮共 52 条
-[07:37:02]   CI 免费检索源 bing：可用 1 条
-[07:37:02]   CI 免费检索源 ddg：不可用
-[07:37:02] AI 档案缓存载入 97 家
-[07:37:02] 即查结果载入 2 家
-[07:37:02] AI 档案缓存载入 97 家
-[07:37:02]   清档重查（有人工核过的海外基地）：斯菱股份 301550
-[07:37:02]   清档重查（有人工核过的海外基地）：容百科技 688005
-[07:37:02]   清档重查（有人工核过的海外基地）：双环传动 002472
-[07:37:02]   清档重查（有人工核过的海外基地）：璞泰来 603659
-[07:37:02]   清档重查（有人工核过的海外基地）：亿纬锂能 300014
-[07:37:02]   清档重查（有人工核过的海外基地）：沪电股份 002463
-[07:37:02]   清档重查（有人工核过的海外基地）：贝斯特 300580
-[07:37:02] AI 档案缓存已写盘（97 家）
-[07:37:02]   滚动刷新（28天未更新）：天赐材料 [PLEX]
-[07:37:05]     东财免key素材：14 条
-[07:37:05]     Tavily 全部 key 额度不可用（HTTP Error 432: ），本轮切免费源
-[07:37:06]     免费源兜底命中（_bing）：4 条
-[07:37:06]     免费源兜底命中（_bing）：4 条
-[07:37:06]     免费源兜底命中（_bing）：4 条
-[07:37:06]     免费源兜底命中（_bing）：4 条
-[07:37:06]     免费源兜底命中（_bing）：4 条
-[07:37:07]     免费源兜底命中（_bing）：4 条
-[07:37:07]     glm:glm-4-plus 不可用：HTTP Error 429: Too Many Requests
-[07:37:07]     GLM 限流，冷却 60 秒，本轮先用备用通道
-[07:37:09]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:37:10]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:37:13]     模型未返回有效 JSON
-[07:37:13]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:37:15]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:37:18]     刷新失败，保留旧档案
-[07:37:18]   滚动刷新（28天未更新）：新剑传动 [PLEX]
-[07:37:19]     东财免key素材：12 条
-[07:37:19]     免费源兜底命中（_bing）：4 条
-[07:37:20]     免费源兜底命中（_bing）：4 条
-[07:37:20]     免费源兜底命中（_bing）：4 条
-[07:37:20]     免费源兜底命中（_bing）：4 条
-[07:37:20]     免费源兜底命中（_bing）：4 条
-[07:37:20]     免费源兜底命中（_bing）：4 条
-[07:37:20]     免费源兜底命中（_bing）：4 条
-[07:37:21]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:37:22]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:37:25]     模型未返回有效 JSON
-[07:37:25]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:37:27]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:37:30]     刷新失败，保留旧档案
-[07:37:30]   滚动刷新（28天未更新）：中大力德 [PLEX]
-[07:37:31]     东财免key素材：14 条
-[07:37:32]     免费源兜底命中（_bing）：4 条
-[07:37:32]     免费源兜底命中（_bing）：4 条
-[07:37:32]     免费源兜底命中（_bing）：4 条
-[07:37:32]     免费源兜底命中（_bing）：4 条
-[07:37:32]     免费源兜底命中（_bing）：4 条
-[07:37:32]     免费源兜底命中（_bing）：4 条
-[07:37:32]     免费源兜底命中（_bing）：4 条
-[07:37:33]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:37:34]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:37:37]     模型未返回有效 JSON
-[07:37:38]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:37:39]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:37:42]     刷新失败，保留旧档案
-[07:37:42]   滚动刷新（28天未更新）：奥比中光 [PLEX]
-[07:37:44]     东财免key素材：14 条
-[07:37:44]     免费源兜底命中（_bing）：4 条
-[07:37:44]     免费源兜底命中（_bing）：4 条
-[07:37:45]     免费源兜底命中（_bing）：4 条
-[07:37:45]     免费源兜底命中（_bing）：4 条
-[07:37:45]     免费源兜底命中（_bing）：4 条
-[07:37:45]     免费源兜底命中（_bing）：4 条
-[07:37:45]     免费源兜底命中（_bing）：4 条
-[07:37:46]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:37:47]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:37:50]     模型未返回有效 JSON
-[07:37:50]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:37:52]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:37:55]     刷新失败，保留旧档案
-[07:37:55]   滚动刷新（28天未更新）：晋拓股份 [PLEX]
-[07:37:58]     东财免key素材：14 条
-[07:37:58]     免费源兜底命中（_bing）：4 条
-[07:37:58]     免费源兜底命中（_bing）：4 条
-[07:37:58]     免费源兜底命中（_bing）：4 条
-[07:37:58]     免费源兜底命中（_bing）：4 条
-[07:37:58]     免费源兜底命中（_bing）：4 条
-[07:37:58]     免费源兜底命中（_bing）：4 条
-[07:37:58]     免费源兜底命中（_bing）：4 条
-[07:37:59]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:38:00]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:38:03]     模型未返回有效 JSON
-[07:38:04]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:38:05]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:38:08]     刷新失败，保留旧档案
-[07:38:08] AI 档案缓存已写盘（97 家）
-[07:38:08] 待 AI 深查（仅高优先窗口期）10 家，本次上限 10 家
-[07:38:08]   AI 深查：双环传动 [PLEX]
-[07:38:10]     东财免key素材：14 条
-[07:38:11]     免费源兜底命中（_bing）：4 条
-[07:38:11]     免费源兜底命中（_bing）：4 条
-[07:38:11]     免费源兜底命中（_bing）：4 条
-[07:38:11]     免费源兜底命中（_bing）：4 条
-[07:38:11]     免费源兜底命中（_bing）：4 条
-[07:38:11]     免费源兜底命中（_bing）：4 条
-[07:38:11]     免费源兜底命中（_bing）：4 条
-[07:38:12]     glm:glm-4-plus 不可用：HTTP Error 429: Too Many Requests
-[07:38:12]     GLM 限流，冷却 60 秒，本轮先用备用通道
-[07:38:13]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:38:15]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:38:18]     模型未返回有效 JSON
-[07:38:18]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:38:19]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:38:22]   AI 深查：斯菱股份 [PLEX]
-[07:38:24]     东财免key素材：14 条
-[07:38:24]     免费源兜底命中（_bing）：4 条
-[07:38:24]     免费源兜底命中（_bing）：4 条
-[07:38:25]     免费源兜底命中（_bing）：4 条
-[07:38:25]     免费源兜底命中（_bing）：4 条
-[07:38:25]     免费源兜底命中（_bing）：4 条
-[07:38:25]     免费源兜底命中（_bing）：4 条
-[07:38:25]     免费源兜底命中（_bing）：4 条
-[07:38:26]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:38:27]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:38:30]     模型未返回有效 JSON
-[07:38:30]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:38:32]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:38:35]   AI 深查：贝斯特 [PLEX]
-[07:38:36]     东财免key素材：14 条
-[07:38:37]     免费源兜底命中（_bing）：4 条
-[07:38:37]     免费源兜底命中（_bing）：4 条
-[07:38:37]     免费源兜底命中（_bing）：4 条
-[07:38:37]     免费源兜底命中（_bing）：4 条
-[07:38:37]     免费源兜底命中（_bing）：4 条
-[07:38:38]     免费源兜底命中（_bing）：4 条
-[07:38:38]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:38:39]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:38:42]     模型未返回有效 JSON
-[07:38:43]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:38:44]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:38:47]   AI 深查：亿纬锂能 [PLEX]
-[07:38:49]     东财免key素材：14 条
-[07:38:49]     免费源兜底命中（_bing）：4 条
-[07:38:49]     免费源兜底命中（_bing）：4 条
-[07:38:49]     免费源兜底命中（_bing）：4 条
-[07:38:50]     免费源兜底命中（_bing）：4 条
-[07:38:50]     免费源兜底命中（_bing）：4 条
-[07:38:50]     免费源兜底命中（_bing）：4 条
-[07:38:50]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:38:52]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:38:55]     模型未返回有效 JSON
-[07:38:55]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:38:56]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:38:59]   AI 深查：沪电股份 [PLEX]
-[07:39:02]     东财免key素材：14 条
-[07:39:02]     免费源兜底命中（_bing）：4 条
-[07:39:02]     免费源兜底命中（_bing）：4 条
-[07:39:02]     免费源兜底命中（_bing）：4 条
-[07:39:02]     免费源兜底命中（_bing）：4 条
-[07:39:03]     免费源兜底命中（_bing）：4 条
-[07:39:03]     免费源兜底命中（_bing）：4 条
-[07:39:03]     免费源兜底命中（_bing）：4 条
-[07:39:03]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:39:05]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:39:08]     模型未返回有效 JSON
-[07:39:08]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:39:09]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:39:12]   AI 深查：容百科技 [PLEX]
-[07:39:15]     东财免key素材：14 条
-[07:39:15]     免费源兜底命中（_bing）：4 条
-[07:39:15]     免费源兜底命中（_bing）：4 条
-[07:39:15]     免费源兜底命中（_bing）：4 条
-[07:39:16]     glm:glm-4-plus 不可用：HTTP Error 429: Too Many Requests
-[07:39:16]     GLM 限流，冷却 60 秒，本轮先用备用通道
-[07:39:17]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:39:19]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:39:22]     模型未返回有效 JSON
-[07:39:22]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:39:24]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:39:27]   AI 深查：璞泰来 [PLEX]
-[07:39:28]     东财免key素材：14 条
-[07:39:29]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:39:30]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:39:33]     模型未返回有效 JSON
-[07:39:33]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:39:35]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:39:38]   AI 深查：红星发展 [TWX]
-[07:39:40]     东财免key素材：14 条
-[07:39:40]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:39:41]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:39:44]     模型未返回有效 JSON
-[07:39:44]   AI 深查：宏昌电子 [DMX]
-[07:39:46]     东财免key素材：14 条
-[07:39:47]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:39:48]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:39:51]     模型未返回有效 JSON
-[07:39:51]   AI 深查：久日新材 [FTPC]
-[07:39:57]     东财免key素材：14 条
-[07:39:58]     pollinations:openai 不可用：HTTP Error 402: Payment Required
-[07:39:59]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
-[07:40:02]     模型未返回有效 JSON
-[07:40:02] AI 档案缓存已写盘（97 家）
-[07:40:02] 总部省市表：载入 224 家
-[07:40:02] 企业公开联系方式：载入 221 家
-[07:40:02] 活动名录并入商机：A 级 21 家
-[07:40:02] index.html 登录页已生成
-[07:40:02] dashboard.html 已生成（PLEX 首页）
-[07:40:02] ftpc.html 已生成
-[07:40:02] thingworx.html 已生成
-[07:40:02] windchill.html 已生成
-[07:40:02] datamosaix.html 已生成
-[07:40:02] lead.html 已生成（172 家详情）
-[07:40:02] inquiry.html 已生成（即查 2 家）
-[07:40:02] leads.xlsx 已生成
-[07:40:04] Server酱推送成功
+[22:50:23] 关键词“泰国”(szse)：拉到 30 条，新增命中 17 条
+[22:50:24] 关键词“墨西哥”(szse)：拉到 16 条，新增命中 8 条
+[22:50:24] 关键词“匈牙利”(szse)：拉到 3 条，新增命中 3 条
+[22:50:25] 关键词“塞尔维亚”(szse)：拉到 0 条，新增命中 0 条
+[22:50:25] 关键词“摩洛哥”(szse)：拉到 12 条，新增命中 10 条
+[22:50:26] 关键词“越南”(szse)：拉到 30 条，新增命中 17 条
+[22:50:26] 关键词“印尼”(szse)：拉到 22 条，新增命中 7 条
+[22:50:27] 关键词“印度”(szse)：拉到 24 条，新增命中 7 条
+[22:50:27] 关键词“波兰”(szse)：拉到 1 条，新增命中 1 条
+[22:50:28] 关键词“德国”(szse)：拉到 19 条，新增命中 12 条
+[22:50:29] 关键词“美国”(szse)：拉到 30 条，新增命中 9 条
+[22:50:30] 关键词“巴西”(szse)：拉到 21 条，新增命中 5 条
+[22:50:31] 关键词“沙特”(szse)：拉到 11 条，新增命中 3 条
+[22:50:31] 关键词“埃及”(szse)：拉到 16 条，新增命中 9 条
+[22:50:32] 关键词“土耳其”(szse)：拉到 8 条，新增命中 2 条
+[22:50:32] 关键词“马来西亚”(szse)：拉到 30 条，新增命中 19 条
+[22:50:33] 关键词“柬埔寨”(szse)：拉到 6 条，新增命中 3 条
+[22:50:34] 关键词“菲律宾”(szse)：拉到 11 条，新增命中 1 条
+[22:50:35] 关键词“罗马尼亚”(szse)：拉到 3 条，新增命中 0 条
+[22:50:35] 关键词“西班牙”(szse)：拉到 3 条，新增命中 1 条
+[22:50:36] 关键词“海外基地”(szse)：拉到 6 条，新增命中 6 条
+[22:50:36] 关键词“境外投资”(szse)：拉到 30 条，新增命中 19 条
+[22:50:36] 今日自动发现：15 条（源状态：ok）
+[22:50:41]     公告正文已抽取（603711）1265 字
+[22:50:41]     公告正文已抽取（920132）652 字
+[22:50:41]     公告正文已抽取（000404）872 字
+[22:50:41]     公告正文已抽取（600114）4200 字
+[22:50:42]     公告正文已抽取（688472）4200 字
+[22:50:42]     公告正文已抽取（300394）1934 字
+[22:50:42]     公告正文已抽取（002543）3474 字
+[22:50:43]     公告正文已抽取（920720）3498 字
+[22:50:43]     公告正文已抽取（600960）2834 字
+[22:50:43]     公告正文已抽取（301687）2121 字
+[22:50:43]     公告正文已抽取（002429）2933 字
+[22:50:53] FTPC 企业级 MES/MOM 信号命中 184 条
+[22:50:59] PTC ThingWorx (IIoT) 信号命中 48 条
+[22:51:03] PTC Windchill (PLM) 信号命中 65 条
+[22:51:07] FactoryTalk DataMosaix / FTA 信号命中 21 条
+[22:51:07] 特斯拉供应链：候选池名单 101 家（data/tesla_chain.csv）
+[22:51:07] 供应链项目事实：载入 39 家（data/chain_facts.json）
+[22:51:07] 特斯拉供应链：名单入雷达 91 家（其中名单标注有海外工厂 67 家）
+[22:51:07] 特斯拉供应链线索并入 37 条（核实 21/观察 6/T1 10），本轮共 52 条
+[22:51:07]   CI 免费检索源 bing：可用 1 条
+[22:51:08]   CI 免费检索源 ddg：不可用
+[22:51:08] AI 档案缓存载入 97 家
+[22:51:08] 即查结果载入 2 家
+[22:51:08] AI 档案缓存载入 97 家
+[22:51:08]   清档重查（有人工核过的海外基地）：斯菱股份 301550
+[22:51:08]   清档重查（有人工核过的海外基地）：容百科技 688005
+[22:51:08]   清档重查（有人工核过的海外基地）：双环传动 002472
+[22:51:08]   清档重查（有人工核过的海外基地）：璞泰来 603659
+[22:51:08]   清档重查（有人工核过的海外基地）：亿纬锂能 300014
+[22:51:08]   清档重查（有人工核过的海外基地）：沪电股份 002463
+[22:51:08]   清档重查（有人工核过的海外基地）：贝斯特 300580
+[22:51:08] AI 档案缓存已写盘（97 家）
+[22:51:08]   滚动刷新（28天未更新）：天赐材料 [PLEX]
+[22:51:10]     东财免key素材：14 条
+[22:51:10]     Tavily 全部 key 额度不可用（HTTP Error 432: ），本轮切免费源
+[22:51:10]     免费源兜底命中（_bing）：4 条
+[22:51:10]     免费源兜底命中（_bing）：4 条
+[22:51:10]     免费源兜底命中（_bing）：4 条
+[22:51:10]     免费源兜底命中（_bing）：4 条
+[22:51:11]     免费源兜底命中（_bing）：4 条
+[22:51:11]     免费源兜底命中（_bing）：4 条
+[22:51:11]     免费源兜底命中（_bing）：4 条
+[22:51:11]     glm:glm-4-plus 不可用：HTTP Error 429: Too Many Requests
+[22:51:11]     GLM 限流，冷却 60 秒，本轮先用备用通道
+[22:51:20]     输出偏薄（杠杆点不足80字、验证问题不足3条、验证缺 pass/kill、决策链不足2条、缺总部），重写一次
+[22:51:21]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
+[22:51:22]     pollinations:openai-fast 不可用：HTTP Error 503: Service Unavailable
+[22:51:25]     模型=pollinations:openai demand=是
+[22:51:25]     区域未能归一（保留待确认）
+[22:51:25]     ✓ 已刷新（高）
+[22:51:25]   滚动刷新（28天未更新）：新剑传动 [PLEX]
+[22:51:27]     东财免key素材：12 条
+[22:51:27]     免费源兜底命中（_bing）：4 条
+[22:51:27]     免费源兜底命中（_bing）：4 条
+[22:51:27]     免费源兜底命中（_bing）：4 条
+[22:51:27]     免费源兜底命中（_bing）：4 条
+[22:51:27]     免费源兜底命中（_bing）：4 条
+[22:51:28]     免费源兜底命中（_bing）：4 条
+[22:51:28]     免费源兜底命中（_bing）：4 条
+[22:51:28]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
+[22:51:29]     pollinations:openai-fast 不可用：HTTP Error 503: Service Unavailable
+[22:51:32]     模型未返回有效 JSON
+[22:51:33]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
+[22:51:34]     pollinations:openai-fast 不可用：HTTP Error 503: Service Unavailable
+[22:51:37]     刷新失败，保留旧档案
+[22:51:37]   滚动刷新（28天未更新）：中大力德 [PLEX]
+[22:51:40]     东财免key素材：14 条
+[22:51:40]     免费源兜底命中（_bing）：4 条
+[22:51:40]     免费源兜底命中（_bing）：4 条
+[22:51:40]     免费源兜底命中（_bing）：4 条
+[22:51:40]     免费源兜底命中（_bing）：4 条
+[22:51:40]     免费源兜底命中（_bing）：4 条
+[22:51:41]     免费源兜底命中（_bing）：4 条
+[22:51:41]     免费源兜底命中（_bing）：4 条
+[22:51:41]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
+[22:51:42]     pollinations:openai-fast 不可用：HTTP Error 503: Service Unavailable
+[22:51:45]     模型未返回有效 JSON
+[22:51:46]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
+[22:51:47]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
+[22:51:50]     刷新失败，保留旧档案
+[22:51:50]   滚动刷新（28天未更新）：奥比中光 [PLEX]
+[22:51:52]     东财免key素材：14 条
+[22:51:52]     免费源兜底命中（_bing）：4 条
+[22:51:52]     免费源兜底命中（_bing）：4 条
+[22:51:52]     免费源兜底命中（_bing）：4 条
+[22:51:52]     免费源兜底命中（_bing）：4 条
+[22:51:53]     免费源兜底命中（_bing）：4 条
+[22:51:53]     免费源兜底命中（_bing）：4 条
+[22:51:53]     免费源兜底命中（_bing）：4 条
+[22:51:53]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
+[22:51:54]     pollinations:openai-fast 不可用：HTTP Error 503: Service Unavailable
+[22:51:57]     模型未返回有效 JSON
+[22:51:58]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
+[22:52:03]     ✓ 兜底档（精简通道）demand=是
+[22:52:03]     模型=+lite demand=是
+[22:52:03]     区域未能归一（保留待确认）
+[22:52:03]     ✓ 已刷新（高）
+[22:52:03]   滚动刷新（28天未更新）：晋拓股份 [PLEX]
+[22:52:05]     东财免key素材：14 条
+[22:52:05]     免费源兜底命中（_bing）：4 条
+[22:52:06]     免费源兜底命中（_bing）：4 条
+[22:52:06]     免费源兜底命中（_bing）：4 条
+[22:52:06]     免费源兜底命中（_bing）：4 条
+[22:52:06]     免费源兜底命中（_bing）：4 条
+[22:52:06]     免费源兜底命中（_bing）：4 条
+[22:52:07]     pollinations:openai 不可用：HTTP Error 402: Payment Required
+[22:52:08]     pollinations:openai-fast 不可用：HTTP Error 503: Service Unavailable
+[22:52:11]     模型未返回有效 JSON
+[22:52:11]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
+[22:52:12]     pollinations:openai-fast 不可用：HTTP Error 503: Service Unavailable
+[22:52:15]     刷新失败，保留旧档案
+[22:52:15] AI 档案缓存已写盘（97 家）
+[22:52:15] 待 AI 深查（仅高优先窗口期）10 家，本次上限 10 家
+[22:52:15]   AI 深查：双环传动 [PLEX]
+[22:52:17]     东财免key素材：14 条
+[22:52:17]     免费源兜底命中（_bing）：4 条
+[22:52:18]     免费源兜底命中（_bing）：4 条
+[22:52:18]     免费源兜底命中（_bing）：4 条
+[22:52:18]     免费源兜底命中（_bing）：4 条
+[22:52:18]     免费源兜底命中（_bing）：4 条
+[22:52:18]     免费源兜底命中（_bing）：4 条
+[22:52:18]     免费源兜底命中（_bing）：4 条
+[22:52:19]     glm:glm-4-plus 不可用：HTTP Error 429: Too Many Requests
+[22:52:19]     GLM 限流，冷却 60 秒，本轮先用备用通道
+[22:52:20]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
+[22:52:21]     pollinations:openai-fast 不可用：HTTP Error 503: Service Unavailable
+[22:52:24]     模型未返回有效 JSON
+[22:52:24]     pollinations:openai 不可用：HTTP Error 402: Payment Required
+[22:52:26]     pollinations:openai-fast 不可用：HTTP Error 503: Service Unavailable
+[22:52:29]   AI 深查：斯菱股份 [PLEX]
+[22:52:31]     东财免key素材：14 条
+[22:52:31]     免费源兜底命中（_bing）：4 条
+[22:52:31]     免费源兜底命中（_bing）：4 条
+[22:52:31]     免费源兜底命中（_bing）：4 条
+[22:52:31]     免费源兜底命中（_bing）：4 条
+[22:52:31]     免费源兜底命中（_bing）：4 条
+[22:52:32]     免费源兜底命中（_bing）：4 条
+[22:52:32]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
+[22:52:33]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
+[22:52:36]     模型未返回有效 JSON
+[22:52:37]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
+[22:52:38]     pollinations:openai-fast 不可用：HTTP Error 503: Service Unavailable
+[22:52:41]   AI 深查：贝斯特 [PLEX]
+[22:52:43]     东财免key素材：14 条
+[22:52:43]     免费源兜底命中（_bing）：4 条
+[22:52:43]     免费源兜底命中（_bing）：4 条
+[22:52:43]     免费源兜底命中（_bing）：4 条
+[22:52:43]     免费源兜底命中（_bing）：4 条
+[22:52:44]     免费源兜底命中（_bing）：4 条
+[22:52:44]     免费源兜底命中（_bing）：4 条
+[22:52:50]     输出偏薄（杠杆点不足80字、验证问题不足3条、决策链不足2条），重写一次
+[22:52:51]     pollinations:openai 不可用：HTTP Error 402: Payment Required
+[22:52:52]     pollinations:openai-fast 不可用：HTTP Error 503: Service Unavailable
+[22:52:55]     模型=pollinations:openai demand=否
+[22:52:55]     ✓ 入档（否/低）
+[22:52:55]   AI 深查：亿纬锂能 [PLEX]
+[22:52:57]     东财免key素材：14 条
+[22:52:57]     免费源兜底命中（_bing）：4 条
+[22:52:57]     免费源兜底命中（_bing）：4 条
+[22:52:58]     免费源兜底命中（_bing）：4 条
+[22:52:58]     免费源兜底命中（_bing）：4 条
+[22:52:58]     免费源兜底命中（_bing）：4 条
+[22:52:58]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
+[22:53:00]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
+[22:53:03]     模型未返回有效 JSON
+[22:53:03]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
+[22:53:04]     pollinations:openai-fast 不可用：HTTP Error 503: Service Unavailable
+[22:53:07]   AI 深查：沪电股份 [PLEX]
+[22:53:10]     东财免key素材：14 条
+[22:53:10]     免费源兜底命中（_bing）：4 条
+[22:53:10]     免费源兜底命中（_bing）：4 条
+[22:53:11]     免费源兜底命中（_bing）：4 条
+[22:53:11]     免费源兜底命中（_bing）：4 条
+[22:53:11]     免费源兜底命中（_bing）：4 条
+[22:53:11]     免费源兜底命中（_bing）：4 条
+[22:53:11]     免费源兜底命中（_bing）：4 条
+[22:53:11]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
+[22:53:13]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
+[22:53:16]     模型未返回有效 JSON
+[22:53:16]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
+[22:53:17]     pollinations:openai-fast 不可用：HTTP Error 503: Service Unavailable
+[22:53:20]   AI 深查：容百科技 [PLEX]
+[22:53:23]     东财免key素材：14 条
+[22:53:23]     免费源兜底命中（_bing）：4 条
+[22:53:23]     免费源兜底命中（_bing）：4 条
+[22:53:23]     免费源兜底命中（_bing）：4 条
+[22:53:23]     免费源兜底命中（_bing）：4 条
+[22:53:23]     免费源兜底命中（_bing）：4 条
+[22:53:23]     免费源兜底命中（_bing）：4 条
+[22:53:23]     免费源兜底命中（_bing）：4 条
+[22:53:24]     glm:glm-4-plus 不可用：HTTP Error 429: Too Many Requests
+[22:53:24]     GLM 限流，冷却 60 秒，本轮先用备用通道
+[22:53:25]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
+[22:53:26]     pollinations:openai-fast 不可用：HTTP Error 503: Service Unavailable
+[22:53:29]     模型未返回有效 JSON
+[22:53:40]     pollinations:openai-fast 不可用：HTTP Error 503: Service Unavailable
+[22:53:43]   AI 深查：璞泰来 [PLEX]
+[22:53:45]     东财免key素材：14 条
+[22:53:45]     免费源兜底命中（_bing）：4 条
+[22:53:45]     免费源兜底命中（_bing）：4 条
+[22:53:45]     免费源兜底命中（_bing）：4 条
+[22:53:45]     免费源兜底命中（_bing）：4 条
+[22:53:45]     免费源兜底命中（_bing）：4 条
+[22:53:45]     免费源兜底命中（_bing）：4 条
+[22:53:46]     pollinations:openai 不可用：HTTP Error 402: Payment Required
+[22:53:47]     pollinations:openai-fast 不可用：HTTP Error 503: Service Unavailable
+[22:53:50]     模型未返回有效 JSON
+[22:53:50]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
+[22:53:52]     pollinations:openai-fast 不可用：HTTP Error 503: Service Unavailable
+[22:53:55]   AI 深查：红星发展 [TWX]
+[22:53:57]     东财免key素材：14 条
+[22:53:57]     免费源兜底命中（_bing）：4 条
+[22:53:57]     免费源兜底命中（_bing）：4 条
+[22:53:57]     免费源兜底命中（_bing）：4 条
+[22:53:58]     免费源兜底命中（_bing）：4 条
+[22:53:58]     免费源兜底命中（_bing）：4 条
+[22:53:58]     免费源兜底命中（_bing）：4 条
+[22:53:58]     pollinations:openai 不可用：HTTP Error 402: Payment Required
+[22:53:59]     pollinations:openai-fast 不可用：HTTP Error 503: Service Unavailable
+[22:54:02]     模型未返回有效 JSON
+[22:54:02]   AI 深查：宏昌电子 [DMX]
+[22:54:04]     东财免key素材：14 条
+[22:54:05]     免费源兜底命中（_bing）：4 条
+[22:54:05]     免费源兜底命中（_bing）：4 条
+[22:54:05]     免费源兜底命中（_bing）：4 条
+[22:54:05]     免费源兜底命中（_bing）：4 条
+[22:54:05]     免费源兜底命中（_bing）：4 条
+[22:54:06]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
+[22:54:07]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
+[22:54:10]     模型未返回有效 JSON
+[22:54:10]   AI 深查：久日新材 [FTPC]
+[22:54:12]     东财免key素材：14 条
+[22:54:12]     免费源兜底命中（_bing）：4 条
+[22:54:12]     免费源兜底命中（_bing）：4 条
+[22:54:12]     免费源兜底命中（_bing）：4 条
+[22:54:12]     免费源兜底命中（_bing）：4 条
+[22:54:13]     免费源兜底命中（_bing）：4 条
+[22:54:13]     免费源兜底命中（_bing）：4 条
+[22:54:13]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
+[22:54:21]     输出偏薄（杠杆点不足80字、验证问题不足3条、决策链不足2条），重写一次
+[22:54:21]     pollinations:openai 不可用：HTTP Error 503: Service Unavailable
+[22:54:23]     pollinations:openai-fast 不可用：HTTP Error 402: Payment Required
+[22:54:26]     模型=pollinations:openai-fast demand=否
+[22:54:26]     区域未能归一（保留待确认）
+[22:54:26]     ✓ 入档（否/低）
+[22:54:26] AI 档案缓存已写盘（98 家）
+[22:54:26] 总部省市表：载入 224 家
+[22:54:26] 企业公开联系方式：载入 221 家
+[22:54:26] 活动名录并入商机：A 级 21 家
+[22:54:26] index.html 登录页已生成
+[22:54:26] dashboard.html 已生成（PLEX 首页）
+[22:54:26] ftpc.html 已生成
+[22:54:26] thingworx.html 已生成
+[22:54:26] windchill.html 已生成
+[22:54:26] datamosaix.html 已生成
+[22:54:26] lead.html 已生成（172 家详情）
+[22:54:26] inquiry.html 已生成（即查 2 家）
+[22:54:26] leads.xlsx 已生成
+[22:54:27] Server酱推送成功
