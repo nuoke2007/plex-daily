@@ -1131,12 +1131,15 @@ def render_product(p):
         by_region.setdefault(reg,[]).append((g,judge,lev,agelab,ind,nm,h))
     cards=""
     rg_order=[]
+    ind_cnt={}
     for reg, items in by_region.items():
         rg=reg.split("·")[0]
         if rg not in rg_order: rg_order.append(rg)
         cards+=f'<div class="rg-head" data-rg="{esc(rg)}" style="margin:12px 0 4px;font-size:13px;font-weight:700;color:#003DA5;border-left:4px solid #003DA5;padding-left:8px">🗺️ 总部区域：{esc(reg)}（{len(items)}家）</div>'
         for g,judge,lev,agelab,ind,nm,h in items:
             code=h.get("sec") or ""
+            _ind_tag=industry_tag(nm, h.get("title") or "", code)
+            ind_cnt[_ind_tag]=ind_cnt.get(_ind_tag,0)+1
             _rw=PRODUCT_WHO_ROLE.get(p["key"],("信息化/数字化负责人","找对部门比找对公司更重要"))
             _d=PRODUCT_DOSSIERS.get(code)
             if _d:
@@ -1190,7 +1193,7 @@ def render_product(p):
             LEADS.setdefault(_lk, {"n": nm, "s": code, "g": g, "loc": _loc or "—",
                                    "rg": reg, "sum": _brief(judge, 90), "b": _body, "p": h["url"],
                                    "pk": p["key"]})
-            cards+=(f'<a class="lead lead-row" data-rg="{esc(rg)}" href="lead.html?c={esc(_lk)}">'
+            cards+=(f'<a class="lead lead-row" data-rg="{esc(rg)}" data-ind="{esc(_ind_tag)}" href="lead.html?c={esc(_lk)}">'
               f'<span class="lr-g">{g}</span><span class="lr-nm">{esc(nm)}</span>'
               f'<span class="lr-code">{esc(code)}</span>'
               f'<span class="lr-base">🏭 {esc(ind)}</span>'
@@ -1200,32 +1203,49 @@ def render_product(p):
     # 区域筛选条
     chips='<button class="rg-chip active" data-rg="全部">全部</button>'+"".join(
         f'<button class="rg-chip" data-rg="{esc(rg)}">{esc(rg)}</button>' for rg in rg_order)
+    _FIRST_IND=["汽车零部件","CPG 快消","装备/机械","电子/半导体","材料/化工","制药/医疗","电池/储能","轮胎","汽车整车","消费品牌/纺织"]
+    ind_order=[k for k in _FIRST_IND if ind_cnt.get(k)]
+    ind_order+=[k for k,_v in sorted(ind_cnt.items(), key=lambda kv:(-kv[1], kv[0])) if k not in ind_order and k!="其他"]
+    if ind_cnt.get("其他"): ind_order.append("其他")
+    ind_chips='<button class="rg-chip active" data-ind="全部">全部</button>'+"".join(
+        f'<button class="rg-chip" data-ind="{esc(k)}">{esc(k)} ({ind_cnt[k]})</button>' for k in ind_order)
     rg_filter_js="""
-<style>.rg-chip{cursor:pointer;border:1px solid #c8d4e0;background:#fff;color:#33475b;border-radius:14px;padding:4px 12px;font-size:12px;margin:0 6px 6px 0}.rg-chip.active{background:#003DA5;color:#fff;border-color:#003DA5}.rg-bar{position:sticky;top:0;background:#fff;padding:8px 0;z-index:9;border-bottom:1px solid #eef2f7}.srch{width:100%;box-sizing:border-box;border:1px solid #c8d4e0;border-radius:8px;padding:7px 11px;font-size:12.5px;color:#33475b;margin:2px 0 8px 0;outline:none}.srch:focus{border-color:#003DA5;box-shadow:0 0 0 3px rgba(0,61,165,.08)}.exp-all{margin:0 0 8px 0;border:1px solid #c8d4e0;background:#fff;color:#003DA5;border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer}.srch-empty{display:none;padding:10px;font-size:12px;color:#8494a4;text-align:center}</style>
+<style>.rg-chip{cursor:pointer;border:1px solid #c8d4e0;background:#fff;color:#33475b;border-radius:14px;padding:4px 12px;font-size:12px;margin:0 6px 6px 0}.rg-chip.active{background:#003DA5;color:#fff;border-color:#003DA5}.rg-bar{position:sticky;top:0;background:#fff;padding:8px 0;z-index:9;border-bottom:1px solid #eef2f7}.srch{width:100%;box-sizing:border-box;border:1px solid #c8d4e0;border-radius:8px;padding:7px 11px;font-size:12.5px;color:#33475b;margin:2px 0 8px 0;outline:none}.srch:focus{border-color:#003DA5;box-shadow:0 0 0 3px rgba(0,61,165,.08)}.srch-empty{display:none;padding:10px;font-size:12px;color:#8494a4;text-align:center}.rg-lab{font-size:11.5px;color:#8494a4;margin:0 0 4px 2px}</style>
 <script>
-(function(){var bar=document.getElementById('rgbar');if(!bar)return;
-var inp=bar.querySelector('.srch'), rg='全部';
+(function(){var rb=document.getElementById('rgbar'),ib=document.getElementById('indbar');if(!rb)return;
+var inp=rb.querySelector('.srch'), rg='全部', ind='全部';
 function apply(){
  var q=(inp&&inp.value||'').trim().toLowerCase(), n=0;
- document.querySelectorAll('.lead,.rg-head').forEach(function(el){
+ document.querySelectorAll('.lead').forEach(function(el){
    var okr=(rg==='全部'||el.getAttribute('data-rg')===rg);
-   var oks=true;
-   if(q){ oks=(el.textContent||'').toLowerCase().indexOf(q)>=0 && el.classList.contains('lead'); }
-   var show=okr&&oks;
-   if(show&&el.classList.contains('lead')) n++;
+   var oki=(ind==='全部'||el.getAttribute('data-ind')===ind);
+   var oks=!q||(el.textContent||'').toLowerCase().indexOf(q)>=0;
+   var show=okr&&oki&&oks;
+   if(show) n++;
    el.style.display=show?'':'none';});
- var em=bar.parentNode.querySelector('.srch-empty');
- if(em){ em.style.display=(q&&n===0)?'block':'none'; }
+ document.querySelectorAll('.rg-head').forEach(function(hd){
+   if(rg!=='全部'&&hd.getAttribute('data-rg')!==rg){hd.style.display='none';return;}
+   var sib=hd.nextElementSibling, vis=false;
+   while(sib&&!sib.classList.contains('rg-head')){
+     if(sib.classList.contains('lead')&&sib.style.display!=='none'){vis=true;break;}
+     sib=sib.nextElementSibling;
+   }
+   hd.style.display=vis?'':'none';});
+ var em=rb.parentNode.querySelector('.srch-empty');
+ if(em){ em.style.display=(n===0)?'block':'none'; }
 }
-bar.querySelectorAll('.rg-chip').forEach(function(c){c.onclick=function(){
- bar.querySelectorAll('.rg-chip').forEach(function(x){x.classList.remove('active')});c.classList.add('active');
- rg=c.getAttribute('data-rg'); apply();};});
+function bind(bar,attr,cb){ if(!bar)return;
+ bar.querySelectorAll('.rg-chip').forEach(function(c){c.onclick=function(){
+  bar.querySelectorAll('.rg-chip').forEach(function(x){x.classList.remove('active')});
+  c.classList.add('active'); cb(c.getAttribute(attr)); apply();};});}
+bind(rb,'data-rg',function(v){rg=v;});
+bind(ib,'data-ind',function(v){ind=v;});
 if(inp){ inp.oninput=apply; }
 })();
 </script>"""
     if not cards:
         cards='<div class="empty" style="padding:14px;font-size:12.5px;color:#8494a4">今日无合格线索（已过滤财报/治理类公告，只留有新产能·并购·技改信号的；雷达每天自动扫）</div>'
-        chips=""; rg_filter_js=""
+        chips=""; ind_chips=""; rg_filter_js=""
     qs="".join(f'<div class="q">问{i+1}：{esc(q)}</div>' for i,q in enumerate(p["three"]))
     return f"""
 <div class="prod" id="{p['key']}">
@@ -1233,7 +1253,8 @@ if(inp){ inp.oninput=apply; }
   <div class="prod-b" style="grid-template-columns:1fr">
     <div>
       <div style="font-size:12.5px;color:#33475b;margin:2px 0 10px">🆕 今日自动线索 <b style="color:#003DA5">{total}</b> 条 · 已按优先级排序（高在前）</div>
-<div class="rg-bar" id="rgbar">📍 按总部区域筛选：{chips}<input class="srch" type="search" placeholder="🔍 搜公司名 / 股票代码 / 行业（如 安琪、600298）" autocomplete="off"></div>
+<div class="rg-bar" id="indbar"><div class="rg-lab">🏭 按行业筛选（不选＝全部）</div>{ind_chips}</div>
+<div class="rg-bar" id="rgbar"><div class="rg-lab">📍 按总部区域筛选</div>{chips}<input class="srch" type="search" placeholder="🔍 搜公司名 / 股票代码 / 行业（如 安琪、600298）" autocomplete="off"></div>
       <div class="srch-empty">没有匹配的线索 —— 用下面的「即查模式」查这家公司</div>
       {cards}
       {qk_panel(p["key"], p["who"], p["three"], p["hook"], PRODUCT_WHO_ROLE.get(p["key"],("信息化/数字化负责人",""))[0])}
@@ -1648,12 +1669,13 @@ def region_of(code, name=""):
 # 硬规则：人名必须能在检索到的原文里逐字命中且带可点开来源，否则一律"未具名"
 # ============================================================
 GLM_KEY = os.environ.get("GLM_KEY", "").strip()
+AI_DAY_BUDGET = int(os.environ.get("AI_DAY_BUDGET", "20") or 20)   # 每天最多发多少次 AI 请求（跨轮共享）
 TVLY_KEY = os.environ.get("TAVILY_KEY", "").strip()
 AI_CACHE = DATA / "dossiers.json"
 AI_MAX = int(os.environ.get("AI_MAX", "8") or 8)
-REFRESH_MAX = int(os.environ.get("REFRESH_MAX", "3") or 3)   # 每次运行滚动刷新几家老档案
+REFRESH_MAX = int(os.environ.get("REFRESH_MAX", "0") or 0)   # 默认不滚动刷新老档案（只深查未入档的新线索），省额度
 # 智谱是主力通道（同一个 key，四档模型按质量排：plus 最好，flash 只写空话放最后）
-AI_MODELS = ["glm-4-plus", "glm-4-air", "glm-4-flash-250414", "glm-4-flash"]
+AI_MODELS = ["glm-4-flash-250414", "glm-4-flash"]   # 只用免费 Flash 档；plus/air 需余额，命中即 429
 REGION_RE = re.compile(r"^[\u4e00-\u9fa5]{2,7}(·[\u4e00-\u9fa5]{2,9}){1,2}$")   # 只认「省·市·区县」三级，大区一律不落库
 PROV_REGION = {
  "江苏":"长三角","浙江":"长三角","上海":"长三角","安徽":"华东","山东":"华东",
@@ -1834,8 +1856,14 @@ def tavily(q, n=4):
 _GLM_DEAD = {"v": False, "t": 0.0}   # 兼容旧逻辑保留
 # 通道熔断：出现 401/402/403/404/429/503 就临时判死，避免一轮里几十上百次无效重试
 _AI_DEAD = {}                  # "prov:model" -> 解禁时间戳
-_AI_HEALTH = DATA / "ai_health.json"
+_AI_FAILS = {}                 # "prov:model" -> 连续失败次数（429 指数退避用）
+_AI_STATE = {"day": "", "calls": 0}   # 当日已发起的 AI 请求数（跨轮共享，上限 AI_DAY_BUDGET）
+_AI_HEALTH = LOGS / "ai_health.json"   # 放 logs/：workflow 的 git add 包含 logs/，状态才能跨轮保留
 _AI_ALERTED = {"v": False}
+_AI_BACKOFF_429 = [900, 3600, 21600, 86400]   # 429 退避：15 分钟 → 1 小时 → 6 小时 → 24 小时
+
+def _ai_today():
+    return (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).strftime("%Y-%m-%d")
 
 def _ai_dead_load():
     try:
@@ -1845,28 +1873,40 @@ def _ai_dead_load():
             for k, v in (d.get("dead") or {}).items():
                 if isinstance(v, (int, float)) and v > now:
                     _AI_DEAD[k] = v
+            for k, v in (d.get("fails") or {}).items():
+                if isinstance(v, int) and v > 0:
+                    _AI_FAILS[k] = v
+            b = d.get("budget") or {}
+            if b.get("day") == _ai_today():
+                _AI_STATE["day"] = b["day"]
+                _AI_STATE["calls"] = int(b.get("calls") or 0)
     except Exception:
         pass
 
 def _ai_dead_save():
     try:
         now = time.time()
-        d = {"dead": {k: v for k, v in _AI_DEAD.items() if v > now}, "ts": int(now),
-             "note": "通道熔断状态：命中额度/限流/付费墙后到下个时间点前不再重试"}
+        d = {"dead": {k: v for k, v in _AI_DEAD.items() if v > now},
+             "fails": _AI_FAILS,
+             "budget": {"day": _AI_STATE["day"] or _ai_today(), "calls": _AI_STATE["calls"], "max": AI_DAY_BUDGET},
+             "ts": int(now),
+             "note": "通道熔断 + 429 指数退避 + 每日调用预算"}
         _AI_HEALTH.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     except Exception:
         pass
 
 def _ai_mark_dead(prov, model, msg):
     k = f"{prov}:{model}"
+    n = _AI_FAILS.get(k, 0) + 1
+    _AI_FAILS[k] = n
     if any(t in msg for t in ("401", "402", "403", "404", "额度", "quota", "Payment")):
-        ttl = 6 * 3600          # 配置/付费类问题：本轮及之后几轮都别再碰
-    elif "429" in msg or "1305" in msg:
-        ttl = 900               # 限流：15 分钟后再说
+        ttl = 6 * 3600          # 配置/付费类问题：别再碰
+    elif ("429" in msg) or ("1305" in msg) or ("1113" in msg):
+        ttl = _AI_BACKOFF_429[min(n - 1, len(_AI_BACKOFF_429) - 1)]
     elif "503" in msg or "502" in msg or "500" in msg:
-        ttl = 600
+        ttl = min(600 * n, 86400)
     else:
-        ttl = 300
+        ttl = min(300 * n, 86400)
     _AI_DEAD[k] = time.time() + ttl
     return ttl
 
@@ -1923,20 +1963,37 @@ def _ai_once(url, key, model, system, user):
 def glm_json(system, user):
     ps = _ai_providers()
     if not ps: return None, None
+    today = _ai_today()
+    if _AI_STATE["day"] != today:                        # 跨天清零当日调用计数
+        _AI_STATE["day"] = today; _AI_STATE["calls"] = 0
+    if _AI_STATE["calls"] >= AI_DAY_BUDGET:
+        if not _AI_ALERTED["v"]:
+            _AI_ALERTED["v"] = True
+            log(f"    AI 当日调用预算已用完（{_AI_STATE['calls']}/{AI_DAY_BUDGET}），本轮跳过深查")
+        return None, None
     alive = 0
     for i, (prov, url, key, model) in enumerate(ps):
         k = f"{prov}:{model}"
         if _AI_DEAD.get(k, 0) > time.time():
             continue                                     # 熔断期内直接跳过，不浪费一次请求
         alive += 1
+        _AI_STATE["calls"] += 1                          # 真发出请求才计数
         try:
             obj = _ai_once(url, key, model, system, user)
         except Exception as ex:
             msg = str(ex)[:80]
+            try:                                         # 把智谱返回的 error code/message 带出来，便于区分余额不足 vs 并发超限
+                import urllib.error as _ue
+                if isinstance(ex, _ue.HTTPError):
+                    _body = ex.read().decode("utf-8", "ignore")[:300]
+                    if _body: msg = f"HTTP {ex.code} {_body}"
+            except Exception:
+                pass
             ttl = _ai_mark_dead(prov, model, msg)
-            log(f"    {prov}:{model} 不可用：{msg}（熔断 {ttl//60} 分钟）")
+            log(f"    {prov}:{model} 不可用：{msg}（熔断 {max(1, int(ttl//60))} 分钟）")
             continue
         if obj is not None:
+            _AI_FAILS[k] = 0                             # 成功即清零，退避从头计
             return obj, k
         _ai_mark_dead(prov, model, "空响应")
         log(f"    {prov}:{model} 返回空内容（熔断 5 分钟）")
@@ -2765,8 +2822,9 @@ def _infer_pk(ds):
 def _refresh_pass(AI_MAX, REFRESH_MAX, PRODUCT_DOSSIERS, _AI_CACHE, HQ_REGION):
     """滚动刷新：高优先档案按"最久没更新"轮流重查；外部信息天天在变，档案不能烂在缓存里"""
     done = 0
-    # 滚动刷新保底：不管 AI_MAX 设多少，每轮至少刷 5 家高优先（一天两轮≈10 家，29 家高优先约 3 天一轮）
-    _RF = max(5, min(REFRESH_MAX, AI_MAX))
+    if REFRESH_MAX <= 0:
+        return 0                    # 默认关闭滚动刷新：只深查未入档的新线索，省额度
+    _RF = max(1, min(REFRESH_MAX, AI_MAX))
     try:
         _PBK = {p0["key"]: p0 for p0 in PRODUCTS}
         _PBK.setdefault("PLEX", PLEX_PSEUDO)
