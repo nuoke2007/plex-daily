@@ -1177,6 +1177,10 @@ def render_product(p):
             else:
                 _role,_why=_rw[0],_rw[1]; _chief=''
             _lk = code if code not in LEADS else (code + "-" + p["key"])
+            try:
+                ensure_contact(code, nm)
+            except Exception:
+                pass
             _loc = ((_d.get("hq") if _d else "") or "")
             _body = (f'<div class="why"><b>🔍 关键信息：</b>{esc(judge)}</div>'
                      f'<div class="nxt"><b>🎯 下一步怎么做：</b>{esc(lev).replace("杠杆：","")}</div>'
@@ -1219,8 +1223,6 @@ bar.querySelectorAll('.rg-chip').forEach(function(c){c.onclick=function(){
 if(inp){ inp.oninput=apply; }
 })();
 </script>"""
-    if p["key"] == "FTPC":
-        cards += _cpg_block()
     if not cards:
         cards='<div class="empty" style="padding:14px;font-size:12.5px;color:#8494a4">今日无合格线索（已过滤财报/治理类公告，只留有新产能·并购·技改信号的；雷达每天自动扫）</div>'
         chips=""; rg_filter_js=""
@@ -1829,7 +1831,46 @@ def tavily(q, n=4):
             break
     return _free_search(q, n)
 
-_GLM_DEAD = {"v": False, "t": 0.0}   # 限流只冷却 120 秒，不当成整轮不可用（免费档 429 多为分钟级）
+_GLM_DEAD = {"v": False, "t": 0.0}   # 兼容旧逻辑保留
+# 通道熔断：出现 401/402/403/404/429/503 就临时判死，避免一轮里几十上百次无效重试
+_AI_DEAD = {}                  # "prov:model" -> 解禁时间戳
+_AI_HEALTH = DATA / "ai_health.json"
+_AI_ALERTED = {"v": False}
+
+def _ai_dead_load():
+    try:
+        if _AI_HEALTH.exists():
+            d = json.loads(_AI_HEALTH.read_text(encoding="utf-8"))
+            now = time.time()
+            for k, v in (d.get("dead") or {}).items():
+                if isinstance(v, (int, float)) and v > now:
+                    _AI_DEAD[k] = v
+    except Exception:
+        pass
+
+def _ai_dead_save():
+    try:
+        now = time.time()
+        d = {"dead": {k: v for k, v in _AI_DEAD.items() if v > now}, "ts": int(now),
+             "note": "通道熔断状态：命中额度/限流/付费墙后到下个时间点前不再重试"}
+        _AI_HEALTH.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception:
+        pass
+
+def _ai_mark_dead(prov, model, msg):
+    k = f"{prov}:{model}"
+    if any(t in msg for t in ("401", "402", "403", "404", "额度", "quota", "Payment")):
+        ttl = 6 * 3600          # 配置/付费类问题：本轮及之后几轮都别再碰
+    elif "429" in msg or "1305" in msg:
+        ttl = 900               # 限流：15 分钟后再说
+    elif "503" in msg or "502" in msg or "500" in msg:
+        ttl = 600
+    else:
+        ttl = 300
+    _AI_DEAD[k] = time.time() + ttl
+    return ttl
+
+_ai_dead_load()
 
 def _ai_providers():
     """按顺序尝试的大模型通道：GLM 优先，额度打满自动切备用（都走 OpenAI 兼容接口）"""
@@ -1882,29 +1923,26 @@ def _ai_once(url, key, model, system, user):
 def glm_json(system, user):
     ps = _ai_providers()
     if not ps: return None, None
+    alive = 0
     for i, (prov, url, key, model) in enumerate(ps):
-        if prov == "glm":
-            if _GLM_DEAD["v"] and (time.time() - _GLM_DEAD["t"]) < 60:
-                continue                                # 冷却期内先走备用通道
-            if _GLM_DEAD["v"]:
-                _GLM_DEAD["v"] = False                  # 冷却结束，再给 GLM 一次机会
-        tries = 2 if prov == "pollinations" else 1      # 公共通道偶发断句，重试一次
-        for att in range(tries):
-            try:
-                obj = _ai_once(url, key, model, system, user)
-            except Exception as ex:
-                msg = str(ex)[:80]
-                log(f"    {prov}:{model} 不可用：{msg}")
-                if prov == "glm" and any(k in msg for k in ("429", "1305", "额度", "402", "quota")):
-                    log("    GLM 限流，冷却 60 秒，本轮先用备用通道")
-                    _GLM_DEAD["v"] = True; _GLM_DEAD["t"] = time.time()
-                break
-            if obj is not None:
-                return obj, f"{prov}:{model}"
-            if att == 0:
-                time.sleep(4); continue
-            break
-        time.sleep(1 + (i % 2) * 2)
+        k = f"{prov}:{model}"
+        if _AI_DEAD.get(k, 0) > time.time():
+            continue                                     # 熔断期内直接跳过，不浪费一次请求
+        alive += 1
+        try:
+            obj = _ai_once(url, key, model, system, user)
+        except Exception as ex:
+            msg = str(ex)[:80]
+            ttl = _ai_mark_dead(prov, model, msg)
+            log(f"    {prov}:{model} 不可用：{msg}（熔断 {ttl//60} 分钟）")
+            continue
+        if obj is not None:
+            return obj, k
+        _ai_mark_dead(prov, model, "空响应")
+        log(f"    {prov}:{model} 返回空内容（熔断 5 分钟）")
+    if alive == 0 and not _AI_ALERTED["v"]:
+        _AI_ALERTED["v"] = True
+        log("    AI 深查通道本轮全部熔断（GLM 限流 / 公共通道付费墙），跳过深查，保留既有档案")
     return None, None
 
 
@@ -2830,6 +2868,199 @@ def ai_research_pass():
 
     _save_ai_cache()
 
+# ===== 行业标签（列表页行业筛选用）=====
+_IND_CPG_WORDS = ["乳","奶","饮料","啤酒","酿酒","白酒","黄酒","酒业","调味","榨菜","食品","休闲","烘焙",
+                  "肉制品","禽","水产","麦片","零食","酱","粮油","茶饮","奶茶","咖啡","个护","化妆","日化",
+                  "卫生用品","口腔护理","饲料","淀粉糖","糖业","发酵","包装机械","包装线","快消","中药饮片"]
+_IND_EQUIP = ["装备","机械","叉车","塑机","压缩机","风机","汽轮","机器人","缝制","机床","智能装备","物流装备",
+              "车辆","矿机","环保","风电","能源科技","电梯","起重","仪器","仪表"]
+_IND_MAT = ["特材","新材料","材料","钴业","化纤","不锈钢","线缆","化工","化学","玻璃","钢构","钢铁","铝业","铜业","稀土"]
+_IND_CONSUMER = ["服饰","服装","鞋","丝绸","家居","袜","家纺","珠宝","皮具"]
+# 已知企业的人工归类（名称子串 -> 行业标签），优先级高于关键词
+_IND_NAME_FIX = {
+ "香飘飘":"CPG 快消","百草味":"CPG 快消","古越龙山":"CPG 快消","知味观":"CPG 快消","花西子":"CPG 快消",
+ "雅戈尔":"消费品牌/纺织","奥康":"消费品牌/纺织","万事利":"消费品牌/纺织","健盛":"消费品牌/纺织",
+ "艾莱依":"消费品牌/纺织","喜临门":"消费品牌/纺织","恒林家居":"消费品牌/纺织",
+ "佐力百草":"制药/医疗","万向钱潮":"汽车零部件","旭升":"汽车零部件","双林":"汽车零部件",
+ "瑞立":"汽车零部件","新坐标":"汽车零部件","铁流":"汽车零部件","建新赵氏":"汽车零部件",
+ "盾安环境":"汽车零部件","吉冈精密":"汽车零部件","富特科技":"汽车零部件","松芝股份":"汽车零部件",
+ "中集车辆":"装备/机械","诺力":"装备/机械","杭叉":"装备/机械","海天塑机":"装备/机械",
+ "杰克科技":"装备/机械","亿利达":"装备/机械","德曼压缩机":"装备/机械","福斯达":"装备/机械",
+ "杭汽轮":"装备/机械","中车":"装备/机械","运达能源":"装备/机械","长虹华意":"装备/机械",
+ "耐普矿机":"装备/机械","聚光科技":"装备/机械","宇树科技":"装备/机械","菲达环保":"装备/机械",
+ "华友钴业":"材料/化工","恒逸":"材料/化工","久立特材":"材料/化工","永兴材料":"材料/化工",
+ "皇马科技":"材料/化工","锦盛新材料":"材料/化工","鼎龙科技":"材料/化工","联化科技":"材料/化工",
+ "福莱特":"材料/化工","青山控股":"材料/化工","物产中大线缆":"材料/化工","精工钢构":"材料/化工",
+ "天孚通信":"电子/半导体","兆驰股份":"电子/半导体","嘀视":"电子/半导体","宏昌电器":"电子/半导体",
+}
+_IND_EV = ["电池","锂电","储能","电芯","隔膜","正极","负极","电解液"]
+_IND_TIRE = ["轮胎","橡胶"]
+_IND_ELEC = ["半导体","电子","电路","光电","PCB","芯片","封装","显示"]
+_IND_PHARMA = ["医药","制药","生物","医疗","药业"]
+_IND_WHOLE = ["整车","乘用车","商用车","长安","长城","奇瑞","比亚迪","吉利","上汽","一汽","东风汽车","北汽","广汽","江淮","赛力斯","理想汽车","小鹏","蔚来","零跑","哪吒"]
+_IND_PARTS = ["汽车","汽配","零部件","传动","齿轮","热管理","底盘","车身","座椅","模具","紧固","轴承","密封","线束","内外饰","压铸"]
+_CPG_CODE_SET=None
+def _cpg_code_set():
+    global _CPG_CODE_SET
+    if _CPG_CODE_SET is not None: return _CPG_CODE_SET
+    _s=set()
+    try:
+        for x in json.loads((DATA/"cpg_leads.json").read_text(encoding="utf-8")).get("rows",[]):
+            _c=(x.get("code") or "").strip()
+            if _c: _s.add(_c.zfill(6))
+    except Exception: pass
+    _CPG_CODE_SET=_s
+    return _s
+_TESLA_NAME_SET=None
+def _tesla_name_set():
+    global _TESLA_NAME_SET
+    if _TESLA_NAME_SET is not None: return _TESLA_NAME_SET
+    _s=set()
+    try:
+        import csv as _csv
+        with open("data/tesla_chain.csv",encoding="utf-8-sig") as _f:
+            for _r in _csv.DictReader(_f):
+                _n=(_r.get("name") or "").strip()
+                if _n: _s.add(_n)
+    except Exception: pass
+    _TESLA_NAME_SET=_s
+    return _s
+def industry_tag(nm, title="", code=""):
+    """列表页行业筛选标签。优先级：CPG快消 > 特斯拉链(汽零) > 整车 > 电池 > 轮胎 > 电子 > 制药 > 汽零 > 其他制造"""
+    s=(nm or "")+" "+(title or "")
+    c=(code or "").replace(".SH","").replace(".SZ","").strip()
+    if c.isdigit() and c.zfill(6) in _cpg_code_set(): return "CPG 快消"
+    for _k, _v in _IND_NAME_FIX.items():
+        if _k in (nm or ""): return _v
+    if any(w in s for w in _IND_CPG_WORDS): return "CPG 快消"
+    if (nm or "").strip() in _tesla_name_set(): return "汽车零部件"
+    if any(w in s for w in _IND_WHOLE): return "汽车整车"
+    if any(w in s for w in _IND_EV): return "电池/储能"
+    if any(w in s for w in _IND_TIRE): return "轮胎"
+    if any(w in s for w in _IND_ELEC): return "电子/半导体"
+    if any(w in s for w in _IND_PHARMA): return "制药/医疗"
+    if any(w in s for w in _IND_PARTS): return "汽车零部件"
+    if any(w in s for w in _IND_EQUIP): return "装备/机械"
+    if any(w in s for w in _IND_MAT): return "材料/化工"
+    if any(w in s for w in _IND_CONSUMER): return "消费品牌/纺织"
+    return "其他"
+
+
+
+# ============================================================
+# 6.3 新增线索的公开联系人与三级区域（东财 F10，免 key）
+# 目的：不依赖 AI 通道，也保证每条详情页都有能拨/能发的入口 + 省·市·区县
+# ============================================================
+_F10_CACHE = {}
+_CONTACTS_DIRTY = {"v": False}
+_F10_BUDGET = {"n": 0, "max": 30}
+
+def _f10(code):
+    """东财 F10 公司概况：董秘/证代、电话、邮箱、官网、注册地址、省份。常返回 gzip。"""
+    c = (code or "").strip().replace(".SH", "").replace(".SZ", "").replace(".BJ", "")
+    if not c.isdigit(): return {}
+    c = c.zfill(6)
+    if c in _F10_CACHE: return _F10_CACHE[c]
+    pref = "SH" if c[0] == "6" else ("BJ" if c.startswith("92") else "SZ")
+    url = f"https://emweb.securities.eastmoney.com/PC_HSF10/CompanySurvey/PageAjax?code={pref}{c}"
+    try:
+        r = urllib.request.urlopen(urllib.request.Request(url, headers={
+            "User-Agent": "Mozilla/5.0", "Referer": "https://emweb.securities.eastmoney.com/"}), timeout=15)
+        raw = r.read()
+        if (r.headers.get("Content-Encoding") or "").lower() == "gzip":
+            import gzip
+            raw = gzip.decompress(raw)
+        j = json.loads(raw.decode("utf-8", "ignore"))
+        b = (j.get("jbzl") or [{}])[0]
+    except Exception as e:
+        log(f"    F10 查询失败 {c}：{type(e).__name__}")
+        _F10_CACHE[c] = {}
+        return {}
+    d = {"name": b.get("SECURITY_NAME_ABBR") or "", "prov": b.get("PROVINCE") or "",
+         "addr": b.get("ADDRESS") or "", "reg": b.get("REG_ADDRESS") or "",
+         "tel": b.get("ORG_TEL") or "", "email": b.get("ORG_EMAIL") or "",
+         "secretary": b.get("SECRETARY") or "", "sec_present": b.get("SECPRESENT") or "",
+         "web": b.get("ORG_WEB") or "", "legal": b.get("LEGAL_PERSON") or ""}
+    _F10_CACHE[c] = d
+    return d
+
+_PCAS = None
+def _load_pcas():
+    global _PCAS
+    if _PCAS is not None: return _PCAS
+    for p in (DATA / "pcas.json", Path("pcas.json")):
+        try:
+            if p.exists():
+                _PCAS = json.loads(p.read_text(encoding="utf-8")); return _PCAS
+        except Exception:
+            pass
+    _PCAS = []
+    return _PCAS
+
+def _parse_region(prov, addr):
+    """F10 省份 + 注册地址 → 省·市·区县（只认三级齐全，否则返回空，绝不写大区/待核）"""
+    pcas = _load_pcas()
+    if not (prov and addr and pcas): return ""
+    pkey = None
+    for p in pcas:
+        pn = p.get("name") or ""
+        if pn.startswith(prov[:2]): pkey = p; break
+    if not pkey: return ""
+    pname = pkey["name"].replace("省", "").replace("市", "").replace("自治区", "").replace("维吾尔", "").replace("壮族", "").replace("回族", "").replace("内蒙古", "内蒙古")
+    cities = pkey.get("children") or []
+    mun = pname in ("北京", "上海", "天津", "重庆")
+    city = None; dist = None
+    for c in cities:
+        cn = c.get("name") or ""
+        if cn and cn in addr:
+            city = cn
+            for d in (c.get("children") or []):
+                dn = d.get("name") or ""
+                if dn and dn in addr: dist = dn; break
+            break
+    if not city and mun:
+        city = pname + "市"
+        for c in cities:
+            for d in (c.get("children") or []):
+                dn = d.get("name") or ""
+                if dn and dn in addr: dist = dn; break
+            if dist: break
+    if not city or not dist: return ""
+    return "·".join([pname, city.replace("市", "") if not mun else city, dist])
+
+def ensure_contact(code, nm):
+    """确保这家有公开电话/邮箱 + 三级区域；缺就现查 F10 并写回 data/（CI 会提交）。"""
+    if not nm: return
+    cc = _load_chain_contacts().get(nm)
+    has = bool(cc and (cc.get("tel") or cc.get("email")))
+    c = (code or "").strip().replace(".SH", "").replace(".SZ", "")
+    if not c.isdigit(): return
+    c = c.zfill(6)
+    if has and REGION_MAP.get(c): return
+    if _F10_BUDGET["n"] >= _F10_BUDGET["max"]: return
+    _F10_BUDGET["n"] += 1
+    d = _f10(c)
+    if not d: return
+    if not has:
+        CHAIN_CONTACTS[nm] = {"addr": d["reg"] or d["addr"], "secretary": d["secretary"],
+                              "sec_present": d["sec_present"], "tel": d["tel"], "email": d["email"],
+                              "web": d["web"], "legal": d["legal"], "src": "F10 自动补齐"}
+        _CONTACTS_DIRTY["v"] = True
+    if not REGION_MAP.get(c):
+        reg = _parse_region(d["prov"], d["reg"] or d["addr"])
+        if reg:
+            REGION_MAP[c] = reg
+            _CONTACTS_DIRTY["v"] = True
+
+def _save_contacts_if_dirty():
+    if not _CONTACTS_DIRTY["v"]: return
+    try:
+        (DATA / "chain_contacts.json").write_text(json.dumps(CHAIN_CONTACTS, ensure_ascii=False, indent=1), encoding="utf-8")
+        (DATA / "hq_region.json").write_text(json.dumps(REGION_MAP, ensure_ascii=False, indent=1), encoding="utf-8")
+        log(f"公开联系人/区域已补齐并写回：联系人 {len(CHAIN_CONTACTS)} 家，区域 {len(REGION_MAP)} 家")
+    except Exception as e:
+        log("联系人写回失败：" + str(e)[:60])
+
 LEADS = {}      # 详情页数据：code -> {n,s,g,loc,rg,sum,b,p}
 def card_for(f):
     g=PHASE_GRADE.get(f.get("phase"),"中")
@@ -2906,6 +3137,10 @@ def card_for(f):
                        f'<div class="row"><b>杠杆点：</b>{esc(lev)}</div>'
                        f'<div class="row"><b>怎么开口：</b>{esc(hook)}</div>'
                        f'<div style="margin-top:8px"><b style="font-size:12.5px;color:#b26a00">📋 你要做（按顺序）：</b>{steps_html}</div>')
+    try:
+        ensure_contact(code, nm)
+    except Exception as _ec:
+        log("联系人补齐异常：" + str(_ec)[:50])
     _rfull=region_of(code, nm)
     rg=_rfull.split("·")[0]
     _sum = _brief((ai or {}).get("signal") or f.get("title") or "", 90)
@@ -2928,7 +3163,8 @@ def card_for(f):
              f'<div style="margin-top:8px"><button class="btn fu-btn" data-fu="{esc(nm)}">📌 标记今天跟进</button></div>')
     LEADS[code] = {"n": nm, "s": f["sec"] or "", "g": g, "loc": loc, "rg": _rfull,
                    "sum": _full, "b": _body, "p": f.get("url") or ""}
-    return (f'<a class="lead-row" data-rg="{esc(rg)}" href="lead.html?c={esc(code)}">'
+    _ind=industry_tag(nm, f.get("title") or "", code)
+    return (f'<a class="lead-row" data-rg="{esc(rg)}" data-ind="{esc(_ind)}" href="lead.html?c={esc(code)}">'
             f'<span class="lr-g">{g}</span>'
             f'<span class="lr-nm">{esc(nm)}</span>'
             f'<span class="lr-code">{esc(f["sec"] or ("未上市" if f.get("ukey") else ""))}</span>'
@@ -3054,7 +3290,7 @@ def _cpg_row(x):
     LEADS[code] = {"n": nm, "s": sec, "g": g, "loc": rg, "rg": rg,
                    "sum": _brief(x["why"], 90), "b": _cpg_body(x),
                    "p": x.get("url") or "ftpc.html", "pk": "FTPC"}
-    return (f'<a class="lead-row" data-rg="{esc(rg.split("·")[0].strip())}" href="lead.html?c={esc(code)}">'
+    return (f'<a class="lead-row" data-rg="{esc(rg.split("·")[0].strip())}" data-ind="CPG 快消" href="lead.html?c={esc(code)}">'
             f'<span class="lr-g">{g}</span><span class="lr-nm">{esc(nm)}</span>'
             f'<span class="lr-code">{esc(sec or "未上市")}</span>'
             f'<span class="lr-base">🏭 {esc(x["industry"])}</span>'
@@ -3078,11 +3314,12 @@ def _cpg_block():
 
 # ===== 活动名录（浙江 CIO 百人会）并入商机系统 =====
 def _cio_load():
+    """活动签到名单：全部并入主清单（A→高/窗口，B→中，C→低观察），不再单列名录页。"""
     try:
         _cj = json.loads((DATA / "cio_data.json").read_text(encoding="utf-8"))
-        return [x for x in _cj.get("rows", []) if x.get("level") == "A"]
+        return _cj.get("rows", [])
     except Exception as _e:
-        log("活动名录读取失败：" + str(_e)[:50])
+        log("活动名单读取失败：" + str(_e)[:50])
         return []
 
 def _cio_key(x):
@@ -3100,9 +3337,11 @@ def _cio_body(x):
         f'<a href="tel:{esc(o["tel"])}" style="color:#003DA5;font-weight:700">{esc(o["tel"])}</a></div>'
         for o in (x.get("others") or []))
     _prod = esc(x.get("product") or "")
+    _lev = x.get("level") or ""
+    _levlab = {"A": "A 级 · 重点对接", "B": "B 级 · 备选", "C": "C 级 · 观察"}.get(_lev, _lev)
     return (
         f'<div class="row"><span class="tag" style="background:#eef4fb;color:#003DA5">{_prod}</span>'
-        f'<b style="margin-left:6px">活动名录 A 级 · 主办方可代约</b></div>'
+        f'<b style="margin-left:6px">活动签到名单 · {_levlab} · 主办方可代约</b></div>'
         f'<div class="row"><b>为什么是机会：</b>{esc(x.get("why"))}</div>'
         f'<div class="row" style="background:#eef4fb;border-radius:8px;padding:9px 12px">'
         f'<b>🤝 能直接打的人（现场签到表）：</b> {esc(x.get("name"))} · {esc(x.get("title"))}<br>'
@@ -3114,36 +3353,48 @@ def _cio_body(x):
         f'<div class="row"><b>开场第一句：</b>{esc(x.get("hook"))}</div>'
         f'<div class="row"><b>怎么动：</b>{esc(x.get("act"))}</div>'
         f'{contact_links(code, x.get("co") or "")}'
-        f'<details><summary>来源</summary><div class="ev">浙江 CIO 百人会参会名录（2026-11，主办方提供签到表，可为任意一家代约）· '
-        f'<a href="cio.html" target="_blank">完整名录 ↗</a></div></details>'
+        f'<details><summary>来源</summary><div class="ev">行业活动现场签到名单（2026-11，主办方提供，可为任意一家代约）</div></details>'
         f'<div style="margin-top:8px"><button class="btn fu-btn" data-fu="{esc(x.get("co"))}">📌 标记今天跟进</button></div>')
 
 def _cio_row(x):
     code, sec = _cio_key(x)
     nm = x.get("co") or ""
-    rg = x.get("region") or ""
+    _r2 = region_of(x.get("code") or "", nm)
+    rg = _r2 if (_r2 and _r2 != "待核") else (x.get("region") or "")
     _loc = rg
-    LEADS[code] = {"n": nm, "s": sec, "g": "高", "loc": _loc, "rg": rg,
-                   "sum": _brief(x.get("why") or "", 90), "b": _cio_body(x), "p": "cio.html"}
+    _g = {"A": "高", "B": "中", "C": "低"}.get(x.get("level") or "", "中")
+    _ind = industry_tag(nm, "", sec)
+    LEADS[code] = {"n": nm, "s": sec, "g": _g, "loc": _loc, "rg": rg,
+                   "sum": _brief(x.get("why") or "", 90), "b": _cio_body(x), "p": ""}
     _pdt = (x.get("product") or "").replace(" + ", "/")
-    return (f'<a class="lead-row" data-rg="{esc(rg.split("·")[0].strip())}" href="lead.html?c={esc(code)}">'
-            f'<span class="lr-g">高</span>'
+    return (f'<a class="lead-row" data-rg="{esc(rg.split("·")[0].strip())}" data-ind="{esc(_ind)}" href="lead.html?c={esc(code)}">'
+            f'<span class="lr-g">{_g}</span>'
             f'<span class="lr-nm">{esc(nm)}</span>'
-            f'<span class="lr-code">{esc(sec or "活动名录")}</span>'
+            f'<span class="lr-code">{esc(sec or "签到名单")}</span>'
             f'<span class="lr-base">📍 {esc(_loc)}</span>'
             f'<span class="lr-sum">{esc(_brief(x.get("why") or "", 80))}</span>'
-            f'<span class="lr-rg">🗂️ {esc(_pdt)}</span>'
+            f'<span class="lr-rg">🏭 {esc(_ind)}</span>'
             f'<span class="lr-go">详情 →</span></a>')
 
-_cio_a = _cio_load()
-_cio_rows = "".join(_cio_row(x) for x in _cio_a)
-_cio_rows_html = _cio_rows or '<div class="empty">无</div>'
-_cio_sec = ('<div class="sec" id="ciosec"><div class="sec-h">🤝 活动名录 · 浙江 CIO 百人会（A 级 '
-            + str(len(_cio_a)) + ' 家，主办方可代约）'
-            + ' <a href="cio.html" style="float:right;font-size:12px;font-weight:400;color:#00B5E2;text-decoration:none">全部名录 ↗</a></div>'
-            + _cio_rows_html + '</div>')
-if _cio_a:
-    log(f"活动名录并入商机：A 级 {len(_cio_a)} 家")
+# ===== 活动签到名单：全部并入主清单，不再单列名录分区 =====
+_cio_all = _cio_load()
+_cio_a = [x for x in _cio_all if (x.get("level") or "") == "A"]
+_cio_b = [x for x in _cio_all if (x.get("level") or "") == "B"]
+_cio_c = [x for x in _cio_all if (x.get("level") or "") == "C"]
+_cio_rows_a = "".join(_cio_row(x) for x in _cio_a)
+_cio_rows_b = "".join(_cio_row(x) for x in _cio_b)
+_cio_rows_c = "".join(_cio_row(x) for x in _cio_c)
+if _cio_all:
+    log(f"活动签到名单并入主清单：{len(_cio_all)} 家（A {len(_cio_a)}/B {len(_cio_b)}/C {len(_cio_c)}）")
+
+# ===== CPG 快消：并入主清单，按分级落位，不再单列分区 =====
+_cpg_all, _ = _cpg_load()
+_cpg_hot = [x for x in _cpg_all if x["grade"] == "高"]
+_cpg_mid = [x for x in _cpg_all if x["grade"] == "中"]
+_cpg_obs = [x for x in _cpg_all if x["grade"] == "观察"]
+_cpg_rows_hot = "".join(_cpg_row(x) for x in _cpg_hot)
+_cpg_rows_mid = "".join(_cpg_row(x) for x in _cpg_mid)
+_cpg_rows_obs = "".join(_cpg_row(x) for x in _cpg_obs)
 
 n_window=len([f for f in new_findings if f.get("phase")=="window"])
 # PLEX 区域筛选条
@@ -3153,25 +3404,51 @@ for f in new_findings:
     if not r or r in ("待核", "未确认", "区域未标注", "待补", "其他"): continue
     if r not in _plex_rg: _plex_rg.append(r)
 _plex_chips='<button class="rg-chip active" data-rg="全部">全部</button>'+"".join(f'<button class="rg-chip" data-rg="{esc(r)}">{esc(r)}</button>' for r in _plex_rg)
+
+# 行业筛选标签：按入库企业实际分布统计，固定的高频类目优先
+_ind_cnt={}
+def _bump(tag):
+    _ind_cnt[tag]=_ind_cnt.get(tag,0)+1
+for _f in new_findings:
+    _bump(industry_tag(_f.get("name") or "", _f.get("title") or "", _f.get("sec") or ""))
+for _x in _cio_all:
+    _bump(industry_tag(_x.get("co") or "", "", _x.get("code") or ""))
+for _x in _cpg_all:
+    _bump("CPG 快消")
+_FIRST=["汽车零部件","CPG 快消","装备/机械","电子/半导体","材料/化工","制药/医疗","电池/储能","轮胎","汽车整车","消费品牌/纺织"]
+_ind_order=[k for k in _FIRST if _ind_cnt.get(k)]
+_ind_order+=[k for k,_v in sorted(_ind_cnt.items(), key=lambda kv:(-kv[1], kv[0])) if k not in _ind_order and k!="其他"]
+if _ind_cnt.get("其他"): _ind_order.append("其他")
+_ind_chips='<button class="rg-chip active" data-ind="全部">全部</button>'+"".join(
+    f'<button class="rg-chip" data-ind="{esc(k)}">{esc(k)} ({_ind_cnt[k]})</button>' for k in _ind_order)
+
 _plex_filter_js="""
-<style>.rg-chip{cursor:pointer;border:1px solid #c8d4e0;background:#fff;color:#33475b;border-radius:14px;padding:4px 12px;font-size:12px;margin:0 6px 6px 0}.rg-chip.active{background:#003DA5;color:#fff;border-color:#003DA5}.rg-bar{position:sticky;top:0;background:#fff;padding:8px 0;z-index:9;border-bottom:1px solid #eef2f7}.srch{width:100%;box-sizing:border-box;border:1px solid #c8d4e0;border-radius:8px;padding:7px 11px;font-size:12.5px;color:#33475b;margin:2px 0 8px 0;outline:none}.srch:focus{border-color:#003DA5;box-shadow:0 0 0 3px rgba(0,61,165,.08)}.exp-all{margin:0 0 8px 0;border:1px solid #c8d4e0;background:#fff;color:#003DA5;border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer}.srch-empty{display:none;padding:10px;font-size:12px;color:#8494a4;text-align:center}</style>
+<style>.rg-chip{cursor:pointer;border:1px solid #c8d4e0;background:#fff;color:#33475b;border-radius:14px;padding:4px 12px;font-size:12px;margin:0 6px 6px 0}.rg-chip.active{background:#003DA5;color:#fff;border-color:#003DA5}.rg-bar{position:sticky;top:0;background:#fff;padding:8px 0;z-index:9;border-bottom:1px solid #eef2f7}.srch{width:100%;box-sizing:border-box;border:1px solid #c8d4e0;border-radius:8px;padding:7px 11px;font-size:12.5px;color:#33475b;margin:2px 0 8px 0;outline:none}.srch:focus{border-color:#003DA5;box-shadow:0 0 0 3px rgba(0,61,165,.08)}.exp-all{margin:0 0 8px 0;border:1px solid #c8d4e0;background:#fff;color:#003DA5;border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer}.srch-empty{display:none;padding:10px;font-size:12px;color:#8494a4;text-align:center}.rg-lab{font-size:11.5px;color:#8494a4;margin:0 0 4px 2px}</style>
 <script>
-(function(){var bar=document.getElementById('rgbar');if(!bar)return;
-var inp=bar.querySelector('.srch'), rg='全部';
-function apply(){
- var q=(inp&&inp.value||'').trim().toLowerCase(), n=0;
- document.querySelectorAll('.lead-row[data-rg]').forEach(function(el){
-   var okr=(rg==='全部'||el.getAttribute('data-rg')===rg);
-   var oks=!q||(el.textContent||'').toLowerCase().indexOf(q)>=0;
-   if(okr&&oks) n++;
-   el.style.display=(okr&&oks)?'':'none';});
- var em=bar.parentNode.querySelector('.srch-empty');
- if(em){ em.style.display=(q&&n===0)?'block':'none'; }
-}
-bar.querySelectorAll('.rg-chip').forEach(function(c){c.onclick=function(){
- bar.querySelectorAll('.rg-chip').forEach(function(x){x.classList.remove('active')});c.classList.add('active');
- rg=c.getAttribute('data-rg'); apply();};});
-if(inp){ inp.oninput=apply; }
+(function(){
+ var rb=document.getElementById('rgbar'), ib=document.getElementById('indbar'), sp=document.getElementById('pdsearch');
+ var rg='全部', ind='全部';
+ function apply(){
+   var q=(sp&&sp.value||'').trim().toLowerCase(), n=0;
+   document.querySelectorAll('.lead-row').forEach(function(el){
+     var okr=(rg==='全部'||el.getAttribute('data-rg')===rg);
+     var oki=(ind==='全部'||el.getAttribute('data-ind')===ind);
+     var oks=!q||(el.textContent||'').toLowerCase().indexOf(q)>=0;
+     var show=okr&&oki&&oks;
+     if(show) n++;
+     el.style.display=show?'':'none';});
+   var em=document.querySelector('.srch-empty');
+   if(em){ em.style.display=(n===0)?'block':'none'; }
+ }
+ function bind(bar, attr, set){
+   if(!bar) return;
+   bar.querySelectorAll('.rg-chip').forEach(function(c){c.onclick=function(){
+     bar.querySelectorAll('.rg-chip').forEach(function(x){x.classList.remove('active')});
+     c.classList.add('active'); set(c.getAttribute(attr)); apply();};});
+ }
+ bind(rb,'data-rg',function(v){rg=v;});
+ bind(ib,'data-ind',function(v){ind=v;});
+ if(sp){ sp.oninput=apply; }
 })();
 </script>"""
 
@@ -3318,36 +3595,27 @@ def _ai_archive():
             '<th style="text-align:left">判断</th><th style="text-align:left">决策人</th><th style="text-align:left">邮箱</th></tr>'
             + "".join(rows) + '</table>')
 ai_archive_html=_ai_archive()
-try:                                    # 活动名录（人工导入，主办方可代约）
-    _cj = json.loads((DATA / "cio_data.json").read_text(encoding="utf-8"))
-    _cio_cnt, _cio_an = len(_cj["rows"]), _cj["stats"]["A"]
-except Exception:
-    _cio_cnt = _cio_an = 0
-_cio_entry = (('<div style="margin:-4px 0 14px"><a href="cio.html" style="display:inline-block;background:#fff;'
-               'border:1px solid #003DA5;color:#003DA5;border-radius:8px;padding:7px 14px;font-size:12.5px;'
-               'font-weight:700;text-decoration:none">🤝 浙江 CIO 百人会参会名录 · ' + str(_cio_cnt) + ' 家'
-               '（A 级 ' + str(_cio_an) + ' 家已并入商机）→</a></div>') if _cio_cnt else '')
+_ALL_CNT = len(new_findings) + len(_cio_all) + len(_cpg_all)
 plex_body=f"""
 <div class="top"><h1><img class="hdrlogo" src="logo-plex.png" alt=""> PLEX 每日商机 · 今天该干什么</h1></div>
 <div class="kpis">
   <div class="kpi"><div class="n">{NOW}</div><div class="l">上次更新</div></div>
-  <div class="kpi"><div class="n">{len(new_findings)}</div><div class="l">近12月线索</div></div>
+  <div class="kpi"><div class="n">{_ALL_CNT}</div><div class="l">线索总数</div></div>
   <div class="kpi"><div class="n">{n_window}</div><div class="l">🟢 正好选型窗口</div></div>
   <div class="kpi"><div class="n">{manual_total}</div><div class="l">待手动跟进</div></div>
 </div>
-{_cio_entry}
-<div class="rg-bar" id="rgbar">📍 按总部区域筛选：{_plex_chips}<input class="srch" type="search" placeholder="🔍 搜公司名 / 股票代码 / 行业（如 均普、600699）" autocomplete="off"></div>
-<div class="srch-empty">没有匹配的线索 —— 用下面的「即查模式」查这家公司</div>
-{_cio_sec}
+<div class="rg-bar" id="indbar"><div class="rg-lab">🏭 按行业筛选（不选＝全部）</div>{_ind_chips}</div>
+<div class="rg-bar" id="rgbar"><div class="rg-lab">📍 按总部区域筛选</div>{_plex_chips}<input class="srch" id="pdsearch" type="search" placeholder="🔍 搜公司名 / 股票代码 / 行业（如 均普、600699、涪陵榨菜）" autocomplete="off"></div>
+<div class="srch-empty">没有匹配的线索 —— 换个行业/区域，或用下面的「即查模式」查这家公司</div>
 {qk_panel("PLEX",
    "有海外建厂/新基地/并购扩张的上市制造企业；多工厂要统一制造运营标准",
    ["新厂投产时间表定了吗？老厂与新厂是不是一套标准？",
     "多工厂的排产与制造执行口径统一了吗？",
     "这次扩产是照搬老厂方案，还是重新选型？"],
    "PLEX 在汽车零部件与离散制造有大量多工厂落地；本页按公告后 1-9 个月选型窗口排序。",
-   PRODUCT_WHO_ROLE["PLEX"][0])}{cards_win or '<div class="empty">今日无窗口期命中</div>'}</div>
-<div class="sec"><div class="sec-h">🟡 中优先 · 刚公告（≤1个月，先观察）</div>{cards_fresh or '<div class="empty">无</div>'}</div>
-<div class="sec"><div class="sec-h">🗄 低优先 · 超9个月（可能已选型，存量观察）</div>{cards_old or '<div class="empty">无</div>'}</div>
+   PRODUCT_WHO_ROLE["PLEX"][0])}{cards_win}{_cpg_rows_hot}{_cio_rows_a or '<div class="empty">今日无窗口期命中</div>'}</div>
+<div class="sec"><div class="sec-h">🟡 中优先 · 刚公告 / 备选对接</div>{cards_fresh}{_cpg_rows_mid}{_cio_rows_b or '<div class="empty">无</div>'}</div>
+<div class="sec"><div class="sec-h">🗄 低优先 · 观察池（无新增产能信号 / 存量观察）</div>{cards_old}{_cpg_rows_obs}{_cio_rows_c or '<div class="empty">无</div>'}</div>
 {_plex_filter_js}
 
 
@@ -3952,6 +4220,8 @@ notify()
 # ============================================================
 # 7. 写日志
 # ============================================================
+_save_contacts_if_dirty()
+_ai_dead_save()
 log_path = LOGS / f"run_{datetime.date.today().strftime('%Y%m%d')}.log"
 log_path.write_text("\n".join(log_lines), encoding="utf-8")
 _ci_push_data()
