@@ -3220,10 +3220,11 @@ def card_for(f):
     _msig = _full
     if f.get("src") == "tesla":
         _fa = _load_chain_facts().get(nm) or {}
-        if _fa.get("base") and _fa.get("stage"):
-            _msig = f"贵司在{_fa['base']}的基地布局——{_fa['stage']}"
-        elif _fa.get("base"):
-            _msig = f"贵司在{_fa['base']}的海外基地布局"
+        _mb = (_fa.get("base") or "").replace("；", "、").replace(";", "、")
+        if _mb and _fa.get("stage"):
+            _msig = f"贵司在{_mb}的基地布局——{_fa['stage']}"
+        elif _mb:
+            _msig = f"贵司在{_mb}的海外基地布局"
         else:
             _msig = ""
     LEADS[code] = {"n": nm, "s": f["sec"] or "", "g": g, "loc": loc, "rg": _rfull,
@@ -3779,6 +3780,10 @@ _META = ("未披露", "未提供", "未给出", "未载明", "未说明", "未�
          "未核验", "用户提供", "触发", "不涉及", "材料称", "材料另称", "无法确认", "未见", "不确定", "待核实")
 _NEG = ("反补贴", "反倾销", "调查", "处罚", "警示", "诉讼", "仲裁", "终止", "减持", "质押", "冻结", "亏损", "预亏",
         "闲置", "退市", "问询", "*ST", "ST ")
+_SIGKW = ("投资", "建设", "新建", "在建", "建成", "扩建", "筹建", "基地", "工厂", "厂房", "产线", "生产线", "产能",
+          "投产", "试产", "扩产", "增资", "设立", "注册", "募集", "募投", "并购", "收购", "技改", "改造", "智能工厂",
+          "智能化", "数字化", "研发", "数据", "平台", "设备", "海外", "出海", "泰国", "越南", "墨西哥", "匈牙利",
+          "波兰", "美国", "德国", "印尼", "马来", "摩洛哥", "埃及", "新加坡", "印度", "塞尔维亚", "西班牙")
 
 
 def _mail_sig(t):
@@ -3813,6 +3818,8 @@ def _sigline(sig, industry="", pk="PLEX"):
     t = re.split(r"[，,]?正是|，可作|（可作|可作为", t)[0]
     s = _mbrief(_mail_sig(t), 105)
     if not s:
+        return fb
+    if "公告" in s and not any(k in s for k in _SIGKW):
         return fb
     if s.startswith("关于"):
         return "注意到贵司" + s + ("" if s.endswith("…") else "。")
