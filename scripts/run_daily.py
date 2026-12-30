@@ -1593,8 +1593,7 @@ def contact_links(code, nm, ask=None, role="", why="", grade=""):
     if not rows: return ""
     return ('<div style="margin-top:6px;background:#f6fbff;border:1px solid #d6e7f7;border-radius:8px;padding:8px 10px;font-size:12px;color:#33475b;line-height:1.75">'
             '<b style="color:#0b6bcb">☎ 今天就能联系（公开信息·董秘办口径，不是海外厂长本人）</b><br>'
-            + "<br>".join(rows) +
-            '<div style="font-size:11.5px;color:#7a8b9b;margin-top:3px">开场只说一句：“我在整理贵司海外/新基地的制造系统方案，想确认该找制造还是信息中心，麻烦转一下。”——不要一上来讲产品。</div></div>')
+            + "<br>".join(rows) + '</div>')
 
 
 # 公司级真查档案（AI 逐家上网查证后写入；未入档的走产品级通用判断）
@@ -2061,8 +2060,7 @@ def _tel_html(ds, escfn=None):
                     + ' <a class="ev" style="color:#0b6bcb" href="' + esc(x.get("src","")) + '" target="_blank">🔗 出处</a></div>')
     return ('<div style="margin-top:4px;background:#fffdf5;border:1px solid #f0e0b6;border-radius:8px;padding:7px 10px">'
             '<div style="font-size:12px;font-weight:700;color:#8a6b1f">📞 电话直拨（比发邮件有效）</div>'
-            + "".join(rows) +
-            '<div style="font-size:11.5px;color:#5a6b7b;margin-top:3px">开场只说一句：“我在整理贵司新基地/扩产的制造系统方案，想确认该找制造还是信息中心，麻烦转一下。”——不要一上来讲产品。</div></div>')
+            + "".join(rows) + '</div>')
 
 def _cta_label(ds):
     t = ds.get("tier")
