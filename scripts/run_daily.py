@@ -1192,7 +1192,7 @@ def render_product(p):
                      f'<div style="margin-top:8px"><a class="btn btn-link" href="{h["url"]}" target="_blank">📄 看公告原文</a></div>')
             LEADS.setdefault(_lk, {"n": nm, "s": code, "g": g, "loc": _loc or "—",
                                    "rg": reg, "sum": _brief(judge, 90), "b": _body, "p": h["url"],
-                                   "pk": p["key"]})
+                                   "pk": p["key"], "src": "prod", "sig": (h.get("title") or judge), "hk": "", "ind": _ind_tag})
             cards+=(f'<a class="lead lead-row" data-rg="{esc(rg)}" data-ind="{esc(_ind_tag)}" href="lead.html?c={esc(_lk)}">'
               f'<span class="lr-g">{g}</span><span class="lr-nm">{esc(nm)}</span>'
               f'<span class="lr-code">{esc(code)}</span>'
@@ -1599,7 +1599,7 @@ def contact_links(code, nm, ask=None, role="", why="", grade=""):
 # 公司级真查档案（AI 逐家上网查证后写入；未入档的走产品级通用判断）
 # 字段: role=该找谁 why=为什么是他 chief=已具名查到的对接人/部门 + 证据
 PRODUCT_DOSSIERS={
- "600298":{"role":"信息中心（韩陈）+ 集团装备部（王秀峰部长）",
+ "600298":{"role":"信息中心（韩陈）+ 集团装备部（王秀峰部长）","chief_name":"王秀峰",
    "why":"安琪是流程行业多基地（德宏/普洱/崇左/济宁/赤峰/可克达拉），已拿两化融合贯标+国家级智能制造场景，MES不空白；FTPC 切的是多基地标准统一，找信息中心而非车间",
    "chief":"已查证：装备部部长王秀峰主谈2026技改（AI+自动化升级）；信息中心高工韩陈负责5G工业互联网标识项目。董秘留言请转信息中心/装备部。",
    "email":{"to":"wangxiufeng@angelyeast.com","alt":"wang.xiufeng@ / wangxf@angelyeast.com","note":"官网域名angelyeast.com；按A股制造业惯例推断，首封先测退信"}},
@@ -3217,8 +3217,19 @@ def card_for(f):
              f'{contact_links(code,nm)}'
              f'<details><summary>证据</summary><div class="ev"><a href="{esc(f["url"])}" target="_blank">{_evlab}</a></div></details>'
              f'<div style="margin-top:8px"><button class="btn fu-btn" data-fu="{esc(nm)}">📌 标记今天跟进</button></div>')
+    _msig = _full
+    if f.get("src") == "tesla":
+        _fa = _load_chain_facts().get(nm) or {}
+        if _fa.get("base") and _fa.get("stage"):
+            _msig = f"贵司在{_fa['base']}的基地布局——{_fa['stage']}"
+        elif _fa.get("base"):
+            _msig = f"贵司在{_fa['base']}的海外基地布局"
+        else:
+            _msig = ""
     LEADS[code] = {"n": nm, "s": f["sec"] or "", "g": g, "loc": loc, "rg": _rfull,
-                   "sum": _full, "b": _body, "p": f.get("url") or ""}
+                   "sum": _full, "b": _body, "p": f.get("url") or "",
+                   "src": ("chain" if f.get("src") == "tesla" else "plex"), "pk": "PLEX",
+                   "sig": _msig, "hk": hook, "ind": industry_tag(nm, f.get("title") or "", code)}
     _ind=industry_tag(nm, f.get("title") or "", code)
     return (f'<a class="lead-row" data-rg="{esc(rg)}" data-ind="{esc(_ind)}" href="lead.html?c={esc(code)}">'
             f'<span class="lr-g">{g}</span>'
@@ -3345,7 +3356,8 @@ def _cpg_row(x):
     g = "高" if x["grade"] == "高" else "中"
     LEADS[code] = {"n": nm, "s": sec, "g": g, "loc": rg, "rg": rg,
                    "sum": _brief(x["why"], 90), "b": _cpg_body(x),
-                   "p": x.get("url") or "ftpc.html", "pk": "FTPC"}
+                   "p": x.get("url") or "ftpc.html", "pk": "FTPC", "src": "cpg",
+                   "sig": x.get("signal") or "", "hk": x.get("hook") or "", "ind": "CPG 快消"}
     return (f'<a class="lead-row" data-rg="{esc(rg.split("·")[0].strip())}" data-ind="CPG 快消" href="lead.html?c={esc(code)}">'
             f'<span class="lr-g">{g}</span><span class="lr-nm">{esc(nm)}</span>'
             f'<span class="lr-code">{esc(sec or "未上市")}</span>'
@@ -3421,7 +3433,10 @@ def _cio_row(x):
     _g = {"A": "高", "B": "中", "C": "低"}.get(x.get("level") or "", "中")
     _ind = industry_tag(nm, "", sec)
     LEADS[code] = {"n": nm, "s": sec, "g": _g, "loc": _loc, "rg": rg,
-                   "sum": _brief(x.get("why") or "", 90), "b": _cio_body(x), "p": ""}
+                   "sum": _brief(x.get("why") or "", 90), "b": _cio_body(x), "p": "",
+                   "src": "cio", "pk": x.get("product") or "", "sig": x.get("why") or "",
+                   "hk": x.get("hook") or "", "ind": _ind, "cn": x.get("name") or "",
+                   "ct": x.get("title") or "", "cm": x.get("mail") or "", "ctel": x.get("tel") or ""}
     _pdt = (x.get("product") or "").replace(" + ", "/")
     return (f'<a class="lead-row" data-rg="{esc(rg.split("·")[0].strip())}" data-ind="{esc(_ind)}" href="lead.html?c={esc(code)}">'
             f'<span class="lr-g">{_g}</span>'
@@ -3680,7 +3695,341 @@ plex_body=f"""
 """
 (ROOT/"dashboard.html").write_text(shell("PLEX 每日商机","PLEX",plex_body),encoding="utf-8")
 
+# -*- coding: utf-8 -*-
+"""一键生成邮件草稿：按线索类型(董秘转介 / 名单内本人 / 具名高管)生成不同口吻的邮件。"""
+import re, json
+
+_PMAIL = {
+ "PLEX": dict(prod="PLEX 云原生 MES",
+   topic="海外新厂与多基地的制造系统（MES）",
+   dept="制造/信息化",
+   ask="新厂的 MES 是沿用国内老厂那一套，还是当地重新选？",
+   val="订阅制、几周上线、当地不用养 IT 运维，新厂直接复用老厂的制造标准与批次追溯",
+   vs="订阅制云 MES，几周上线，新厂直接复用老厂制造标准",
+   fb="贵司这几年多基地布局，这类企业的线边批次追溯和集团制造标准统一，通常是最费劲的地方。"),
+ "FTPC": dict(prod="FTPC 企业级 MES/MOM",
+   topic="多基地 MES/MOM 标准统一",
+   dept="制造/信息化",
+   ask="多基地的 MES/MOM 现在是各厂一套，还是集团一套标准？",
+   val="多工厂统一建模、集团标准下发到各基地，跨厂排产、批次追溯和质量口径能拉到一条线上",
+   vs="多工厂 MES/MOM，一套标准下发到各基地",
+   fb="贵司这几年多基地布局，这类企业的集团标准下发和跨厂追溯口径统一，通常是最费劲的地方。"),
+ "TWX": dict(prod="ThingWorx 工业物联网平台",
+   topic="设备联网、OEE 与预测性维护",
+   dept="设备/信息化",
+   ask="各厂的设备数据和 OEE 现在是怎么采、怎么用的？",
+   val="设备联网、OEE、质量分析与预测性维护，能直接接现有 PLC/SCADA 的数据",
+   vs="设备联网与 OEE，直接接现有 PLC/SCADA 数据",
+   fb="贵司这类多厂布局的制造企业，设备联网和 OEE 口径不统一，通常是最费劲的地方。"),
+ "WIND": dict(prod="Windchill PLM",
+   topic="多研发点的 BOM 与工程变更管理",
+   dept="研发/信息化",
+   ask="多研发点的 BOM 和工程变更，现在是一套系统还是各管各的？",
+   val="BOM、工程变更和多研发协同放在一个数据源上，设计改一次，各厂同步一次",
+   vs="PLM 管 BOM、工程变更与多研发协同",
+   fb="贵司这类多研发点、多产品的企业，BOM 和工程变更各管一套，通常是最费劲的地方。"),
+ "DMX": dict(prod="FactoryTalk DataMosaix",
+   topic="跨厂数据的统一分析",
+   dept="数字化/信息化",
+   ask="跨厂的数据现在还要人工汇总报表，还是已经有平台在跑？",
+   val="把 OT/IT 数据放到一个上下文里，工艺工程师自己就能做跨站点分析，不用等 IT 抽数",
+   vs="工业数据平台，工艺工程师自己就能做跨站点分析",
+   fb="贵司这类多厂布局的企业，跨厂数据口径对不齐、取数靠人工，通常是最费劲的地方。"),
+}
+
+
+def _pk_list(pk):
+    t = (pk or "").upper()
+    for a, b in (("THINGWORX", "TWX"), ("WINDCHILL", "WIND"), ("DATAMOSAIX", "DMX")):
+        t = t.replace(a, b)
+    out = []
+    for x in re.split(r"[+/,、&·\s]+", t):
+        x = x.strip()
+        if x in _PMAIL and x not in out:
+            out.append(x)
+    return out or ["PLEX"]
+
+
+def _q_clean(q):
+    """把草稿里的一句话钩子洗成可直接进邮件的问句（去掉内部批注、引号、尾巴标点）"""
+    q = re.sub(r"[\s\n]+", " ", (q or "")).strip()
+    q = q.strip("“”\"'「」 ")
+    q = re.sub(r"^（[^）]{0,16}）\s*", "", q)
+    q = re.sub(r"^问[：:]\s*", "", q)
+    q = q.rstrip("？?。；;，, ")
+    if q in ("—", "-", ""):
+        return ""
+    return q
+
+
+def _mbrief(t, n):
+    t = re.sub(r"\s+", " ", (t or "")).strip()
+    if t.startswith("关注到"):
+        t = t[3:].lstrip("：: ")
+    if len(t) <= n:
+        return t.rstrip("，、；。 ")
+    cut = t[:n]
+    k = max(cut.rfind("。"), cut.rfind("；"), cut.rfind("，"), cut.rfind("、"))
+    if k >= int(n * 0.5):
+        cut = cut[:k]
+    return cut.rstrip("，、；。 ") + "…"
+
+
+_META = ("未披露", "未提供", "未给出", "未载明", "未说明", "未提及", "未查到", "不能据此", "尚未核实", "需深挖",
+         "未核验", "用户提供", "触发", "不涉及", "材料称", "材料另称", "无法确认", "未见", "不确定", "待核实")
+_NEG = ("反补贴", "反倾销", "调查", "处罚", "警示", "诉讼", "仲裁", "终止", "减持", "质押", "冻结", "亏损", "预亏",
+        "闲置", "退市", "问询", "*ST", "ST ")
+
+
+def _mail_sig(t):
+    """把 AI 调研笔记/公告摘录洗成邮件里能直接说出口的一句事实"""
+    t = re.sub(r"\s+", " ", t or "").strip()
+    t = re.sub(r"材料[\[【]?\d*[\]】]?", "", t)
+    t = re.sub(r"公告[\[【](\d+)[\]】]", "公告", t)
+    sents = [x.strip() for x in re.split(r"(?<=[。；！？])", t) if x.strip()]
+    keep = [x for x in sents if not any(w in x for w in _META)]
+    out = "".join(keep).strip("。； ")
+    out = re.sub(r"《[^》]{14,}》", "相关公告", out)
+    out = re.sub(r"（(?:公告)?编号[：:][^）]*）", "", out)
+    out = re.sub(r"[，,]?截至公告披露日[，,]?", "", out)
+    out = re.sub(r"^相关公告(披露|称)[，,]?", "", out)
+    out = re.sub(r"^[，,、；;]|（\s*）", "", out)
+    if out.endswith("公告") and "关于" in out:
+        k = out.find("关于")
+        if 0 < k <= 26:
+            out = out[k:]
+    return out.strip("，,；;。 ")
+
+
+def _sigline(sig, industry="", pk="PLEX"):
+    """把信号洗成邮件里能直接说出口的一句话；观察池/无新公告/负面公告的用兜底句"""
+    t = re.sub(r"[\s\n]+", " ", (sig or "")).strip().rstrip("。 ")
+    fb = _PMAIL[_pk_list(pk)[0]]["fb"]
+    if (not t) or ("近期无新建" in t) or ("观察" in t and "窗口" in t) or ("尚未核实" in t):
+        return fb
+    if any(w in t for w in _NEG):
+        return fb
+    t = re.sub(r"（[^）]*(档案|核实|推测|推断|内部|本项目)[^）]*）", "", t)
+    t = re.split(r"[，,]?正是|，可作|（可作|可作为", t)[0]
+    s = _mbrief(_mail_sig(t), 105)
+    if not s:
+        return fb
+    if s.startswith("关于"):
+        return "注意到贵司" + s + ("" if s.endswith("…") else "。")
+    return "关注到：" + s + ("" if s.endswith("…") else "。")
+
+
+def _cio_insight(why):
+    t = re.sub(r"（[^）]*）", "", why or "").strip()
+    if ("尚未核实" in t) or ("先建联" in t) or ("行业对口" in t):
+        seg = re.sub(r"^行业对口[：:]\s*", "", t).split("。")[0].strip("，, ")
+        return f"主办方推荐说，贵司在{seg}这块，值得先认识一下。"
+    t = re.split(r"正是|，可作|（可作|可作为", t)[0].strip("，,；;。 ")
+    return ("关注到：" + _mbrief(t, 95) + "。") if t else ""
+
+
+def _hon(name, title):
+    n = (name or "").strip()
+    t = (title or "").strip()
+    if not n:
+        return ""
+    if t in ("董事会秘书", "董秘"):
+        t = "董秘"
+    return (n + " " + t).strip() if t else n
+
+
+def mk_ref(nm, cc, sig, pk, industry=""):
+    """给董秘/证代的转介邮件"""
+    sec = (cc.get("secretary") or "").strip()
+    pres = (cc.get("sec_present") or "").replace("，", ",").split(",")[0].strip()
+    mail = (cc.get("email") or "").split(",")[0].strip()
+    tel = (cc.get("tel") or "").split(",")[0].strip()
+    if not mail:
+        return None
+    p = _PMAIL[_pk_list(pk)[0]]
+    hon = (sec + " 董秘") if sec else ((pres + " 证券事务代表") if pres else (nm + " 董秘办"))
+    sigtxt = _sigline(sig, industry, pk)
+    subj = f"【请转{p['dept']}负责人】{_short_co(nm)}：{p['topic']}，想约 15 分钟 — {{CO}}"
+    body = (f"{hon}，您好：\n\n"
+            f"我是{{CO}}的售前顾问{{ME}}。冒昧按贵司公开披露的邮箱来信，是想请您帮个小忙——把这封邮件转给贵司负责{p['dept']}的同事。我不是向您推销，只是没找到更合适的入口。\n\n"
+            f"{sigtxt}\n\n"
+            f"我们做的是 {p['prod']}：{p['val']}。想请贵司对口的同事给 15 分钟，只请教一个问题：{p['ask']}\n\n"
+            f"为省您时间，下面这段可以直接转给他，不用改写：\n"
+            f"————————————\n"
+            f"【{p['dept']}负责人】{{CO}} {p['prod']}：{p['vs']}。想约 15 分钟交流贵司{p['topic']}。联系人：{{ME}}，{{CONTACT}}\n"
+            f"————————————\n\n"
+            f"如果该找的不是这个部门，麻烦回我一句该找谁，我直接联系，不再麻烦您。谢谢您的时间。\n\n"
+            f"顺祝商祺\n{{SIG}}")
+    tip = "对方是董秘/证券事务代表：这封信只求转介、不讲产品细节。发出 3 天没回音" + (
+        f"，可打 {tel} 说“上周给董秘办发过一封关于{nm}{p['topic']}的邮件”，请对方帮忙查收或再转一次。" if tel
+        else "，用公开电话跟一次。")
+    return dict(to=mail, subj=subj, body=body, kind="ref", label="董秘/证代 · 公开披露邮箱（转介）", tip=tip, warn="")
+
+
+def _short_co(nm):
+    s = re.sub(r"(集团股份有限公司|股份有限公司|有限责任公司|集团有限公司|有限公司|公司)$", "", (nm or "").strip())
+    return s or (nm or "")
+
+
+def mk_cio(nm, name, title, mail, why, hook, pk, tel):
+    """给活动名单里本人的直发邮件（对方就是 IT/信息化负责人）"""
+    if not mail:
+        return None
+    keys = _pk_list(pk)
+    p = _PMAIL[keys[0]]
+    ask = _q_clean(hook) or _q_clean(p["ask"])
+    hon = _hon(name, title) or "您好"
+    sc = _short_co(nm)
+    generic = ((pk or "").strip() in ("—", "-", "")) or ("不适用" in (why or "")) or ("非制造" in (why or ""))
+    if generic:
+        subj = f"【浙江 CIO 百人会引荐】{sc}：想约 15 分钟认识一下 — {{CO}}"
+        body = (f"{hon}，您好：\n\n"
+                f"我是{{CO}}的售前顾问{{ME}}。11 月浙江 CIO 百人会上，主办方给了我们贵司参会联系人的名单，也答应帮我们引荐——冒昧按名单上的邮箱联系您。\n\n"
+                f"想约您 15 分钟认识一下，听听贵司今年在信息化、数字化上的重点，看有没有能对得上的地方。我们做制造企业的制造执行、设备互联与研发数据管理，如果暂时用不上，也欢迎回我一句。\n\n"
+                f"时间您定，回我一个方便的时段就行。谢谢！\n\n"
+                f"顺祝工作顺利\n{{SIG}}")
+        tip = "这家不在当前产品的对口画像里：这封信只当认识人、听方向，不推产品。发出 2–3 天没回音" + (
+            f"，可按 {tel} 跟一次。" if tel else "，可找主办方帮着催一次。")
+        return dict(to=mail, subj=subj, body=body, kind="cio", label="名单本人 · 直发（认识一下）", tip=tip,
+                    warn="这家 AI 判断与当前产品不对口，邮件以建立联系为主，不推产品。")
+    subj = f"【浙江 CIO 百人会引荐】{sc}：{p['topic']}，想约 15 分钟 — {{CO}}"
+    ins = _cio_insight(why)
+    body = (f"{hon}，您好：\n\n"
+            f"我是{{CO}}的售前顾问{{ME}}。11 月浙江 CIO 百人会上，主办方给了我们贵司参会联系人的名单，也答应帮我们引荐——冒昧按名单上的邮箱联系您。\n\n"
+            f"{ins}\n\n"
+            f"想约您 15 分钟（电话或线上都行），就问一个问题：{ask}？\n\n"
+            f"我们做的是 {p['prod']}：{p['val']}。如果贵司已经在用、或暂时不急，也欢迎回我一句；如果这块不归您管，麻烦您指一下对口的同事。\n\n"
+            f"时间您定，回我一个方便的时段就行。谢谢！\n\n"
+            f"顺祝工作顺利\n{{SIG}}")
+    tip = "对方是名单里的 IT / 信息化负责人本人：直接约 15 分钟、只提一个问题，别附方案。发出 2–3 天没回音" + (
+        f"，可按 {tel} 跟进一次。" if tel else "，可找主办方帮着催一次。")
+    return dict(to=mail, subj=subj, body=body, kind="cio", label="名单本人 · 直发（已认识）", tip=tip, warn="")
+
+
+def mk_cold(nm, person, mail, sig, pk, industry="", note="", demand=""):
+    """给具名高管/主任的直发邮件（邮箱多为按域名推断，注意退信）"""
+    if not mail:
+        return None
+    p = _PMAIL[_pk_list(pk)[0]]
+    sigtxt = _sigline(sig, industry, pk)
+    subj = f"{_short_co(nm)}：{p['topic']}，想请教 15 分钟 — {{CO}}"
+    greet = (f"{person}，您好：" if person else "您好：")
+    body = (f"{greet}\n\n"
+            f"我是{{CO}}的售前顾问{{ME}}。冒昧来信。\n\n"
+            f"{sigtxt}\n\n"
+            f"我们做的是 {p['prod']}：{p['val']}。想约您 15 分钟，只请教一个问题：{p['ask']}\n\n"
+            f"如果这块不归您管，麻烦您转给对口的同事，感谢。\n\n"
+            f"顺祝商祺\n{{SIG}}")
+    warn = ("此邮箱是按官网域名 + 姓名推断的，不是公开披露的地址，首次发送注意退信" + ("；" + note if note else "")) if note else ""
+    if demand == "否":
+        warn = ("AI 判断这家当前需求为「否」，不建议现在发；" + warn) if warn else "AI 判断这家当前需求为「否」，不建议现在发。"
+    tip = "这是发给具名高管的直发信：短、只问一个问题。对方是董事长/总裁时，更多是请他往下转——他回不回，都不影响你同时走董秘办那条线。"
+    return dict(to=mail, subj=subj, body=body, kind="cold", label="具名高管 · 推断邮箱（可能退信）", tip=tip, warn=warn)
+
+
+def attach_mail(k, d, cc_of, dossier_of):
+    """给一条 LEADS 记录挂上 d['m']（邮件草稿：多个收件选项）"""
+    nm = d.get("n") or ""
+    src = d.get("src") or ""
+    pk = d.get("pk") or "PLEX"
+    ind = d.get("ind") or ""
+    sig = d.get("sig") or ""
+    opts = []
+    cc = cc_of(nm) or {}
+    if src == "cio":
+        o = mk_cio(nm, d.get("cn") or "", d.get("ct") or "", d.get("cm") or "", sig, d.get("hk") or "", pk, d.get("ctel") or "")
+        if o:
+            opts.append(o)
+        _r2 = mk_ref(nm, cc, sig, pk, ind)
+        if _r2 and (_r2.get("to") or "").lower() != ((d.get("cm") or "").lower()):
+            _r2["label"] = "备选：董秘办转介 · 公开披露邮箱"
+            opts.append(_r2)
+    else:
+        cc = cc_of(nm) or {}
+        code = (d.get("s") or "").replace(".SH", "").replace(".SZ", "").strip()
+        ex = dossier_of(code) if (code.isdigit() and len(code) == 6) else {}
+        ex_email = (ex.get("email") or {}) if isinstance(ex, dict) else {}
+        if ex_email.get("to") and (ex.get("tier") or "") == "对口":
+            o = mk_cold(nm, ex.get("chief_name") or "", ex_email["to"], sig, pk, ind, ex_email.get("note") or "", ex.get("demand") or "")
+            if o: opts.append(o)
+        r = mk_ref(nm, cc, sig, pk, ind)
+        if r: opts.append(r)
+        if ex_email.get("to") and (ex.get("tier") or "") != "对口":
+            o = mk_cold(nm, ex.get("chief_name") or "", ex_email["to"], sig, pk, ind, ex_email.get("note") or "", ex.get("demand") or "")
+            if o: opts.append(o)
+    if not opts:
+        return
+    tel = (d.get("ctel") or "") or ((cc.get("tel") or "").split(",")[0].strip() if src != "cio" else "")
+    d["m"] = dict(opts=opts, tel=tel, nm=nm)
+
+
+def _cc_of(nm):
+    """详情页/邮件用：按公司简称查公开披露的董秘办联系方式（含全称→简称的模糊命中）"""
+    _all = _load_chain_contacts()
+    if nm in _all:
+        return _all[nm]
+    bare = re.sub(r"^\*?ST", "", nm or "")
+    for k, v in _all.items():
+        if k == bare:
+            return v
+    for k, v in _all.items():
+        if len(k) >= 2 and bare and (bare.startswith(k) or k.startswith(bare) or bare in k or k in bare):
+            return v
+    return {}
+
+
+def _mail_attach_all():
+    """所有线索挂上「一键生成邮件」草稿（d['m']）"""
+    ok = 0
+    for _k, _d in LEADS.items():
+        try:
+            attach_mail(_k, _d, _cc_of, lambda c: PRODUCT_DOSSIERS.get(c) or _INQ.get(c) or {})
+            if _d.get("m"):
+                ok += 1
+        except Exception as _e:
+            log("邮件草稿生成异常：" + str(_k) + " " + str(_e)[:60])
+    log(f"邮件草稿已挂到 {ok}/{len(LEADS)} 条详情")
+
+
 # ---- 线索详情页：列表只放一行，点开看这一家的完整档案 ----
+_PM_CSS = """<style>
+#pmmask{display:none;position:fixed;inset:0;background:rgba(8,22,44,.5);z-index:9999;overflow:auto;padding:22px 12px}
+#pmmask.on{display:block}
+#pmbox{max-width:780px;margin:0 auto;background:#fff;border-radius:12px;padding:14px 18px 16px;font-size:13px;color:#1f3246;box-shadow:0 20px 60px rgba(0,20,60,.35)}
+.pm-h{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#003DA5;flex-wrap:wrap}
+.pm-h small{font-weight:400;font-size:11.5px;color:#7a8b9b}
+#pmx{margin-left:auto;cursor:pointer;border:1px solid #c8d4e0;background:#fff;border-radius:6px;padding:3px 10px;font-size:12px;color:#5a6b7b}
+.pm-tip{background:#f6fbff;border:1px solid #d6e7f7;border-radius:8px;padding:8px 10px;font-size:12px;color:#33475b;line-height:1.7;margin:10px 0}
+.pm-r{display:flex;align-items:center;gap:8px;margin:6px 0}
+.pm-r label{width:48px;flex:none;font-size:12px;color:#5a6b7b}
+.pm-r input,.pm-r select{flex:1;min-width:0;border:1px solid #d5dde7;border-radius:6px;padding:6px 9px;font-size:12.5px;color:#1f3246;outline:none;font-family:inherit}
+#pmsel{flex:0 1 260px}
+#pmbody{flex:1;border:1px solid #d5dde7;border-radius:6px;padding:8px 10px;font-size:12.5px;line-height:1.8;color:#1f3246;min-height:320px;font-family:inherit;resize:vertical}
+.pm-sig{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#f7fafd;border:1px dashed #c8d4e0;border-radius:8px;padding:8px 10px;font-size:12px;color:#5a6b7b;margin:8px 0}
+.pm-sig input{border:1px solid #d5dde7;border-radius:5px;padding:4px 6px;font-size:12px;width:118px}
+.pm-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.pm-b{cursor:pointer;border:1px solid #c8d4e0;background:#fff;color:#003DA5;border-radius:7px;padding:7px 13px;font-size:12.5px;font-weight:600}
+.pm-b.pri{background:#003DA5;color:#fff;border-color:#003DA5}
+#pmok{font-size:12px;color:#137333;font-weight:700}
+#pmgen{cursor:pointer;border:none;border-radius:8px;background:#003DA5;color:#fff;font-size:13px;font-weight:700;padding:9px 16px}
+</style>"""
+_PM_HTML = """<div id="pmmask"><div id="pmbox">
+ <div class="pm-h">✉️ 一键生成邮件草稿 <small id="pmkind"></small><button id="pmx">✕ 关闭</button></div>
+ <div class="pm-tip" id="pmtip"></div>
+ <div class="pm-r"><label>收件人</label><select id="pmsel"></select><input id="pmto" placeholder="收件邮箱"></div>
+ <div class="pm-r"><label>主题</label><input id="pmsubj"></div>
+ <div class="pm-r" style="align-items:flex-start"><label style="padding-top:6px">正文</label><textarea id="pmbody"></textarea></div>
+ <div class="pm-sig">我的署名（只存本机，下次自动带上）：姓名 <input id="pmn" placeholder="您的姓名"> 手机 <input id="pmp" placeholder="138…"> 邮箱 <input id="pme" placeholder="name@company.com"> 落款 <input id="pmc" placeholder="罗克韦尔自动化"><button class="pm-b" id="pmapply" style="padding:4px 10px">保存并更新草稿</button></div>
+ <div class="pm-btns">
+  <button class="pm-b pri" id="pmcopyall">📋 复制主题+正文</button>
+  <button class="pm-b" id="pmcopysubj">📋 复制主题</button>
+  <button class="pm-b" id="pmcopybody">📋 复制正文</button>
+  <button class="pm-b" id="pmopen">📧 用邮箱客户端打开</button>
+  <button class="pm-b" id="pmreset">↺ 恢复默认草稿</button>
+  <span id="pmok"></span>
+ </div>
+</div></div>"""
+
 LEAD_JS = """
 <script>
 (function(){
@@ -3697,6 +4046,84 @@ LEAD_JS = """
     +'<div class="ld-body">'+d.b+'</div>';
   box.innerHTML=h;
   document.title=d.n+' · 销售线索详情';
+
+  var M=d.m||null;
+  function $(id){return document.getElementById(id)}
+  if(M&&M.opts&&M.opts.length){
+    var lb=box.querySelector('.ld-body');
+    var bar=document.createElement('div');
+    bar.style.cssText='display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px';
+    bar.innerHTML='<button id="pmgen">✉️ 一键生成邮件</button><span style="font-size:11.5px;color:#8494a4">已按这家公司的公告/名单写好草稿：怎么开口 → 怎么请对方转介 → 可直接转发的短句，点开可改</span>';
+    lb.insertBefore(bar, lb.firstChild);
+    $('pmgen').onclick=function(){pmOpen(0)};
+  }
+  var mask=$('pmmask'), cur=0;
+  function sigGet(){try{return JSON.parse(localStorage.getItem('pd_mysig')||'{}')}catch(e){return {}}}
+  function sigSet(s){try{localStorage.setItem('pd_mysig',JSON.stringify(s))}catch(e){}}
+  function tok(t){
+    var s=sigGet(), nm=(s.name||'').trim(), ph=(s.phone||'').trim(), em=(s.mail||'').trim(), co=(s.co||'').trim()||'罗克韦尔自动化';
+    var contact=(ph&&em)?('手机 '+ph+'、邮箱 '+em):(ph?('手机 '+ph):(em?('邮箱 '+em):'【手机/邮箱】'));
+    var sig=(nm||'【您的姓名】')+'\\n'+co+((ph||em)?('\\n'+[ph?('手机：'+ph):'',em?('邮箱：'+em):''].filter(Boolean).join(' ｜ ')):'');
+    t=(t||'');
+    return t.replace(/\\{CO\\}/g,co).replace(/\\{ME\\}/g,nm||'【您的姓名】').replace(/\\{CONTACT\\}/g,contact).replace(/\\{SIG\\}/g,sig);
+  }
+  function render(){
+    if(!M||!M.opts||!M.opts.length) return;
+    var o=M.opts[cur];
+    $('pmsubj').value=tok(o.subj);
+    $('pmbody').value=tok(o.body);
+    $('pmkind').textContent=o.label||'';
+    $('pmtip').innerHTML=(o.tip||'')+(o.warn?('<div style="color:#b26a00;margin-top:4px">⚠️ '+o.warn+'</div>'):'');
+    $('pmto').value=o.to||'';
+  }
+  function pmOpen(idx){
+    if(!M||!M.opts||!M.opts.length) return;
+    cur=idx||0;
+    var sel=$('pmsel');
+    sel.innerHTML=M.opts.map(function(o,i){return '<option value="'+i+'">'+o.label+'</option>'}).join('');
+    sel.style.display=(M.opts.length<2)?'none':'';
+    sel.value=String(cur);
+    var s=sigGet();
+    $('pmn').value=s.name||''; $('pmp').value=s.phone||''; $('pme').value=s.mail||''; $('pmc').value=s.co||'';
+    render();
+    mask.classList.add('on');
+    $('pmbody').scrollTop=0;
+  }
+  function close(){mask.classList.remove('on')}
+  function flash(msg){var e=$('pmok'); e.textContent=msg; setTimeout(function(){e.textContent=''},1800);}
+  function fb(t,msg){
+    var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select(); try{document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta); flash(msg);
+  }
+  function copyTxt(t,msg){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){flash(msg)},function(){fb(t,msg)});
+    } else fb(t,msg);
+  }
+  if(mask){
+    $('pmx').onclick=close;
+    mask.onclick=function(ev){if(ev.target===mask)close()};
+    $('pmsel').onchange=function(){cur=+this.value; render();};
+    $('pmapply').onclick=function(){sigSet({name:$('pmn').value.trim(),phone:$('pmp').value.trim(),mail:$('pme').value.trim(),co:$('pmc').value.trim()}); render(); flash('已保存署名，草稿已更新');};
+    $('pmcopyall').onclick=function(){copyTxt('主题：'+$('pmsubj').value+'\\n\\n'+$('pmbody').value,'已复制主题+正文，去邮箱粘贴即可')};
+    $('pmcopysubj').onclick=function(){copyTxt($('pmsubj').value,'已复制主题')};
+    $('pmcopybody').onclick=function(){copyTxt($('pmbody').value,'已复制正文')};
+    $('pmopen').onclick=function(){
+      var to=$('pmto').value.trim();
+      location.href='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent($('pmsubj').value)+'&body='+encodeURIComponent($('pmbody').value);
+    };
+    $('pmreset').onclick=function(){render(); flash('已恢复默认草稿')};
+    box.addEventListener('click',function(ev){
+      var a=(ev.target&&ev.target.closest)?ev.target.closest('a[href^="mailto:"]'):null;
+      if(!a||!M||!M.opts||!M.opts.length) return;
+      ev.preventDefault();
+      var addr=decodeURIComponent(a.getAttribute('href')).replace(/^mailto:/,'').split('?')[0].trim().toLowerCase();
+      var idx=0; for(var i=0;i<M.opts.length;i++){ if((M.opts[i].to||'').toLowerCase()===addr){idx=i;break;} }
+      pmOpen(idx);
+      if(addr&&(M.opts[idx].to||'').toLowerCase()!==addr){ $('pmto').value=addr; }
+    });
+  }
 })();
 </script>
 """
@@ -3717,9 +4144,10 @@ for p in PRODUCTS:
 
 # ---- 线索详情页（所有产品页渲染完，LEADS 才完整）----
 def _write_lead_page():
+    _mail_attach_all()
     _lead_json = json.dumps(LEADS, ensure_ascii=False).replace("</", "<\\/")
     lead_body = ('<div id="leadbox" style="font-size:13px;color:#8494a4;padding:10px 0">正在加载…</div>'
-                 '<script>window.PD_LEAD=' + _lead_json + ';</script>' + LEAD_JS)
+                 '<script>window.PD_LEAD=' + _lead_json + ';</script>' + _PM_CSS + _PM_HTML + LEAD_JS)
     (ROOT/"lead.html").write_text(shell("线索详情","PLEX",lead_body),encoding="utf-8")
     log(f"lead.html 已生成（{len(LEADS)} 家详情）")
 _write_lead_page()
